@@ -21,7 +21,11 @@ window.DATA = {
     { id: "duoc-ly-thuoc-than-kinh", title: "Dược lý các thuốc tác động thần kinh", khoa: "Thần kinh", status: "xong", date: "2026-11-26", createdAt: "2026-11-26T14:00:00Z",
       tags: ["dược lý", "chống trầm cảm", "chống động kinh", "gabapentinoid", "BZD", "chống loạn thần"],
       link: "https://huuhuynh2k2-droid.github.io/thu-vien-y-khoa/docs/duoc-ly-thuoc-tac-dong-than-kinh.html",
-      summary: "Phân loại theo 5 đích tác động; liều khởi đầu – đích – tối đa, chỉnh liều thận/gan, chống chỉ định, tác dụng phụ và tương tác của TCA, SSRI/SNRI, mirtazapine, gabapentin/pregabalin, valproate, carbamazepine, phenytoin, levetiracetam, lamotrigine, BZD, thuốc chống loạn thần, thuốc Parkinson, sa sút trí tuệ và nhóm bổ não; phác đồ đau thần kinh NICE CG173." }
+      summary: "Phân loại theo 5 đích tác động; liều khởi đầu – đích – tối đa, chỉnh liều thận/gan, chống chỉ định, tác dụng phụ và tương tác của TCA, SSRI/SNRI, mirtazapine, gabapentin/pregabalin, valproate, carbamazepine, phenytoin, levetiracetam, lamotrigine, BZD, thuốc chống loạn thần, thuốc Parkinson, sa sút trí tuệ và nhóm bổ não; phác đồ đau thần kinh NICE CG173." },
+    { id: "dieu-tri-duy-tri-dong-kinh", title: "Điều trị duy trì động kinh: khởi trị, chọn thuốc, chỉnh liều", khoa: "Thần kinh", status: "xong", date: "2026-11-28", createdAt: "2026-11-28T10:00:00Z",
+      tags: ["động kinh", "kê đơn", "chỉnh liều", "NICE 2022", "nồng độ thuốc"],
+      link: "https://huuhuynh2k2-droid.github.io/thu-vien-y-khoa/docs/dieu-tri-duy-tri-dong-kinh.html",
+      summary: "Bài thực hành tách từ chuyên đề co giật: khi nào khởi trị, chọn thuốc theo loại cơn và người bệnh, liều và cách tăng 14 thuốc, phác đồ lamotrigine, chuyển TM → uống sau trạng thái động kinh, định lượng nồng độ (phenytoin, carbamazepine), chỉnh liều gan thận, 4 bước khi còn cơn, đổi thuốc, tương tác, theo dõi, thai kỳ, ngưng thuốc." }
   ],
 
   cards: [
