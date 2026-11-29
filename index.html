@@ -115,7 +115,29 @@ nav.tabs a.on{color:var(--acc)}
 .crow{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .crow .f{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .lim{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}.lim input{width:90px}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.sthero{display:flex;gap:16px;align-items:center;margin:10px 0 4px}.sthero svg{width:min(132px,32vw);height:auto}.sthi>b{display:block;font-size:18px}.sthi span{font-size:13px;color:var(--mut)}
+.streak{margin-top:8px;font-size:15px}.streak b{font-size:22px;color:var(--acc)}.streak small{color:var(--mut)}
+.stmsg{background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.st4{grid-template-columns:repeat(4,minmax(0,1fr))}.st4 b{font-size:19px!important}
+.sth{font-size:16px;margin:22px 0 8px}.sth small{font-weight:400;font-size:12px;color:var(--mut);margin-left:6px}
+.hm{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}.hmc{display:flex;flex-direction:column;gap:3px;flex:1}
+.hm i,.hml i{display:block;aspect-ratio:1;min-width:11px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.hm i.l1,.hml i.l1{background:color-mix(in srgb,var(--ok) 30%,transparent)}.hm i.l2,.hml i.l2{background:color-mix(in srgb,var(--ok) 55%,transparent)}.hm i.l3,.hml i.l3{background:color-mix(in srgb,var(--ok) 80%,transparent)}.hm i.l4,.hml i.l4{background:var(--ok)}
+.hm i.lf{opacity:.35}.hm i.td{outline:2px solid var(--acc);outline-offset:1px}
+.hml{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-size:12px;color:var(--mut);margin-top:6px}.hml i{width:11px}
+.bars{display:flex;align-items:flex-end;gap:3px;margin-bottom:30px}.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bv{width:100%;border-radius:5px 5px 2px 2px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:2px;transition:height .6s}.bv i{display:block;width:100%}
+.bc em{font-style:normal;font-size:10.5px;color:var(--mut);position:absolute;bottom:calc(100% - 2px)}.bc span{position:absolute;top:100%;font-size:10.5px;color:var(--mut);white-space:nowrap;margin-top:3px}
+.bc em{position:static;order:-1}
+.wkl{display:flex;gap:3px;margin:-14px 0 6px}.wkl span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-bottom:8px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tpr{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.tph{display:flex;gap:8px;font-size:14.5px}.tph span{flex:1}.tph b{color:var(--ok)}
+.sbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:6px 0 4px}.sbar i{display:block;height:100%}.tpr small{font-size:12px;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bd{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;opacity:.4;filter:grayscale(1)}.bd.on{opacity:1;filter:none;background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.bd span{font-size:24px;display:block}.bd b{display:block;font-size:13px}.bd small{font-size:11px;color:var(--mut);line-height:1.3;display:block}
+@media(max-width:420px){.st4{grid-template-columns:repeat(2,minmax(0,1fr))}nav.tabs a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar i,.bv,.sthero circle{transition:none}}
 @media(max-width:600px){.day{grid-template-columns:52px minmax(0,1fr);gap:8px}.dl span{font-size:24px}}
 </style>
 </head>
@@ -137,6 +159,7 @@ nav.tabs a.on{color:var(--acc)}
     <div id="cardMgr" hidden><div class="search"><input id="cq" type="search" placeholder="Tìm thẻ…"></div><div id="cardList"></div></div>
     <div class="lim"><label for="newLim" style="margin:0">Số thẻ mới mỗi ngày</label><input id="newLim" type="number" min="0" max="300"></div>
   </section>
+  <section id="v-tien-do" hidden><div id="stBox"></div></section>
   <section id="v-chuyen-de" hidden>
     <div class="search"><input id="q" type="search" placeholder="Tìm chuyên đề, khoa, tag…"><button class="btn" id="newTopic">+ Mới</button></div>
     <div class="chips" id="kChips"></div>
@@ -162,6 +185,7 @@ nav.tabs a.on{color:var(--acc)}
 <nav class="tabs" id="tabs">
   <a href="#tuan" data-v="tuan"><b>▦</b>Lịch tuần</a>
   <a href="#on-tap" data-v="on-tap"><b>◉</b>Ôn tập<span id="dueBadge"></span></a>
+  <a href="#tien-do" data-v="tien-do"><b>◆</b>Tiến độ</a>
   <a href="#chuyen-de" data-v="chuyen-de"><b>❏</b>Chuyên đề</a>
   <a href="#nhap" data-v="nhap"><b>＋</b>Nhập nhanh</a>
 </nav>
@@ -188,8 +212,8 @@ function setStatus(m,warn){const s=$('#status');if(!m){s.hidden=true;return}s.hi
 
 /* ---- data layer: nội dung từ data.js (repo) + thay đổi cá nhân lưu trong trình duyệt ---- */
 const KEY='lich-doc-lam-sang-v1';
-const SRS=['reps','ease','interval','due','learning','lastReviewed','firstSeen','lapses'];
-const blank=()=>({edits:{items:{},topics:{},cards:{}},deleted:{items:[],topics:[],cards:[]},srs:{}});
+const SRS=['reps','ease','interval','due','learning','lastReviewed','firstSeen','lapses','mcqN','mcqC'];
+const blank=()=>({edits:{items:{},topics:{},cards:{}},deleted:{items:[],topics:[],cards:[]},srs:{},log:{}});
 let store=blank(),storeOk=true;
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);store=Object.assign(blank(),o);['items','topics','cards'].forEach(k=>{store.edits[k]=store.edits[k]||{};store.deleted[k]=store.deleted[k]||[]})}}catch(e){storeOk=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast('Trình duyệt không cho lưu — hãy tắt chế độ ẩn danh');return false}}
@@ -342,6 +366,8 @@ async function grade(g){
   const o={lastReviewed:now,firstSeen:c.firstSeen||t,interval:iv,due:ymd(addDays(parse(t),iv))};
   if(g===0)Object.assign(o,{ease:Math.max(1.3,e-.2),learning:true,lapses:(c.lapses||0)+(c.reps>0&&!c.learning?1:0)});
   else Object.assign(o,{ease:Math.max(1.3,e+(g===1?-.15:g===3?.15:0)),learning:false,reps:(c.reps||0)+1});
+  migrateLog();const Lg=logDay(t);Lg.n++;if(g>0)Lg.ok++;
+  if(Array.isArray(c.opts)&&picked!==null){Lg.mq++;const right=picked===c.ans;if(right)Lg.mqOk++;o.mcqN=(c.mcqN||0)+1;o.mcqC=(c.mcqC||0)+(right?1:0)}
   flipped=false;curId=null;picked=null;
   await upd('cards',c.id,o);renderReview();
 }
@@ -371,9 +397,85 @@ function cardSheet(c,pre){
 }
 
 /* ---- routing & events ---- */
-const views=['tuan','on-tap','chuyen-de','nhap'];
+/* ---- tiến độ & thống kê ---- */
+const LV=[['moi','Mới','var(--line)'],['hoc','Đang học','#d9412f'],['non','Non (< 21 ngày)','#e0a526'],['vung','Vững (≥ 21 ngày)','var(--ok)']];
+const lvOf=c=>(!c.reps&&!c.learning)?'moi':(c.learning||!(c.interval>0))?'hoc':c.interval<21?'non':'vung';
+const mastery=c=>{const l=lvOf(c);return l==='moi'?0:l==='hoc'?.05:Math.min(1,c.interval/21)};
+function logDay(d){store.log=store.log||{};return store.log[d]=store.log[d]||{n:0,ok:0,mq:0,mqOk:0}}
+function migrateLog(){if(store.logInit)return;store.log=store.log||{};
+  Object.values(store.srs||{}).forEach(s=>{if(s&&s.lastReviewed){const d=ymd(new Date(s.lastReviewed));const L=logDay(d);L.n++;if(!s.learning)L.ok++}});
+  store.logInit=1;save()}
+function streaks(){const L=store.log||{};const has=d=>(L[d]&&L[d].n>0)||items.some(x=>x.done&&x.doneAt&&String(x.doneAt).slice(0,10)===d);
+  let cur=0,d=new Date();if(!has(ymd(d)))d=addDays(d,-1);while(has(ymd(d))){cur++;d=addDays(d,-1)}
+  const days=Object.keys(L).filter(k=>L[k].n>0).sort();let best=0,run=0,prev=null;
+  days.forEach(k=>{run=prev&&ymd(addDays(parse(prev),1))===k?run+1:1;best=Math.max(best,run);prev=k});
+  return{cur,best:Math.max(best,cur)}}
+function ring(p,size,col){const r=size/2-9,C=2*Math.PI*r;return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dasharray .8s"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" style="font:700 ${size/4.6}px 'Be Vietnam Pro',sans-serif;fill:var(--ink)">${Math.round(p*100)}%</text></svg>`}
+function bars(data,{h=120,max,stack,labelEvery=1,unit=''}={}){
+  const n=data.length,w=100/n,mx=max||Math.max(1,...data.map(d=>d.v));
+  return`<div class="bars" style="height:${h}px">${data.map((d,i)=>`<div class="bc" title="${esc(d.t||'')}"><div class="bv" style="height:${(d.v/mx*100).toFixed(1)}%;background:${d.bg||'var(--soft)'}">${stack?`<i style="height:${d.v?(d.s/d.v*100).toFixed(1):0}%;background:${d.col||'var(--ok)'}"></i>`:''}</div>${(d.e!==undefined?d.e:d.v)&&d.lab!==false?`<em>${d.e!==undefined?d.e:d.v+unit}</em>`:''}<span>${i%labelEvery===0?esc(d.x):''}</span></div>`).join('')}</div>`}
+function renderStats(){
+  const box=$('#stBox');if(!box||$('#v-tien-do').hidden)return;migrateLog();
+  const t=todayS(),L=store.log||{};
+  const total=cards.length,seen=cards.filter(c=>c.reps||c.learning).length;
+  const mAll=total?cards.reduce((a,c)=>a+mastery(c),0)/total:0;
+  const cnt={moi:0,hoc:0,non:0,vung:0};cards.forEach(c=>cnt[lvOf(c)]++);
+  const st=streaks();
+  const last30=[...Array(30)].map((_,i)=>L[ymd(addDays(parse(t),-i))]||{n:0,ok:0,mq:0,mqOk:0});
+  const n30=last30.reduce((a,x)=>a+x.n,0),ok30=last30.reduce((a,x)=>a+x.ok,0);
+  const mq=cards.filter(c=>c.mcqN),mqN=mq.reduce((a,c)=>a+c.mcqN,0),mqC=mq.reduce((a,c)=>a+(c.mcqC||0),0);
+  const itDone=items.filter(x=>x.done).length;
+  const today=L[t]||{n:0};
+  const dueNow=cards.filter(c=>(c.reps>0||c.learning)&&String(c.due)<=t).length;
+  // lời nhắn động lực
+  let msg;
+  if(!seen)msg='Bắt đầu thôi! Ôn 10 thẻ đầu tiên hôm nay để mở chuỗi ngày học.';
+  else if(today.n===0&&dueNow)msg=`Còn ${dueNow} thẻ đến hạn — ôn ngay để ${st.cur?'giữ chuỗi '+st.cur+' ngày':'mở chuỗi mới'} 🔥`;
+  else if(today.n>0&&dueNow===0)msg=`Xong hết thẻ đến hạn hôm nay (${today.n} lượt). Tuyệt vời — nghỉ ngơi hoặc học thêm thẻ mới!`;
+  else if(today.n>0)msg=`Hôm nay đã ôn ${today.n} lượt, còn ${dueNow} thẻ đến hạn. Cố lên!`;
+  else msg='Hôm nay không có thẻ đến hạn — đọc tiếp bài trong lịch tuần nhé.';
+  // heatmap 18 tuần
+  const wk0=addDays(monday(new Date()),-17*7);
+  const doneByDate={};items.forEach(x=>{if(x.done){const d=String(x.doneAt||x.date).slice(0,10);doneByDate[d]=(doneByDate[d]||0)+1}});
+  const lvl=v=>v===0?0:v<10?1:v<30?2:v<60?3:4;
+  let hm='<div class="hm">';
+  for(let w=0;w<18;w++){hm+='<div class="hmc">';for(let d=0;d<7;d++){const day=addDays(wk0,w*7+d),k=ymd(day),v=(L[k]?L[k].n:0)+(doneByDate[k]||0)*5;const fut=k>t;
+    hm+=`<i class="l${fut?'f':lvl(v)}${k===t?' td':''}" title="${k.split('-').reverse().join('/')}: ${L[k]?L[k].n:0} lượt ôn, ${doneByDate[k]||0} bài đọc"></i>`}hm+='</div>'}
+  hm+='</div><div class="hml">Ít <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Nhiều</div>';
+  // ôn 14 ngày
+  const d14=[...Array(14)].map((_,i)=>{const k=ymd(addDays(parse(t),i-13)),x=L[k]||{n:0,ok:0};return{x:k.slice(8)+'/'+k.slice(5,7),v:x.n,s:x.ok,stack:1,col:'var(--ok)',bg:'color-mix(in srgb,var(--acc) 45%,transparent)',t:`${k.split('-').reverse().join('/')}: ${x.n} lượt, nhớ ${x.ok}`}});
+  // đọc theo tuần (8 tuần)
+  const w8=[...Array(8)].map((_,i)=>{const s=addDays(monday(new Date()),(i-6)*7),days=[...Array(7)].map((_,j)=>ymd(addDays(s,j)));const its=items.filter(x=>days.includes(x.date));const dn=its.filter(x=>x.done).length;return{x:'T'+isoWeek(s),v:its.length,s:dn,col:'var(--band)',bg:'var(--line)',t:`Tuần ${isoWeek(s)}: ${dn}/${its.length} bài`}});
+  // dự báo 14 ngày tới
+  const f14=[...Array(14)].map((_,i)=>{const k=ymd(addDays(parse(t),i));const v=cards.filter(c=>(c.reps>0||c.learning)&&(i===0?String(c.due)<=k:String(c.due)===k)).length;return{x:i===0?'Nay':k.slice(8),v,bg:'var(--xt)',t:`${k.split('-').reverse().join('/')}: ${v} thẻ`}});
+  // theo chuyên đề
+  const tops={};cards.forEach(c=>{const k=c.topic||'(Không chuyên đề)';(tops[k]=tops[k]||{n:0,m:0,c:{moi:0,hoc:0,non:0,vung:0},mq:0,mqC:0});const o=tops[k];o.n++;o.m+=mastery(c);o.c[lvOf(c)]++;o.mq+=c.mcqN||0;o.mqC+=c.mcqC||0});
+  const tl=Object.entries(tops).map(([k,o])=>({k,...o,p:o.m/o.n})).sort((a,b)=>(b.n-b.c.moi>0)-(a.n-a.c.moi>0)||b.p-a.p||a.k.localeCompare(b.k,'vi'));
+  // huy hiệu
+  const allRev=Object.values(L).reduce((a,x)=>a+x.n,0);
+  const B=[['🌱','Khởi động','Ôn 10 lượt',allRev>=10],['📚','Chăm chỉ','Ôn 100 lượt',allRev>=100],['🏋️','Bền bỉ','Ôn 500 lượt',allRev>=500],['🏆','Cao thủ','Ôn 2000 lượt',allRev>=2000],
+    ['🔥','3 ngày','Chuỗi 3 ngày',st.best>=3],['⚡','1 tuần','Chuỗi 7 ngày',st.best>=7],['🌋','1 tháng','Chuỗi 30 ngày',st.best>=30],
+    ['🧠','Nhớ vững 50','50 thẻ vững',cnt.vung>=50],['💎','Nhớ vững 200','200 thẻ vững',cnt.vung>=200],
+    ['🎯','Xạ thủ','Đúng ≥ 80% case (≥ 20 câu)',mqN>=20&&mqC/mqN>=.8],['📖','Đọc 10 bài','Hoàn thành 10 bài',itDone>=10],['🗓️','Tuần trọn vẹn','Đọc hết 1 tuần',w8.some(w=>w.v>0&&w.s===w.v)]];
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  box.innerHTML=`
+  <div class="sthero"><div>${ring(mAll,132,'var(--ok)')}</div><div class="sthi"><b>Độ nắm chắc tổng</b><span>${cnt.vung} thẻ vững · ${cnt.non} thẻ non · ${cnt.hoc} đang học · ${cnt.moi} chưa học</span><div class="streak">🔥 <b>${st.cur}</b> ngày liên tiếp <small>(kỷ lục ${st.best})</small></div></div></div>
+  <p class="stmsg">${esc(msg)}</p>
+  <div class="stats st4"><div><b>${today.n||0}</b><span>Lượt ôn hôm nay</span></div><div><b>${pct(ok30,n30)}</b><span>Tỉ lệ nhớ 30 ngày</span></div><div><b>${itDone}/${items.length}</b><span>Bài đã đọc</span></div><div><b>${pct(mqC,mqN)}</b><span>Case làm đúng</span></div></div>
+  <h3 class="sth">Lịch hoạt động 18 tuần</h3>${hm}
+  <h3 class="sth">Ôn tập 14 ngày qua <small>xanh = nhớ, đỏ = quên</small></h3>${bars(d14,{stack:1,labelEvery:2,h:110})}
+  <h3 class="sth">Đọc bài theo tuần <small>đậm = đã đọc / tổng bài trong lịch (gồm tuần tới)</small></h3>${bars(w8.map(w=>Object.assign(w,{e:w.v?w.s+'/'+w.v:''})),{stack:1,h:110})}
+  <h3 class="sth">Thẻ đến hạn 14 ngày tới</h3>${bars(f14,{labelEvery:2,h:100})}
+  <h3 class="sth">Độ nắm chắc theo chuyên đề <small>chạm để ôn chuyên đề đó</small></h3>
+  <div class="lgd">${LV.map(([k,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
+  <div class="tplist">${tl.map(o=>`<div class="tpr" data-tp="${esc(o.k)}"><div class="tph"><span>${esc(o.k)}</span><b>${Math.round(o.p*100)}%</b></div><div class="sbar">${LV.map(([k,,c])=>o.c[k]?`<i style="width:${(o.c[k]/o.n*100).toFixed(1)}%;background:${c}"></i>`:'').join('')}</div><small>${o.n} thẻ · đã học ${o.n-o.c.moi}${o.mq?` · case đúng ${Math.round(o.mqC/o.mq*100)}%`:''}</small></div>`).join('')||'<div class="empty">Chưa có thẻ.</div>'}</div>
+  <h3 class="sth">Huy hiệu</h3><div class="badges">${B.map(([i,n,d,ok])=>`<div class="bd${ok?' on':''}"><span>${i}</span><b>${n}</b><small>${d}</small></div>`).join('')}</div>
+  <p class="hint" style="margin-top:16px">Thống kê lưu trong trình duyệt này (cùng file sao lưu ở tab Nhập nhanh). Lượt ôn trước ngày 29/11/2026 được ước tính từ lần ôn gần nhất của mỗi thẻ.</p>`;
+}
+
+const views=['tuan','on-tap','tien-do','chuyen-de','nhap'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tuan';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';document.querySelector('.prog').hidden=v!=='tuan';}
-function render(){renderWeek();renderTopics();renderReview();renderCardList()}
+function render(){renderWeek();renderTopics();renderReview();renderCardList();renderStats()}
 
 document.addEventListener('click',async e=>{
   const ob=e.target.closest('[data-opt]');if(ob&&!flipped){picked=+ob.dataset.opt;flipped=true;renderReview();return}
@@ -386,7 +488,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.k!==undefined){kFilter=b.dataset.k;renderTopics();return}
   if(b.classList.contains('card')){if(e.target.closest('a'))return;const t=topics.find(x=>x.id===b.dataset.tid);if(t)topicSheet(t);return}
   const li=b.closest('.it');const x=li&&items.find(i=>i.id===li.dataset.id);if(!x)return;
-  if(b.dataset.act==='tog')await upd('items',x.id,{done:!x.done});
+  if(b.dataset.act==='tog')await upd('items',x.id,{done:!x.done,doneAt:x.done?'':new Date().toISOString()});
   if(b.dataset.act==='menu')itemSheet(x);
 });
 document.addEventListener('submit',async e=>{
@@ -394,6 +496,7 @@ document.addEventListener('submit',async e=>{
   const v=f.querySelector('input').value.trim();if(!v)return;f.querySelector('input').value='';
   await addDoc('items',{date:f.dataset.f,title:v,note:'',khoa:ls.get('khoa')||'',done:false,createdAt:new Date().toISOString()});
 });
+document.addEventListener('click',e=>{const tp=e.target.closest('[data-tp]');if(tp){topF=tp.dataset.tp==='(Không chuyên đề)'?'':tp.dataset.tp;catF='';curId=null;flipped=false;picked=null;location.hash='on-tap';renderReview();renderCardList()}});
 $('#prev').onclick=()=>{wkStart=addDays(wkStart,-7);renderWeek()};
 $('#next').onclick=()=>{wkStart=addDays(wkStart,7);renderWeek()};
 $('#goToday').onclick=()=>{wkStart=monday(new Date());location.hash='tuan';renderWeek()};
@@ -423,7 +526,7 @@ $('#copyWk').onclick=async()=>{
   const o=$('#copyOut');o.value=txt;
   try{await navigator.clipboard.writeText(txt);toast('Đã sao chép')}catch(e){o.hidden=false;o.select();toast('Hãy chọn và sao chép thủ công')}
 };
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{route();renderStats()});
 route();render();
 
 /* ---- sao lưu / khôi phục ---- */
