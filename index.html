@@ -103,6 +103,7 @@ nav.tabs a.on{color:var(--acc)}
 .verdict{font-weight:700;margin:4px 0 0}.verdict.ok{color:#15803D}.verdict.bad{color:var(--acc)}
 .q{font-size:20px;font-weight:600;line-height:1.35;margin:16px 0 8px;white-space:pre-wrap}
 .q.qm{font-size:16.5px;font-weight:500;line-height:1.5}
+.qimg{display:block;margin:10px 0 4px;background:#000;border-radius:10px;overflow:hidden}.qimg img{display:block;width:100%;height:auto}.qimg-cap{font-size:12px;color:var(--mut,#6b7280);margin:0 0 8px}
 .fc hr{border:0;border-top:1px dashed var(--line);margin:12px 0;width:100%}
 .a{white-space:pre-wrap;font-size:16px;line-height:1.6}
 .qinfo{font-size:13px;color:var(--mut);text-align:center}
@@ -355,7 +356,7 @@ function renderReview(){
   const mcq=Array.isArray(c.opts)&&c.opts.length>1&&Number.isInteger(c.ans);
   box.innerHTML=`<div class="qinfo">Mới ${Q.nw.length} · Học lại ${Q.lrn.length} · Đến hạn ${Q.rev.length}</div>
   <div class="fc"><div class="fcm">${CAT[c.cat]?`<span class="cat c-${esc(c.cat)}">${CAT[c.cat]}</span>`:''}<span>${esc(c.topic||'')}</span><span style="margin-left:auto">${kind}</span></div>
-  <div class="q${mcq?' qm':''}">${esc(c.front)}</div>${mcq?`<div class="opts">${c.opts.map((o,i)=>`<button class="opt${flipped&&i===c.ans?' ok':''}${flipped&&i===picked&&i!==c.ans?' bad':''}" data-opt="${i}" ${flipped?'disabled':''}><b>${'ABCDEFGH'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>${flipped&&picked!==null?`<p class="verdict ${picked===c.ans?'ok':'bad'}">${picked===c.ans?'✓ Chính xác':'✗ Chưa đúng — đáp án '+'ABCDEFGH'[c.ans]}</p>`:''}`:''}${flipped?`<hr><div class="a">${esc(c.back)}</div>`:''}</div>
+  <div class="q${mcq?' qm':''}">${esc(c.front)}</div>${[].concat(c.img||[]).map(u=>`<a class="qimg" href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Hình MRI" loading="lazy"></a>`).join('')}${c.img?'<p class="qimg-cap">Chạm vào hình để xem lớn · bên trái hình = bên phải bệnh nhân (P)</p>':''}${mcq?`<div class="opts">${c.opts.map((o,i)=>`<button class="opt${flipped&&i===c.ans?' ok':''}${flipped&&i===picked&&i!==c.ans?' bad':''}" data-opt="${i}" ${flipped?'disabled':''}><b>${'ABCDEFGH'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>${flipped&&picked!==null?`<p class="verdict ${picked===c.ans?'ok':'bad'}">${picked===c.ans?'✓ Chính xác':'✗ Chưa đúng — đáp án '+'ABCDEFGH'[c.ans]}</p>`:''}`:''}${flipped?`<hr>${[].concat(c.imgBack||[]).map(u=>`<a class="qimg" href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Hình MRI đáp án" loading="lazy"></a>`).join('')}<div class="a">${esc(c.back)}</div>`:''}</div>
   ${flipped?`<div class="grades">${['Lại','Khó','Tốt','Dễ'].map((l,g)=>`<button class="g${g}" data-g="${g}">${l}<small>${fmtIv(nextIv(c,g))}</small></button>`).join('')}</div>`
   :mcq?`<button class="btn ghost flip" data-flip="1">Bỏ qua, xem đáp án</button>`:`<button class="btn flip" data-flip="1">Hiện đáp án</button>`}
   <p class="hint" style="text-align:center"><a href="#on-tap" data-editc="${esc(c.id)}" style="color:var(--mut)">Sửa thẻ này</a></p>`;
