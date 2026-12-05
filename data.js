@@ -4,7 +4,7 @@
 // cards  = flashcard (cat: "chan-doan" | "bien-chung" | "xu-tri"); tiến độ ôn lưu trong trình duyệt, không ghi ở đây
 // Giữ nguyên id cũ khi sửa nội dung để không mất tiến độ ôn.
 window.DATA = {
-  updated: "2026-12-03",
+  updated: "2026-12-05",
 
   items: [
     { id: "2026-11-26-co-giat", date: "2026-11-26", title: "Co giật – cơn động kinh: xử trí", khoa: "Thần kinh", topicId: "co-giat-dong-kinh", createdAt: "2026-11-26T03:30:00Z",
@@ -24,10 +24,12 @@ window.DATA = {
     {"id": "2026-12-04-guillain-barre-nhuoc-co", "date": "2026-12-04", "title": "Guillain–Barré và nhược cơ", "khoa": "Thần kinh", "topicId": "guillain-barre-nhuoc-co", "createdAt": "2026-11-29T05:00:00Z", "note": "Trọng tâm: định khu yếu cấp, loại trừ chèn ép tuỷ – hạ kali, quy tắc 20/30/40, GBS: IVIG 0,4 g/kg × 5 ngày hoặc PE (không corticoid, không succinylcholin), rối loạn tự chủ; nhược cơ: pyridostigmin, khởi corticoid thận trọng, cơn nhược cơ (PE/IVIG), thuốc cần tránh"},
     {"id": "2026-12-04-hoi-chung-vanh-cap", "date": "2026-12-06", "title": "Hội chứng vành cấp", "khoa": "Tim mạch", "topicId": "hoi-chung-vanh-cap", "createdAt": "2026-11-29T05:00:00Z", "note": "Trọng tâm: ECG 10 phút và tương đương STEMI, PCI ≤ 120 phút hay tiêu sợi huyết ≤ 10 phút (tenecteplase, nửa liều ≥ 75 tuổi), liều nạp aspirin/P2Y12/heparin, phân tầng NSTE-ACS < 2 giờ/< 24 giờ, nitrat – oxy – chẹn beta đúng chỉ định, DAPT 12 tháng, LDL < 1,4"},
     {"id": "2026-11-29-dinh-khu-nhoi-mau-nao-cta", "date": "2026-11-30", "title": "Định khu nhồi máu não và đọc CTA", "khoa": "Thần kinh", "topicId": "dinh-khu-nhoi-mau-nao-cta", "createdAt": "2026-11-29T10:00:00Z", "note": "Trọng tâm: dấu vỏ = nghi tắc mạch lớn → CTA; MCA M1/M2 trên–dưới, ACA (chân > tay), A1 thường im lặng, ICA chữ T, mạch mạc trước, PCA, Percheron, thân nền, Wallenberg/Weber/Millard–Gubler, ổ khuyết; NIHSS (ngưỡng 6/10, thiên lệch bán cầu trái), POST-NIHSS, ASPECTS/PC-ASPECTS; quy trình đọc CTA, giả tắc ICA; chỉ định lấy huyết khối AHA 2026 0–24 giờ"},
-    {"id": "2026-12-03-rong-tuy-syringomyelia", "date": "2026-12-03", "title": "Rỗng tuỷ sống (syringomyelia)", "khoa": "Thần kinh", "topicId": "rong-tuy-syringomyelia", "createdAt": "2026-12-03T08:00:00Z", "note": "Trọng tâm: mất cảm giác phân ly kiểu áo choàng + teo cơ tay + dấu tháp chân; MRI não + toàn bộ tuỷ, tiêm thuốc khi không có Chiari; điều trị nguyên nhân (giải ép hố sau, gỡ dính màng nhện, cắt u), shunt là cuối; NEJM 2026 vá màng cứng; pregabalin/duloxetin/amitriptylin; thận trọng chọc dò; thai kỳ OAA 2026"}
+    {"id": "2026-12-03-rong-tuy-syringomyelia", "date": "2026-12-03", "title": "Rỗng tuỷ sống (syringomyelia)", "khoa": "Thần kinh", "topicId": "rong-tuy-syringomyelia", "createdAt": "2026-12-03T08:00:00Z", "note": "Trọng tâm: mất cảm giác phân ly kiểu áo choàng + teo cơ tay + dấu tháp chân; MRI não + toàn bộ tuỷ, tiêm thuốc khi không có Chiari; điều trị nguyên nhân (giải ép hố sau, gỡ dính màng nhện, cắt u), shunt là cuối; NEJM 2026 vá màng cứng; pregabalin/duloxetin/amitriptylin; thận trọng chọc dò; thai kỳ OAA 2026"},
+    {"id": "2026-12-05-lippincott-neuroscience", "date": "2026-12-05", "title": "Lippincott Illustrated Neuroscience (Notion)", "khoa": "Thần kinh", "topicId": "lippincott-neuroscience", "createdAt": "2026-12-05T02:00:00Z", "note": "Thần kinh căn bản – đọc trên trang Notion"},
   ],
 
   topics: [
+    {"id": "lippincott-neuroscience", "title": "Lippincott Illustrated Neuroscience (Notion)", "khoa": "Thần kinh", "status": "xong", "date": "2026-12-05", "createdAt": "2026-12-05T02:00:00Z", "tags": ["thần kinh căn bản", "giải phẫu thần kinh", "Notion"], "link": "https://dear-comma-f1e.notion.site/Lippincott-Illustrated-Neuroscience-1975c8d88d85426e80df9e4a7b2f83d7", "summary": "Trang Notion ghi chú Thần kinh căn bản theo sách Lippincott Illustrated Reviews: Neuroscience (Krebs, Weinberg, Akesson, Dilli – Wolters Kluwer, 2nd ed. 2018)."},
     { id: "co-giat-dong-kinh", title: "Co giật – cơn động kinh", khoa: "Thần kinh", status: "xong", date: "2026-11-26", createdAt: "2026-11-26T03:30:00Z",
       tags: ["ILAE 2017", "trạng thái động kinh", "AES 2016", "UpToDate 2026", "cấp cứu"],
       link: "https://huuhuynh2k2-droid.github.io/thu-vien-y-khoa/docs/co-giat-con-dong-kinh.html",
