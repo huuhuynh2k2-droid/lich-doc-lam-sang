@@ -176,7 +176,7 @@ nav.tabs a.on{color:var(--acc)}
   </section>
 
   <style>
-  .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+  .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
   .pk div{background:var(--soft);border-radius:12px;padding:12px 10px}.pk b{display:block;font-size:26px;line-height:1.1}.pk span{font-size:12px;color:var(--mut)}.pk small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
   .pk .hot b{color:var(--acc)}
   .ph{font-size:17px;margin:22px 0 8px}
@@ -184,7 +184,8 @@ nav.tabs a.on{color:var(--acc)}
   .wrow .wl{color:var(--mut);white-space:nowrap}.wrow .wb{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.wrow .wb i{display:block;height:100%;background:var(--ok);border-radius:7px}
   .wrow .wn{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wrow.cur .wl{color:var(--acc);font-weight:600}
   .heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
-  .heat div{aspect-ratio:1;border-radius:5px;background:var(--soft);position:relative}.heat div.t{outline:2px solid var(--acc);outline-offset:-2px}
+  .heat button{aspect-ratio:1;border-radius:5px;background:var(--soft);border:0;padding:0;min-width:0;cursor:pointer}.heat button:disabled{opacity:.35;cursor:default}.heat button.t{outline:2px solid var(--acc);outline-offset:-2px}.heat button.sel{box-shadow:0 0 0 2px var(--ink)}
+  .dday{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:10px}.dday h4{margin:0 0 6px;font-size:16px}.dday .dk{margin:8px 0 2px;font-weight:600;font-size:14px}.dlist{list-style:disc;padding-left:1.2em;margin:0}.dlist li{font-size:14px;margin:2px 0}.dday .empty{padding:0}
   .heat .l1{background:color-mix(in srgb,var(--ok) 30%,var(--soft))}.heat .l2{background:color-mix(in srgb,var(--ok) 60%,var(--soft))}.heat .l3{background:var(--ok)}
   .hdn{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px;font-size:11px;color:var(--mut);text-align:center;margin-bottom:4px}
   .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--soft)}.stk i{display:block;height:100%}
@@ -198,7 +199,8 @@ nav.tabs a.on{color:var(--acc)}
     <div class="pk" id="pgK"></div>
     <h3 class="ph">Đọc theo tuần</h3><div id="pgW"></div>
     <h3 class="ph">Hoạt động 5 tuần gần nhất</h3><div class="hdn"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="heat" id="pgH"></div>
-    <p class="hint">Mỗi ô là một ngày: màu càng đậm là ôn thẻ và đọc càng nhiều. Ô viền đỏ là hôm nay.</p>
+    <p class="hint">Mỗi ô là một ngày: màu càng đậm là học càng nhiều. Bấm vào một ô để xem hôm đó đã đọc và tải lên gì.</p>
+    <div class="dday" id="pgD"></div>
     <h3 class="ph">Thẻ ôn tập</h3><div id="pgC"></div>
     <h3 class="ph">Theo bộ môn</h3><div class="scroll" id="pgB"></div>
     <p class="hint" id="pgNote"></p>
@@ -299,7 +301,7 @@ try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);store=bl
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast('Trình duyệt không cho lưu — hãy tắt chế độ ẩn danh');return false}}
 const D=()=>window.DATA||{};
 const revLog=()=>store.log||{};
-function bumpLog(ok){const d=todayS();store.log=store.log||{};const c=store.log[d]||{n:0,ok:0};store.log[d]={n:c.n+1,ok:c.ok+(ok?1:0)};save()}
+function putLog(d,o){store.log=store.log||{};store.log[d]=o;save()}
 function build(col){const seed=(D()[col]||[]).filter(o=>o&&o.id),ids=new Set(seed.map(o=>o.id)),del=new Set(store.deleted[col]),ed=store.edits[col];
   return[...seed.filter(o=>!del.has(o.id)).map(o=>Object.assign({},o,ed[o.id]||{},{id:o.id})),...Object.entries(ed).filter(([id])=>!ids.has(id)&&!del.has(id)).map(([id,o])=>Object.assign({},o,{id,mine:true}))]}
 function sync(){items=build('items');topics=build('topics');cards=build('cards');papers=build('papers');render()}
@@ -470,7 +472,7 @@ function paperSheet(p){
   ${p.chuDe?`<p><span class="lab">Chủ đề:</span> ${esc(p.chuDe)}</p>`:''}
   ${p.tomTat?`<p><span class="lab">Tóm tắt:</span> ${esc(p.tomTat)}</p>`:''}
   ${(p.tuKhoa||[]).length?`<div class="tags">${p.tuKhoa.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}
-  ${p.local&&!p.tomTat?'<p class="by">PDF lưu trong máy này — tóm tắt tiếng Việt: gửi bài cho Claude trong chat.</p>':''}${!p.local&&!safeUrl(p.url)?'<p class="by">Bản gốc PDF chưa có trên máy này. Bấm “Gắn PDF từ máy” để lưu tệp vào máy (chỉ máy này thấy).</p>':''}<p>${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF gốc ↗</a>`:''}${p.local?`<a href="#bai-bao" data-openpdf="${esc(p.id)}" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF ↗</a>`:''}${p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">doi.org/${esc(p.doi)} ↗</a>`:''}</p></div>
+  ${p.local&&!p.tomTat?'<p class="by">PDF lưu trong máy này — tóm tắt tiếng Việt: gửi bài cho Claude trong chat.</p>':''}${!p.local&&!safeUrl(p.url)?'<p class="by">Bản gốc PDF chưa có trên máy này. Bấm “Gắn PDF từ máy” để lưu tệp vào máy (chỉ máy này thấy).</p>':''}<p>${u?`<a href="${esc(u)}" data-logp="${esc(p.id)}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF gốc ↗</a>`:''}${p.local?`<a href="#bai-bao" data-openpdf="${esc(p.id)}" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF ↗</a>`:''}${p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">doi.org/${esc(p.doi)} ↗</a>`:''}</p></div>
   <div class="grid2"><div><label for="pB">Bộ môn chính</label><select id="pB">${bmOpts(p.bm)}</select></div><div><label for="pB2">Bộ môn phụ</label><select id="pB2">${bmOpts(p.bm2)}</select></div></div>
   <div class="grid2"><div><label for="pS">Trạng thái</label><select id="pS">${Object.entries(PST).map(([k,l])=>`<option value="${k}" ${(p.status||'chua')===k?'selected':''}>${l}</option>`).join('')}</select></div><div><label for="pY">Năm</label><input id="pY" value="${esc(p.year||'')}"></div></div>
   <label for="pV">Tên tiếng Việt</label><input id="pV" value="${esc(p.titleVi||'')}">
@@ -482,6 +484,7 @@ function paperSheet(p){
       const bm=ov.querySelector('#pB').value,bm2=ov.querySelector('#pB2').value;
       const o={bm,bm2:bm2===bm?'':bm2,status:ov.querySelector('#pS').value,year:ov.querySelector('#pY').value.trim(),title:ov.querySelector('#pT').value.trim()||p.title,titleVi:ov.querySelector('#pV').value.trim(),note:ov.querySelector('#pN').value.trim()};
       if(bm!==p.bm||o.bm2!==(p.bm2||''))o.classifiedBy='tay';
+      if(o.status==='da'&&p.status!=='da')logEv('paper',p.id,p.titleVi||p.title||p.fileName);
       await upd('papers',p.id,o);closeSheet();toast('Đã lưu');
     };
     ov.querySelector('#pCal').onclick=async()=>{await addDoc('items',{date:todayS(),title:'Đọc bài: '+(p.chuDe||p.title||p.fileName),note:p.title&&p.chuDe?p.title:'',bm:p.bm||'',paperId:p.id,done:false,createdAt:new Date().toISOString()});await upd('papers',p.id,{status:(p.status==='da'?'da':'dang')});closeSheet();toast('Đã thêm vào lịch hôm nay')};
@@ -566,30 +569,60 @@ function cardSheet(c,pre){
 }
 
 /* ---- tiến bộ ---- */
+let selDay='';
+function bumpLog(ok){const d=todayS(),c=revLog()[d]||{};putLog(d,Object.assign({},c,{n:(c.n||0)+1,ok:(c.ok||0)+(ok?1:0)}))}
+function logEv(t,id,title){const d=todayS(),c=revLog()[d]||{},ev=(c.ev||[]).slice();if(ev.some(e=>e.t===t&&e.id===id))return;ev.push({t,id,title:String(title||'').slice(0,200),at:new Date().toISOString()});putLog(d,Object.assign({},c,{ev}));renderProgress()}
+const locDay=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':ymd(d)};
+function dayInfo(d){
+  const v=revLog()[d]||{},ev=v.ev||[];
+  return{rev:v.n||0,ok:v.ok||0,
+    done:items.filter(x=>x.done&&locDay(x.doneAt)===d),
+    topicRead:ev.filter(e=>e.t==='topic'),paperRead:ev.filter(e=>e.t==='paper'),
+    paperUp:papers.filter(p=>locDay(p.createdAt)===d),topicUp:topics.filter(x=>locDay(x.createdAt)===d)}}
+const dayScore=i=>i.rev+2*(i.done.length+i.topicRead.length+i.paperRead.length)+3*(i.paperUp.length+i.topicUp.length);
 function renderProgress(){
   if(!$('#pgK'))return;
-  const t=todayS(),log=revLog(),day=d=>ymd(d);
-  const act={};const bump=(d,n)=>{if(d)act[d]=(act[d]||0)+n};
-  Object.entries(log).forEach(([d,v])=>bump(d,(v&&v.n)||0));
-  items.forEach(x=>{if(x.done&&x.doneAt)bump(day(new Date(x.doneAt)),2)});
-  let streak=0,d0=parse(t);if(!act[t])d0=addDays(d0,-1);for(let d=d0;act[day(d)];d=addDays(d,-1))streak++;
+  const t=todayS(),log=revLog(),day=d=>ymd(d);if(!selDay)selDay=t;
+  const info={},sc=d=>{if(!(d in info))info[d]=dayInfo(d);return dayScore(info[d])};
+  let streak=0,d0=parse(t);if(!sc(t))d0=addDays(d0,-1);for(let d=d0;sc(day(d));d=addDays(d,-1))streak++;
   const ws=monday(new Date()),wd=[...Array(7)].map((_,i)=>day(addDays(ws,i))),wk=items.filter(x=>wd.includes(x.date)),wkd=wk.filter(x=>x.done).length;
-  let r7=0,n30=0,ok30=0;for(let i=0;i<30;i++){const v=log[day(addDays(parse(t),-i))];if(!v)continue;n30+=v.n||0;ok30+=v.ok||0;if(i<7)r7+=v.n||0}
-  $('#pgK').innerHTML=[[streak?'hot':'',streak,'Chuỗi ngày học',streak?'ngày liên tiếp':'Hôm nay học để bắt đầu'],['',wkd+'/'+wk.length,'Đã đọc tuần này',wk.length?Math.round(wkd/wk.length*100)+'% kế hoạch':'chưa lên lịch'],['',r7,'Lượt ôn thẻ 7 ngày',''],['',n30?Math.round(ok30/n30*100)+'%':'–','Tỉ lệ nhớ 30 ngày',n30?ok30+'/'+n30+' lượt':'chưa có lượt ôn']]
+  let r7=0,n30=0,ok30=0,tr7=0,tu7=0,pr7=0,pu7=0;
+  for(let i=0;i<30;i++){const d=day(addDays(parse(t),-i)),v=log[d];if(v){n30+=v.n||0;ok30+=v.ok||0}
+    if(i<7){sc(d);const f=info[d];r7+=f.rev;tr7+=f.topicRead.length;tu7+=f.topicUp.length;pr7+=f.paperRead.length;pu7+=f.paperUp.length}}
+  $('#pgK').innerHTML=[[streak?'hot':'',streak,'Chuỗi ngày học',streak?'ngày liên tiếp':'Hôm nay học để bắt đầu'],
+    ['',wkd+'/'+wk.length,'Đã đọc tuần này',wk.length?Math.round(wkd/wk.length*100)+'% kế hoạch':'chưa lên lịch'],
+    ['',r7,'Lượt ôn thẻ 7 ngày',n30?'nhớ '+Math.round(ok30/n30*100)+'% (30 ngày)':'chưa có lượt ôn'],
+    ['',tr7,'Chuyên đề đã mở 7 ngày',tu7?'+'+tu7+' chuyên đề mới':''],
+    ['',pr7,'Bài báo đã đọc 7 ngày',pu7?'+'+pu7+' bài tải lên':''],
+    ['',topics.length+' · '+papers.length,'Chuyên đề · Bài báo','tổng trong thư viện']]
     .map(([c,v,l,s])=>`<div class="${c}"><b>${esc(v)}</b><span>${esc(l)}</span>${s?`<small>${esc(s)}</small>`:''}</div>`).join('');
   $('#pgW').innerHTML=[...Array(8)].map((_,k)=>{const m=addDays(ws,-7*(7-k)),dd=[...Array(7)].map((_,i)=>day(addDays(m,i))),l=items.filter(x=>dd.includes(x.date)),dn=l.filter(x=>x.done).length,pc=l.length?Math.round(dn/l.length*100):0;
     return `<div class="wrow ${k===7?'cur':''}"><span class="wl">T${isoWeek(m)} · ${pad(m.getDate())}/${pad(m.getMonth()+1)}</span><span class="wb"><i style="width:${pc}%"></i></span><span class="wn">${l.length?dn+'/'+l.length:'–'}</span></div>`}).join('');
-  const hs=addDays(ws,-28);$('#pgH').innerHTML=[...Array(35)].map((_,i)=>{const d=day(addDays(hs,i)),v=act[d]||0,lv=d>t?'':v>=20?'l3':v>=8?'l2':v>0?'l1':'';
-    return `<div class="${lv} ${d===t?'t':''}" title="${esc(d.split('-').reverse().join('/'))}: ${v} hoạt động" style="${d>t?'opacity:.35':''}"></div>`}).join('');
+  const hs=addDays(ws,-28);$('#pgH').innerHTML=[...Array(35)].map((_,i)=>{const d=day(addDays(hs,i)),fut=d>t,v=fut?0:sc(d),lv=fut?'':v>=20?'l3':v>=8?'l2':v>0?'l1':'';
+    return `<button type="button" class="${lv} ${d===t?'t':''} ${d===selDay?'sel':''}" data-day="${d}" ${fut?'disabled':''} aria-label="${esc(d.split('-').reverse().join('/'))}: ${v} hoạt động"></button>`}).join('');
+  sc(selDay);const f=info[selDay],dl=parse(selDay);
+  const li=(arr,fn)=>arr.length?`<ul class="dlist">${arr.map(x=>`<li>${esc(fn(x))}</li>`).join('')}</ul>`:'';
+  const blocks=[
+    ['Đọc theo lịch',f.done,x=>x.title],['Chuyên đề đã mở',f.topicRead,x=>x.title],['Bài báo đã đọc',f.paperRead,x=>x.title],
+    ['Bài báo tải lên',f.paperUp,x=>x.titleVi||x.title||x.fileName],['Chuyên đề thêm mới',f.topicUp,x=>x.title]].filter(b=>b[1].length);
+  $('#pgD').innerHTML=`<h4>${selDay===t?'Hôm nay':DN[(dl.getDay()+6)%7]} · ${pad(dl.getDate())}/${pad(dl.getMonth()+1)}/${dl.getFullYear()}</h4>`+
+    (f.rev?`<p class="dk">Ôn thẻ: <b>${f.rev}</b> lượt, nhớ ${f.ok}/${f.rev}</p>`:'')+
+    blocks.map(([h,a,fn])=>`<p class="dk">${h} (${a.length})</p>${li(a,fn)}`).join('')+
+    (!f.rev&&!blocks.length?'<p class="empty">Không có hoạt động nào được ghi lại.</p>':'');
   const cnt={moi:0,hoc:0,nho:0,thuoc:0};cards.forEach(c=>{if(!c.reps&&!c.learning)cnt.moi++;else if(c.learning)cnt.hoc++;else if((c.interval||0)>=21)cnt.thuoc++;else cnt.nho++});
   const CC=[['moi','Mới','var(--line)'],['hoc','Đang học lại','var(--acc)'],['nho','Đang nhớ (< 21 ngày)','var(--xt)'],['thuoc','Thuộc (≥ 21 ngày)','var(--ok)']],tot=cards.length;
   $('#pgC').innerHTML=tot?`<div class="stk">${CC.map(([k,,c])=>cnt[k]?`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`:'').join('')}</div><div class="lg">${CC.map(([k,l,c])=>`<span style="--c:${c}">${l}: <b>${cnt[k]}</b></span>`).join('')}</div>`:'<div class="empty">Chưa có thẻ nào. Gửi danh sách vấn đề cho Claude để tạo thẻ.</div>';
-  const keys=[...BM.map(b=>b[0])].filter(k=>topics.some(x=>x.bm===k)||items.some(x=>x.bm===k)||cards.some(x=>x.bm===k)||papers.some(x=>x.bm===k));
-  const f=(a,b)=>b?`${a}/${b}`:'–';
-  $('#pgB').innerHTML=keys.length?`<table class="bmt"><thead><tr><th>Bộ môn</th><th>Chuyên đề</th><th>Đã đọc</th><th>Thẻ thuộc</th><th>Bài báo đã đọc</th></tr></thead><tbody>${keys.map(k=>{const it=items.filter(x=>x.bm===k),cd=cards.filter(x=>x.bm===k),pp=papers.filter(x=>x.bm===k);
-    return `<tr style="--c:${bmCol(k)}"><td><i></i>${esc(bmName(k))}</td><td>${topics.filter(x=>x.bm===k).length||'–'}</td><td>${f(it.filter(x=>x.done).length,it.length)}</td><td>${f(cd.filter(x=>x.reps&&!x.learning&&(x.interval||0)>=21).length,cd.length)}</td><td>${f(pp.filter(x=>x.status==='da').length,pp.length)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa có dữ liệu theo bộ môn.</div>';
-  const first=Object.keys(log).sort()[0];$('#pgNote').textContent='Lượt ôn thẻ được ghi nhận từ '+(first?first.split('-').reverse().join('/'):'hôm nay')+'. "Thuộc" là thẻ có khoảng ôn từ 21 ngày trở lên, tương đương thẻ "mature" trong Anki.';
+  const keys=BM.map(b=>b[0]).filter(k=>topics.some(x=>x.bm===k)||items.some(x=>x.bm===k)||cards.some(x=>x.bm===k)||papers.some(x=>x.bm===k));
+  const opened=new Set(Object.values(log).flatMap(v=>(v&&v.ev||[]).filter(e=>e.t==='topic').map(e=>e.id)));
+  const fr=(a,b)=>b?`${a}/${b}`:'–';
+  $('#pgB').innerHTML=keys.length?`<table class="bmt"><thead><tr><th>Bộ môn</th><th>Chuyên đề đã mở</th><th>Bài báo đã đọc</th><th>Lịch đã đọc</th><th>Thẻ thuộc</th></tr></thead><tbody>${keys.map(k=>{const tp=topics.filter(x=>x.bm===k),it=items.filter(x=>x.bm===k),cd=cards.filter(x=>x.bm===k),pp=papers.filter(x=>x.bm===k);
+    return `<tr style="--c:${bmCol(k)}"><td><i></i>${esc(bmName(k))}</td><td>${fr(tp.filter(x=>opened.has(x.id)).length,tp.length)}</td><td>${fr(pp.filter(x=>x.status==='da').length,pp.length)}</td><td>${fr(it.filter(x=>x.done).length,it.length)}</td><td>${fr(cd.filter(x=>x.reps&&!x.learning&&(x.interval||0)>=21).length,cd.length)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa có dữ liệu theo bộ môn.</div>';
+  const first=Object.keys(log).sort()[0];$('#pgNote').textContent='Việc mở chuyên đề, đọc bài báo và ôn thẻ được ghi nhận từ '+(first?first.split('-').reverse().join('/'):'hôm nay')+'. "Bài báo đã đọc" tính khi bạn mở PDF hoặc chuyển trạng thái sang Đã đọc. "Thuộc" là thẻ có khoảng ôn từ 21 ngày trở lên.';
 }
+document.addEventListener('click',e=>{const a=e.target.closest('a.op,[data-openpdf],[data-openhtml],[data-logp]');if(!a)return;
+  const tr=a.closest('[data-tid]'),pr=a.closest('[data-pid]');
+  if(a.dataset.openhtml||tr){const t=topics.find(x=>x.id===(a.dataset.openhtml||tr.dataset.tid));if(t)logEv('topic',t.id,t.title);return}
+  const id=a.dataset.openpdf||a.dataset.logp||(pr&&pr.dataset.pid),p=papers.find(x=>x.id===id);if(p)logEv('paper',p.id,p.titleVi||p.title||p.fileName)},true);
 
 /* ---- routing & events ---- */
 const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo','nhap'];
@@ -658,6 +691,7 @@ const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(f.length)handleFiles(f)});
+$('#pgH').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
 window.addEventListener('hashchange',route);
 route();render();
 
