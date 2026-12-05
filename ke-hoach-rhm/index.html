@@ -175,6 +175,35 @@ nav.tabs a.on{color:var(--acc)}
     <div id="paperList"></div>
   </section>
 
+  <style>
+  .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+  .pk div{background:var(--soft);border-radius:12px;padding:12px 10px}.pk b{display:block;font-size:26px;line-height:1.1}.pk span{font-size:12px;color:var(--mut)}.pk small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+  .pk .hot b{color:var(--acc)}
+  .ph{font-size:17px;margin:22px 0 8px}
+  .wrow{display:grid;grid-template-columns:86px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px;padding:4px 0}
+  .wrow .wl{color:var(--mut);white-space:nowrap}.wrow .wb{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.wrow .wb i{display:block;height:100%;background:var(--ok);border-radius:7px}
+  .wrow .wn{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wrow.cur .wl{color:var(--acc);font-weight:600}
+  .heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
+  .heat div{aspect-ratio:1;border-radius:5px;background:var(--soft);position:relative}.heat div.t{outline:2px solid var(--acc);outline-offset:-2px}
+  .heat .l1{background:color-mix(in srgb,var(--ok) 30%,var(--soft))}.heat .l2{background:color-mix(in srgb,var(--ok) 60%,var(--soft))}.heat .l3{background:var(--ok)}
+  .hdn{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px;font-size:11px;color:var(--mut);text-align:center;margin-bottom:4px}
+  .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--soft)}.stk i{display:block;height:100%}
+  .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+  .bmt{width:100%;border-collapse:collapse;font-size:14px}.bmt th{font-size:12px;color:var(--mut);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}.bmt th:first-child{text-align:left}
+  .bmt td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bmt td:first-child{text-align:left;white-space:normal}
+  .bmt td:first-child i{display:inline-block;width:8px;height:16px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:-3px}
+  @media(max-width:600px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.bmt{font-size:13px}}
+  </style>
+  <section id="v-tien-bo" hidden>
+    <div class="pk" id="pgK"></div>
+    <h3 class="ph">Đọc theo tuần</h3><div id="pgW"></div>
+    <h3 class="ph">Hoạt động 5 tuần gần nhất</h3><div class="hdn"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="heat" id="pgH"></div>
+    <p class="hint">Mỗi ô là một ngày: màu càng đậm là ôn thẻ và đọc càng nhiều. Ô viền đỏ là hôm nay.</p>
+    <h3 class="ph">Thẻ ôn tập</h3><div id="pgC"></div>
+    <h3 class="ph">Theo bộ môn</h3><div class="scroll" id="pgB"></div>
+    <p class="hint" id="pgNote"></p>
+  </section>
+
   <section id="v-nhap" hidden>
     <h2>Nhập nhanh danh sách</h2>
     <p class="hint">Mỗi dòng một vấn đề cần đọc. Có thể ghi chú sau dấu “ – ”, ví dụ: <i>Viêm quanh chóp mạn – chỉ định nội nha lại hay phẫu thuật</i></p>
@@ -194,9 +223,10 @@ nav.tabs a.on{color:var(--acc)}
 </main>
 <nav class="tabs" id="tabs">
   <a href="#tuan" data-v="tuan"><b>▦</b>Lịch tuần</a>
-  <a href="#on-tap" data-v="on-tap"><b>◐</b>Ôn tập<span id="dueBadge"></span></a>
+  <a href="#on-tap" data-v="on-tap"><b>↻</b>Ôn tập<span id="dueBadge"></span></a>
   <a href="#chuyen-de" data-v="chuyen-de"><b>❏</b>Chuyên đề</a>
   <a href="#bai-bao" data-v="bai-bao"><b>▤</b>Bài báo</a>
+  <a href="#tien-bo" data-v="tien-bo"><b>↗</b>Tiến bộ</a>
   <a href="#nhap" data-v="nhap"><b>＋</b>Nhập</a>
 </nav>
 <div id="ovHost"></div>
@@ -265,9 +295,11 @@ function setStatus(m,warn){const s=$('#status');if(!m){s.hidden=true;return}s.hi
 const COLS=['items','topics','cards','papers'],KEY='ke-hoach-rhm-v1';
 const blank=()=>({edits:{items:{},topics:{},cards:{},papers:{}},deleted:{items:[],topics:[],cards:[],papers:[]}});
 let store=blank();
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);store=blank();COLS.forEach(k=>{Object.assign(store.edits[k],(o.edits||{})[k]||{});store.deleted[k]=((o.deleted||{})[k]||[]).slice()})}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);store=blank();COLS.forEach(k=>{Object.assign(store.edits[k],(o.edits||{})[k]||{});store.deleted[k]=((o.deleted||{})[k]||[]).slice()});store.log=o.log||{}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast('Trình duyệt không cho lưu — hãy tắt chế độ ẩn danh');return false}}
 const D=()=>window.DATA||{};
+const revLog=()=>store.log||{};
+function bumpLog(ok){const d=todayS();store.log=store.log||{};const c=store.log[d]||{n:0,ok:0};store.log[d]={n:c.n+1,ok:c.ok+(ok?1:0)};save()}
 function build(col){const seed=(D()[col]||[]).filter(o=>o&&o.id),ids=new Set(seed.map(o=>o.id)),del=new Set(store.deleted[col]),ed=store.edits[col];
   return[...seed.filter(o=>!del.has(o.id)).map(o=>Object.assign({},o,ed[o.id]||{},{id:o.id})),...Object.entries(ed).filter(([id])=>!ids.has(id)&&!del.has(id)).map(([id,o])=>Object.assign({},o,{id,mine:true}))]}
 function sync(){items=build('items');topics=build('topics');cards=build('cards');papers=build('papers');render()}
@@ -505,8 +537,8 @@ async function grade(g){
   const o={lastReviewed:now,firstSeen:c.firstSeen||t,interval:iv,due:ymd(addDays(parse(t),iv))};
   if(g===0)Object.assign(o,{ease:Math.max(1.3,e-.2),learning:true,lapses:(c.lapses||0)+(c.reps>0&&!c.learning?1:0)});
   else Object.assign(o,{ease:Math.max(1.3,e+(g===1?-.15:g===3?.15:0)),learning:false,reps:(c.reps||0)+1});
-  flipped=false;curId=null;
-  await upd('cards',c.id,o);renderReview();
+  flipped=false;curId=null;bumpLog(g>=1);
+  await upd('cards',c.id,o);renderReview();renderProgress();
 }
 function renderCardList(){
   if($('#cardMgr').hidden)return;
@@ -533,10 +565,36 @@ function cardSheet(c,pre){
   });
 }
 
+/* ---- tiến bộ ---- */
+function renderProgress(){
+  if(!$('#pgK'))return;
+  const t=todayS(),log=revLog(),day=d=>ymd(d);
+  const act={};const bump=(d,n)=>{if(d)act[d]=(act[d]||0)+n};
+  Object.entries(log).forEach(([d,v])=>bump(d,(v&&v.n)||0));
+  items.forEach(x=>{if(x.done&&x.doneAt)bump(day(new Date(x.doneAt)),2)});
+  let streak=0,d0=parse(t);if(!act[t])d0=addDays(d0,-1);for(let d=d0;act[day(d)];d=addDays(d,-1))streak++;
+  const ws=monday(new Date()),wd=[...Array(7)].map((_,i)=>day(addDays(ws,i))),wk=items.filter(x=>wd.includes(x.date)),wkd=wk.filter(x=>x.done).length;
+  let r7=0,n30=0,ok30=0;for(let i=0;i<30;i++){const v=log[day(addDays(parse(t),-i))];if(!v)continue;n30+=v.n||0;ok30+=v.ok||0;if(i<7)r7+=v.n||0}
+  $('#pgK').innerHTML=[[streak?'hot':'',streak,'Chuỗi ngày học',streak?'ngày liên tiếp':'Hôm nay học để bắt đầu'],['',wkd+'/'+wk.length,'Đã đọc tuần này',wk.length?Math.round(wkd/wk.length*100)+'% kế hoạch':'chưa lên lịch'],['',r7,'Lượt ôn thẻ 7 ngày',''],['',n30?Math.round(ok30/n30*100)+'%':'–','Tỉ lệ nhớ 30 ngày',n30?ok30+'/'+n30+' lượt':'chưa có lượt ôn']]
+    .map(([c,v,l,s])=>`<div class="${c}"><b>${esc(v)}</b><span>${esc(l)}</span>${s?`<small>${esc(s)}</small>`:''}</div>`).join('');
+  $('#pgW').innerHTML=[...Array(8)].map((_,k)=>{const m=addDays(ws,-7*(7-k)),dd=[...Array(7)].map((_,i)=>day(addDays(m,i))),l=items.filter(x=>dd.includes(x.date)),dn=l.filter(x=>x.done).length,pc=l.length?Math.round(dn/l.length*100):0;
+    return `<div class="wrow ${k===7?'cur':''}"><span class="wl">T${isoWeek(m)} · ${pad(m.getDate())}/${pad(m.getMonth()+1)}</span><span class="wb"><i style="width:${pc}%"></i></span><span class="wn">${l.length?dn+'/'+l.length:'–'}</span></div>`}).join('');
+  const hs=addDays(ws,-28);$('#pgH').innerHTML=[...Array(35)].map((_,i)=>{const d=day(addDays(hs,i)),v=act[d]||0,lv=d>t?'':v>=20?'l3':v>=8?'l2':v>0?'l1':'';
+    return `<div class="${lv} ${d===t?'t':''}" title="${esc(d.split('-').reverse().join('/'))}: ${v} hoạt động" style="${d>t?'opacity:.35':''}"></div>`}).join('');
+  const cnt={moi:0,hoc:0,nho:0,thuoc:0};cards.forEach(c=>{if(!c.reps&&!c.learning)cnt.moi++;else if(c.learning)cnt.hoc++;else if((c.interval||0)>=21)cnt.thuoc++;else cnt.nho++});
+  const CC=[['moi','Mới','var(--line)'],['hoc','Đang học lại','var(--acc)'],['nho','Đang nhớ (< 21 ngày)','var(--xt)'],['thuoc','Thuộc (≥ 21 ngày)','var(--ok)']],tot=cards.length;
+  $('#pgC').innerHTML=tot?`<div class="stk">${CC.map(([k,,c])=>cnt[k]?`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`:'').join('')}</div><div class="lg">${CC.map(([k,l,c])=>`<span style="--c:${c}">${l}: <b>${cnt[k]}</b></span>`).join('')}</div>`:'<div class="empty">Chưa có thẻ nào. Gửi danh sách vấn đề cho Claude để tạo thẻ.</div>';
+  const keys=[...BM.map(b=>b[0])].filter(k=>topics.some(x=>x.bm===k)||items.some(x=>x.bm===k)||cards.some(x=>x.bm===k)||papers.some(x=>x.bm===k));
+  const f=(a,b)=>b?`${a}/${b}`:'–';
+  $('#pgB').innerHTML=keys.length?`<table class="bmt"><thead><tr><th>Bộ môn</th><th>Chuyên đề</th><th>Đã đọc</th><th>Thẻ thuộc</th><th>Bài báo đã đọc</th></tr></thead><tbody>${keys.map(k=>{const it=items.filter(x=>x.bm===k),cd=cards.filter(x=>x.bm===k),pp=papers.filter(x=>x.bm===k);
+    return `<tr style="--c:${bmCol(k)}"><td><i></i>${esc(bmName(k))}</td><td>${topics.filter(x=>x.bm===k).length||'–'}</td><td>${f(it.filter(x=>x.done).length,it.length)}</td><td>${f(cd.filter(x=>x.reps&&!x.learning&&(x.interval||0)>=21).length,cd.length)}</td><td>${f(pp.filter(x=>x.status==='da').length,pp.length)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa có dữ liệu theo bộ môn.</div>';
+  const first=Object.keys(log).sort()[0];$('#pgNote').textContent='Lượt ôn thẻ được ghi nhận từ '+(first?first.split('-').reverse().join('/'):'hôm nay')+'. "Thuộc" là thẻ có khoảng ôn từ 21 ngày trở lên, tương đương thẻ "mature" trong Anki.';
+}
+
 /* ---- routing & events ---- */
-const views=['tuan','on-tap','chuyen-de','bai-bao','nhap'];
+const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo','nhap'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tuan';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';$('#wkProg').hidden=v!=='tuan';}
-function render(){renderWeek();renderTopics();renderReview();renderCardList();renderPapers()}
+function render(){renderWeek();renderTopics();renderReview();renderCardList();renderPapers();renderProgress()}
 
 document.addEventListener('click',async e=>{
   if(e.target.closest('#ovHost'))return;
@@ -553,7 +611,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.k!==undefined){kFilter=b.dataset.k;renderTopics();return}
   if(b.classList.contains('card')){if(e.target.closest('a'))return;const t=topics.find(x=>x.id===b.dataset.tid);if(t)topicSheet(t);return}
   const li=b.closest('.it');const x=li&&items.find(i=>i.id===li.dataset.id);if(!x)return;
-  if(b.dataset.act==='tog')await upd('items',x.id,{done:!x.done});
+  if(b.dataset.act==='tog'){await upd('items',x.id,{done:!x.done,doneAt:!x.done?new Date().toISOString():''});renderProgress()}
   if(b.dataset.act==='menu')itemSheet(x);
 });
 document.addEventListener('submit',async e=>{
@@ -610,7 +668,7 @@ $('#bkOut').onclick=()=>{
   catch(e){const o=$('#copyOut');o.hidden=false;o.value=txt;o.select();toast('Hãy chọn và sao chép thủ công')}
 };
 $('#bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const o=JSON.parse(await f.text());const s=o.store||o;if(!s.edits)throw 0;store=blank();COLS.forEach(k=>{Object.assign(store.edits[k],s.edits[k]||{});store.deleted[k]=((s.deleted||{})[k]||[]).slice()});save();sync();toast('Đã khôi phục')}
+  try{const o=JSON.parse(await f.text());const s=o.store||o;if(!s.edits)throw 0;store=blank();COLS.forEach(k=>{Object.assign(store.edits[k],s.edits[k]||{});store.deleted[k]=((s.deleted||{})[k]||[]).slice()});store.log=s.log||{};save();sync();toast('Đã khôi phục')}
   catch(err){toast('File sao lưu không hợp lệ')}};
 if(!window.DATA)setStatus('Không tải được data.js — kiểm tra mạng rồi tải lại trang. Các mục bạn tự thêm vẫn còn.',true);
 $('#dataInfo').textContent=D().updated?'Nội dung từ Claude cập nhật: '+String(D().updated).split('-').reverse().join('/'):'';
