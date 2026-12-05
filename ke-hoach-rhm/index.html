@@ -110,7 +110,7 @@ nav.tabs a.on{color:var(--acc)}
 .crow .f{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .lim{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}.lim input{width:90px}
 .tc{display:flex;align-items:center;gap:12px;border-left:4px solid var(--c,var(--line));padding:12px 4px 12px 12px}.tc .tt{flex:1}.tc h3{font-size:16px}.tc .meta{margin-top:1px}.card a.op{flex:none;margin:0;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--soft);text-decoration:none}
-#kChips,#shelf{display:none}.drop{display:none}.grp{margin:10px 0 4px}.grp summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-bottom:2px solid var(--c);min-height:44px}.grp summary::-webkit-details-marker{display:none}.grp summary i{width:10px;height:22px;border-radius:3px;background:var(--c)}.grp summary b{flex:1;font-size:17px}.grp summary span{font-size:13px;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 9px}.grp summary::after{content:'▾';color:var(--mut);transition:transform .2s}.grp:not([open]) summary::after{transform:rotate(-90deg)}
+#kChips,#shelf{display:none}.drop{display:none}.tc .en{font-size:13px;color:var(--mut);font-style:italic;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.grp{margin:10px 0 4px}.grp summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-bottom:2px solid var(--c);min-height:44px}.grp summary::-webkit-details-marker{display:none}.grp summary i{width:10px;height:22px;border-radius:3px;background:var(--c)}.grp summary b{flex:1;font-size:17px}.grp summary span{font-size:13px;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 9px}.grp summary::after{content:'▾';color:var(--mut);transition:transform .2s}.grp:not([open]) summary::after{transform:rotate(-90deg)}
 @media(max-width:600px){.day{grid-template-columns:52px minmax(0,1fr);gap:8px}.dl span{font-size:24px}nav.tabs a{font-size:11px}}
 </style>
 </head>
@@ -169,7 +169,7 @@ nav.tabs a.on{color:var(--acc)}
       <input id="pf" type="file" accept="application/pdf,.pdf" multiple hidden>
     </div>
     <div class="jobs" id="jobs"></div>
-    <div class="search"><input id="pq" type="search" placeholder="Tìm tiêu đề, tác giả, từ khoá…"><label class="btn ghost" for="pf" id="pfBtn" style="display:grid;place-items:center;margin:0;color:var(--ink);font-size:16px;cursor:pointer;flex:none">Tải PDF</label><select id="pst" aria-label="Lọc trạng thái" style="width:auto;flex:none"><option value="">Mọi trạng thái</option><option value="chua">Chưa đọc</option><option value="dang">Đang đọc</option><option value="da">Đã đọc</option></select></div>
+    <div class="search"><input id="pq" type="search" placeholder="Tìm tiêu đề, tác giả, từ khoá…"><label class="btn ghost" for="pf" id="pfBtn" style="display:grid;place-items:center;margin:0;color:var(--ink);font-size:16px;cursor:pointer;flex:none">Tải PDF (máy này)</label><select id="pst" aria-label="Lọc trạng thái" style="width:auto;flex:none"><option value="">Mọi trạng thái</option><option value="chua">Chưa đọc</option><option value="dang">Đang đọc</option><option value="da">Đã đọc</option></select></div>
     <div class="shelf" id="shelf"></div>
     <div id="paperList"></div>
   </section>
@@ -333,13 +333,13 @@ function renderTopics(){
 const PST={chua:'Chưa đọc',dang:'Đang đọc',da:'Đã đọc'};
 function renderPapers(){
   const q=$('#pq').value.trim().toLowerCase(),st=$('#pst').value;
-  const list=papers.filter(p=>(!st||(p.status||'chua')===st)&&(!q||[p.title,p.authors,p.journal,p.year,p.chuDe,p.tomTat,(p.tuKhoa||[]).join(' '),p.fileName,bmName(p.bm)].join(' ').toLowerCase().includes(q)))
+  const list=papers.filter(p=>(!st||(p.status||'chua')===st)&&(!q||[p.titleVi,p.title,p.authors,p.journal,p.year,p.chuDe,p.tomTat,(p.tuKhoa||[]).join(' '),p.fileName,bmName(p.bm)].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   if(!list.length){$('#paperList').innerHTML=`<div class="empty">${papers.length?'Không có bài khớp bộ lọc.':'Chưa có bài báo nào. Tải PDF lên ở khung phía trên, hoặc gửi PDF cho Claude trong chat.'}</div>`;return}
   const au=p=>p.authors?String(p.authors).split(/[,;]/)[0].trim()+(String(p.authors).match(/[,;]/)?' et al.':''):'';
   const row=p=>{const u=safeUrl(p.url),s=p.status||'chua';
     const open=u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:p.local?`<a class="op" href="#bai-bao" data-openpdf="${esc(p.id)}">Mở ↗</a>`:p.doi?`<a class="op" href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>`:'';
-    return `<div class="card tc" data-pid="${esc(p.id)}" style="--c:${bmCol(p.bm)}"><div class="tt"><h3>${esc(p.title||p.fileName||'Bài báo')}</h3><div class="meta">${[au(p),p.year].filter(Boolean).map(esc).join(' · ')}${s!=='chua'?` · <span class="ps ${s}">${PST[s]}</span>`:''}</div></div>${open}</div>`};
+    return `<div class="card tc" data-pid="${esc(p.id)}" style="--c:${bmCol(p.bm)}"><div class="tt"><h3>${esc(p.titleVi||p.title||p.fileName||'Bài báo')}</h3>${p.titleVi&&p.title?`<div class="en">${esc(p.title)}</div>`:''}<div class="meta">${[au(p),p.year].filter(Boolean).map(esc).join(' · ')}${s!=='chua'?` · <span class="ps ${s}">${PST[s]}</span>`:''}</div></div>${open}</div>`};
   const groups=[...BM.map(b=>b[0]),''].map(k=>[k,list.filter(p=>(BMK[p.bm]?p.bm:'')===k)]).filter(g=>g[1].length);
   $('#paperList').innerHTML=groups.map(([k,l])=>`<details class="grp" open style="--c:${k?bmCol(k):'var(--mut)'}"><summary><i></i><b>${esc(k?bmName(k):'Chưa xếp mục')}</b><span>${l.length}</span></summary>${l.map(row).join('')}</details>`).join('');
 }
@@ -430,7 +430,7 @@ function topicSheet(t,pre){
 function paperSheet(p){
   const u=safeUrl(p.url);
   const by={claude:'Claude phân loại',['tu-khoa']:'Xếp theo từ khoá',tay:'Bạn đã chỉnh tay'}[p.classifiedBy]||'';
-  openSheet(`<h3>${esc(p.title||p.fileName)}</h3>
+  openSheet(`<h3>${esc(p.titleVi||p.title||p.fileName)}</h3>${p.titleVi&&p.title?`<p class="en" style="margin:2px 0 0">${esc(p.title)}</p>`:''}
   <div class="detail"><p class="meta">${[p.authors,p.journal,p.year].filter(Boolean).map(esc).join(' · ')}${p.pages?' · '+esc(p.pages)+' trang':''}</p>
   <div class="tags">${bmChip(p.bm||'khac')}${p.bm2?bmChip(p.bm2):''}${p.loai?`<span class="chip">${esc(p.loai)}</span>`:''}<span class="by">${esc(by)}</span></div>
   ${p.chuDe?`<p><span class="lab">Chủ đề:</span> ${esc(p.chuDe)}</p>`:''}
@@ -439,13 +439,14 @@ function paperSheet(p){
   ${p.local&&!p.tomTat?'<p class="by">PDF lưu trong máy này — tóm tắt tiếng Việt: gửi bài cho Claude trong chat.</p>':''}${!p.local&&!safeUrl(p.url)?'<p class="by">Bản gốc PDF chưa có trên máy này. Bấm “Gắn PDF từ máy” để lưu tệp vào máy (chỉ máy này thấy).</p>':''}<p>${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF gốc ↗</a>`:''}${p.local?`<a href="#bai-bao" data-openpdf="${esc(p.id)}" style="color:var(--ok);font-weight:600;margin-right:14px">Mở PDF ↗</a>`:''}${p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">doi.org/${esc(p.doi)} ↗</a>`:''}</p></div>
   <div class="grid2"><div><label for="pB">Bộ môn chính</label><select id="pB">${bmOpts(p.bm)}</select></div><div><label for="pB2">Bộ môn phụ</label><select id="pB2">${bmOpts(p.bm2)}</select></div></div>
   <div class="grid2"><div><label for="pS">Trạng thái</label><select id="pS">${Object.entries(PST).map(([k,l])=>`<option value="${k}" ${(p.status||'chua')===k?'selected':''}>${l}</option>`).join('')}</select></div><div><label for="pY">Năm</label><input id="pY" value="${esc(p.year||'')}"></div></div>
-  <label for="pT">Tiêu đề</label><input id="pT" value="${esc(p.title||'')}">
+  <label for="pV">Tên tiếng Việt</label><input id="pV" value="${esc(p.titleVi||'')}">
+  <label for="pT">Tên gốc (tiếng Anh)</label><input id="pT" value="${esc(p.title||'')}">
   <label for="pN">Ghi chú của bạn</label><textarea id="pN" style="min-height:90px" placeholder="Ý áp dụng lâm sàng, câu hỏi cần tra thêm…">${esc(p.note||'')}</textarea>
   <div class="acts"><button class="btn" id="pSave">Lưu</button><button class="btn ghost" id="pCal">→ Thêm vào lịch hôm nay</button>${!p.local&&!safeUrl(p.url)?'<label class="btn ghost" style="display:grid;place-items:center;flex:1 1 140px;margin:0;color:var(--ink);font-size:16px;cursor:pointer">Gắn PDF từ máy<input id="pAtt" type="file" accept="application/pdf,.pdf" hidden></label>':''}<button class="btn red" id="pDel">Xoá bài</button></div>`,ov=>{
     const att=ov.querySelector('#pAtt');if(att)att.onchange=async()=>{const f=att.files[0];if(!f)return;try{await pdfPut(p.id,f);await upd('papers',p.id,{local:true});closeSheet();toast('Đã gắn PDF vào bài')}catch(e){toast('Máy không cho lưu tệp')}};
     ov.querySelector('#pSave').onclick=async()=>{
       const bm=ov.querySelector('#pB').value,bm2=ov.querySelector('#pB2').value;
-      const o={bm,bm2:bm2===bm?'':bm2,status:ov.querySelector('#pS').value,year:ov.querySelector('#pY').value.trim(),title:ov.querySelector('#pT').value.trim()||p.title,note:ov.querySelector('#pN').value.trim()};
+      const o={bm,bm2:bm2===bm?'':bm2,status:ov.querySelector('#pS').value,year:ov.querySelector('#pY').value.trim(),title:ov.querySelector('#pT').value.trim()||p.title,titleVi:ov.querySelector('#pV').value.trim(),note:ov.querySelector('#pN').value.trim()};
       if(bm!==p.bm||o.bm2!==(p.bm2||''))o.classifiedBy='tay';
       await upd('papers',p.id,o);closeSheet();toast('Đã lưu');
     };
