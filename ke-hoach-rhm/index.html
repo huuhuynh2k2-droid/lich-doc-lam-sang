@@ -103,7 +103,16 @@ nav.tabs a.on{color:var(--acc)}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.ck:first-of-type{border-top:0}.ck>i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;border:2px solid var(--line);color:var(--mut)}.ck.ok>i{background:var(--ok);border-color:var(--ok);color:#fff}.ck.no>i{border-color:var(--acc)}.ck b{display:block;font-size:15px}.ck span{font-size:13px;color:var(--mut)}.ck .dlist{margin-top:3px}.ck.na b{color:var(--mut);font-weight:600}
 .wkh{display:flex;align-items:center;gap:8px;margin:6px 0}.wkh b{flex:1;text-align:center}.wkh button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px}.wkh button:disabled{opacity:.3}
 .wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wkd button{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:inherit}.wkd span{font-size:12px;color:var(--mut)}.wkd b{font-size:15px}.wkd .g1{background:color-mix(in srgb,var(--ok) 25%,var(--bg))}.wkd .g2{background:var(--ok);border-color:var(--ok);color:#fff}.wkd .g2 span{color:#fff}.wkd .t{outline:2px solid var(--acc);outline-offset:-2px}.wkd .sel{box-shadow:0 0 0 2px var(--band)}.wkd .fut{opacity:.35}.wkd em{position:absolute;top:2px;right:6px;font-style:normal;font-weight:700;color:var(--acc)}
-#pgW .dday{margin-top:10px}.rph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 8px}.rph .ph{flex:1}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:var(--bg);padding:0 14px;min-height:38px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--band);color:#fff}.rpt{overflow-x:auto}.rpt table{width:100%;border-collapse:collapse;font-size:14px}.rpt th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}.rpt th:first-child,.rpt td:first-child{text-align:left}.rpt td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rpt td:first-child{white-space:normal}.rpt tr[data-rk]{cursor:pointer}.rpt tr.sel{background:var(--soft)}.rpt small{color:var(--mut)}.rpt em{font-style:normal;font-size:11px;margin-left:3px}.rpt .up{color:var(--ok)}.rpt .dn{color:var(--acc)}.nb{color:var(--acc);font-size:11px}.wnote .mut{color:var(--mut)}
+#pgW .dday{margin-top:10px}.pcard{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px;background:var(--bg)}
+.dh{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}.dh b{flex:1;font-size:16px}.dh span{font-size:13px;color:var(--mut);font-weight:600}.dh span.ok{color:var(--ok)}
+.tls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:560px){.tls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:10px;border-radius:12px;background:var(--soft)}.tl i{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--mut);background:var(--bg)}.tl b{font-size:14px;line-height:1.2}.tl span{font-size:13px;color:var(--mut)}
+.tl.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.tl.ok i{background:var(--ok);color:#fff}.tl.no i{color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.tl.na b,.tl.na span{color:var(--mut)}.tl.na{opacity:.75}
+.nm{margin:10px 2px 0}.nm p{margin:0 0 2px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.nm .dlist li{font-size:14px;line-height:1.45}
+.yday{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--bg)}.yday summary{display:flex;gap:10px;align-items:center;padding:11px 12px;cursor:pointer;list-style:none}.yday summary::-webkit-details-marker{display:none}.yday summary b{font-size:14px}.yday summary span{flex:1;font-size:13px;color:var(--mut)}.yday summary i{font-style:normal;color:var(--mut);transition:transform .15s}.yday[open] summary i{transform:rotate(90deg)}.yday>.nm{padding:0 12px 10px}.yday[data-empty] summary{cursor:default}
+.wsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.wsum div{padding:10px 8px;text-align:center;border-left:1px solid var(--line)}.wsum div:first-child{border-left:0}.wsum b{display:block;font-size:20px;line-height:1.1}.wsum span{font-size:12px;color:var(--mut)}
+.more{display:block;margin-top:2px}.more summary{display:list-item;white-space:nowrap}.wnote{font-size:14px}.wnote b{font-size:14px}.wnote p{font-size:14px}.wkd em{top:1px;right:4px;font-size:12px;line-height:1}@media(max-width:560px){.rpt table{font-size:13px}.rpt td,.rpt th{padding-left:3px;padding-right:3px}.wsum b{font-size:18px}.wsum span{font-size:11px}}
+.rph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 8px}.rph .ph{flex:1}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:var(--bg);padding:0 14px;min-height:38px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--band);color:#fff}.rpt{overflow-x:auto}.rpt table{width:100%;border-collapse:collapse;font-size:14px}.rpt th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}.rpt th:first-child,.rpt td:first-child{text-align:left}.rpt td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rpt td:first-child{white-space:normal}.rpt tr[data-rk]{cursor:pointer}.rpt tr.sel{background:var(--soft)}.rpt small{color:var(--mut)}.rpt em{font-style:normal;font-size:11px;margin-left:3px}.rpt .up{color:var(--ok)}.rpt .dn{color:var(--acc)}.nb{color:var(--acc);font-size:11px}.wnote .mut{color:var(--mut)}
 .more summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}.wnote{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:8px}.wnote p{margin:4px 0 0;white-space:pre-wrap;line-height:1.55}
 .daynote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:1px solid #f3c98b;color:inherit;text-decoration:none}.daynote b{font-size:16px}.daynote span{color:var(--mut);font-size:14px;flex:1;min-width:150px}.daynote i{font-style:normal;font-weight:700;color:var(--acc)}.daynote.ok{background:var(--soft);border-color:var(--line)}@media(prefers-color-scheme:dark){.daynote{background:#3a2a12;border-color:#6b4a1c}}
 .src{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.src>div{flex:1;min-width:0}.src span{display:block;font-size:12px;color:var(--mut)}.src b{display:block;line-height:1.3}.src small{display:block;color:var(--mut);margin-top:2px}.src a.op{flex:none;min-height:42px;display:grid;place-items:center;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ok);white-space:nowrap}
@@ -205,12 +214,11 @@ nav.tabs a.on{color:var(--acc)}
   @media(max-width:600px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.bmt{font-size:13px}}
   </style>
   <section id="v-tien-bo" hidden>
-    <div id="pgT" class="pgt"></div>
-    <h3 class="ph">Theo tuần</h3>
+    <div id="pgT"></div>
     <div id="pgW"></div>
     <div id="pgS"></div>
     <div id="pgR"></div>
-    <p class="hint">Mỗi ngày có 2 việc chính: ôn đủ câu hỏi và đọc ít nhất một bài báo — app tự tích khi bạn làm xong. Tải bài mới và chuyên đề mới là điểm cộng (dấu + trên lịch tuần). Bài báo tính là "đã đọc" khi bạn mở PDF hoặc chuyển trạng thái sang Đã đọc.</p>
+    <p class="hint">Mỗi ngày 2 việc chính: ôn đủ câu hỏi và đọc ít nhất 1 bài báo — app tự tích. Dấu + là ngày có tài liệu mới.</p>
   </section>
 
   <section id="v-nhap" hidden>
@@ -609,29 +617,32 @@ function dayInfo(d){
     paperRead:[...read.values()],paperUp:papers.filter(p=>locDay(p.createdAt)===d).map(pTitle),
     topicUp:topics.filter(x=>locDay(x.createdAt)===d).map(x=>x.title),topicRead:ev.filter(e=>e.t==='topic').map(e=>e.title)}}
 const dayDone=i=>(i.revOk?1:0)+(i.paperRead.length?1:0);
-function checklist(d,title){const f=dayInfo(d),li=a=>{if(!a.length)return'';const L=x=>`<ul class="dlist">${x.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`;return a.length<=3?L(a):L(a.slice(0,3))+`<details class="more"><summary>Xem thêm ${a.length-3}</summary>${L(a.slice(3))}</details>`};
-  const row=(ok,core,label,sub,list)=>`<div class="ck ${ok?'ok':core?'no':'na'}"><i>${ok?'✓':core?'':'–'}</i><div><b>${label}</b>${sub?`<span>${sub}</span>`:''}${li(list||[])}</div></div>`;
-  return `<div class="dday"><h4>${title}</h4>
-  ${row(f.revOk,1,'Ôn câu hỏi',`${f.q}/${f.goal} câu${f.rev?` · nhớ ${f.ok}/${f.rev} lượt`:''}`)}
-  ${row(f.paperRead.length,1,'Đọc bài báo',f.paperRead.length?f.paperRead.length+' bài':'Chưa đọc bài nào',f.paperRead)}
-  ${row(f.paperUp.length,0,'Tải bài báo mới',f.paperUp.length?f.paperUp.length+' bài':'Không có',f.paperUp)}
-  ${row(f.topicUp.length,0,'Chuyên đề mới',f.topicUp.length?f.topicUp.length+' chuyên đề':'Không có',f.topicUp)}</div>`}
+function nameList(a){if(!a.length)return'';const L=x=>`<ul class="dlist">${x.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`;return a.length<=3?L(a):L(a.slice(0,3))+`<details class="more"><summary>Xem thêm ${a.length-3}</summary>${L(a.slice(3))}</details>`}
+function dayTiles(f){const tile=(ok,core,label,val)=>`<div class="tl ${ok?'ok':core?'no':'na'}"><i>${ok?'✓':core?'○':'–'}</i><b>${label}</b><span>${val}</span></div>`;
+  return `<div class="tls">${tile(f.revOk,1,'Ôn câu hỏi',`${f.q}/${f.goal} câu`)}${tile(f.paperRead.length,1,'Đọc bài báo',f.paperRead.length?f.paperRead.length+' bài':'chưa')}${tile(f.paperUp.length,0,'Tải bài mới',f.paperUp.length?f.paperUp.length+' bài':'không')}${tile(f.topicUp.length,0,'Chuyên đề mới',f.topicUp.length?f.topicUp.length+' bài':'không')}</div>`}
+function dayNames(f){const g=[['Bài báo đã đọc',f.paperRead],['Bài báo tải lên',f.paperUp],['Chuyên đề mới',f.topicUp]].filter(x=>x[1].length);
+  return g.map(([h,a])=>`<div class="nm"><p>${h}</p>${nameList(a)}</div>`).join('')}
 function weekStats(ws){return periodStats([...Array(7)].map((_,i)=>ymd(addDays(ws,i))))}
 function periodStats(all){const days=all.filter(d=>d<=todayS());let o={q:0,rev:0,ok:0,read:0,up:0,tp:0,full:0,rd:0,days:days.length,upList:[],tpList:[]};
   days.forEach(d=>{const f=dayInfo(d);o.q+=f.q;o.rev+=f.rev;o.ok+=f.ok;o.read+=f.paperRead.length;o.up+=f.paperUp.length;o.tp+=f.topicUp.length;o.upList.push(...f.paperUp);o.tpList.push(...f.topicUp);if(f.revOk)o.full++;if(f.paperRead.length)o.rd++});return o}
 function renderProgress(){
   if(!$('#pgT'))return;
-  const t=todayS(),y=ymd(addDays(parse(t),-1)),fmt=d=>{const x=parse(d);return `${DN[(x.getDay()+6)%7]} · ${pad(x.getDate())}/${pad(x.getMonth()+1)}`};
-  $('#pgT').innerHTML=checklist(t,'Hôm nay · '+fmt(t))+checklist(y,'Hôm qua · '+fmt(y));
+  const t=todayS(),y=ymd(addDays(parse(t),-1)),fmt=d=>{const x=parse(d);return `${DN[(x.getDay()+6)%7]}, ${pad(x.getDate())}/${pad(x.getMonth()+1)}`};
   const ws=addDays(monday(new Date()),7*wkOff),we=addDays(ws,6),days=[...Array(7)].map((_,i)=>ymd(addDays(ws,i)));
   if(!selDay||!days.includes(selDay))selDay=days.includes(t)?t:days[6];
-  $('#pgW').innerHTML=`<div class="wkh"><button type="button" data-wk="-1" aria-label="Tuần trước">‹</button><b>Tuần ${isoWeek(ws)} · ${pad(ws.getDate())}/${pad(ws.getMonth()+1)}–${pad(we.getDate())}/${pad(we.getMonth()+1)}</b><button type="button" data-wk="1" ${wkOff>=0?'disabled':''} aria-label="Tuần sau">›</button></div>
-  <div class="wkd">${days.map((d,i)=>{const fut=d>t,f=fut?null:dayInfo(d),n=f?dayDone(f):0,x=f&&(f.paperUp.length||f.topicUp.length);
-    return `<button type="button" data-day="${d}" class="${fut?'fut':n===2?'g2':n===1?'g1':''} ${d===selDay?'sel':''} ${d===t?'t':''}" ${fut?'disabled':''}><span>${['T2','T3','T4','T5','T6','T7','CN'][i]}</span><b>${fut?'':n===2?'✓':n+'/2'}</b>${x?'<em>+</em>':''}</button>`}).join('')}</div>
-  ${selDay!==t&&selDay!==y?checklist(selDay,fmt(selDay)):''}`;
-  const s=weekStats(ws),k=String(ws.getFullYear())+'-W'+pad(isoWeek(ws)),note=weekNotes[k];
-  $('#pgS').innerHTML=`<div class="pk">${[[s.full+'/'+s.days,'Ngày ôn đủ câu'],[s.q,'Câu đã làm',s.rev?`nhớ ${Math.round(s.ok/s.rev*100)}%`:''],[s.read,'Bài báo đã đọc'],[s.up+s.tp,'Tài liệu mới',`${s.up} bài · ${s.tp} chuyên đề`]].map(([v,l,sm])=>`<div><b>${esc(v)}</b><span>${l}</span>${sm?`<small>${esc(sm)}</small>`:''}</div>`).join('')}</div>
-`;
+  const f=dayInfo(selDay),dn=dayDone(f);
+  $('#pgT').innerHTML=`<div class="pcard">
+   <div class="wkh"><button type="button" data-wk="-1" aria-label="Tuần trước">‹</button><b>Tuần ${isoWeek(ws)} · ${pad(ws.getDate())}/${pad(ws.getMonth()+1)} – ${pad(we.getDate())}/${pad(we.getMonth()+1)}</b><button type="button" data-wk="1" ${wkOff>=0?'disabled':''} aria-label="Tuần sau">›</button></div>
+   <div class="wkd">${days.map((d,i)=>{const fut=d>t,g=fut?null:dayInfo(d),n=g?dayDone(g):0,x=g&&(g.paperUp.length||g.topicUp.length);
+     return `<button type="button" data-day="${d}" class="${fut?'fut':n===2?'g2':n===1?'g1':''} ${d===selDay?'sel':''} ${d===t?'t':''}" ${fut?'disabled':''}><span>${['T2','T3','T4','T5','T6','T7','CN'][i]}</span><b>${fut?'·':n===2?'✓':n+'/2'}</b>${x?'<em>+</em>':''}</button>`}).join('')}</div>
+   <div class="dh"><b>${selDay===t?'Hôm nay':selDay===y?'Hôm qua':''}${selDay===t||selDay===y?' · ':''}${fmt(selDay)}</b><span class="${dn===2?'ok':''}">${dn}/2 việc chính</span></div>
+   ${dayTiles(f)}${dayNames(f)}
+  </div>`;
+  let yl='';if(selDay!==y){const g=dayInfo(y),bits=[`${g.revOk?'✓':'○'} Ôn ${g.q}/${g.goal}`,`${g.paperRead.length?'✓':'○'} Đọc ${g.paperRead.length}`];if(g.paperUp.length)bits.push(`＋${g.paperUp.length} bài báo`);if(g.topicUp.length)bits.push(`＋${g.topicUp.length} chuyên đề`);
+    const nm=dayNames(g);yl=`<details class="yday"${nm?'':' data-empty'}><summary><b>Hôm qua</b><span>${bits.join(' · ')}</span>${nm?'<i>›</i>':''}</summary>${nm}</details>`}
+  const s=weekStats(ws);
+  $('#pgW').innerHTML=yl+`<div class="wsum"><div><b>${s.full}/${s.days}</b><span>ngày ôn đủ</span></div><div><b>${s.q}</b><span>câu${s.rev?` · nhớ ${Math.round(s.ok/s.rev*100)}%`:''}</span></div><div><b>${s.rd}/${s.days}</b><span>ngày đọc bài</span></div><div><b>${s.up+s.tp}</b><span>tài liệu mới</span></div></div>`;
+  $('#pgS').innerHTML='';
   renderReport();
 }
 let rpMode='w',rpSel='';
@@ -644,11 +655,11 @@ function renderReport(){const el=$('#pgR');if(!el)return;const t=todayS(),T=pars
   const pct=s=>s.rev?Math.round(s.ok/s.rev*100):null,arr=(a,b)=>b==null||a==null||a===b?'':a>b?'<em class="up">▲</em>':'<em class="dn">▼</em>';
   const cell=(r,i,f,txt)=>{const nx=vis[i+1];return `<td>${txt}${nx?arr(f(r.s),f(nx.s)):''}</td>`};
   const sel=vis.find(r=>r.k===rpSel)||vis[0],note=weekNotes[sel.k];
-  el.innerHTML=`<div class="rph"><h3 class="ph" style="margin:0">Báo cáo & so sánh</h3><div class="seg"><button type="button" data-rp="w" class="${rpMode==='w'?'on':''}">Theo tuần</button><button type="button" data-rp="m" class="${rpMode==='m'?'on':''}">Theo tháng</button></div></div>
-  <div class="rpt"><table><thead><tr><th>${rpMode==='w'?'Tuần':'Tháng'}</th><th>Ngày ôn đủ</th><th>Câu</th><th>Nhớ</th><th>Ngày đọc bài</th><th>Tài liệu mới</th></tr></thead><tbody>
-  ${vis.map((r,i)=>`<tr data-rk="${r.k}" class="${r.k===rpSel?'sel':''}"><td>${esc(r.l)}${r.cur?' <small>(đang diễn ra)</small>':''}${weekNotes[r.k]?' <b class="nb">●</b>':''}</td>${cell(r,i,s=>s.days?s.full/s.days:0,r.s.full+'/'+r.s.days)}${cell(r,i,s=>s.q,r.s.q)}${cell(r,i,pct,pct(r.s)==null?'–':pct(r.s)+'%')}${cell(r,i,s=>s.days?s.rd/s.days:0,r.s.rd+'/'+r.s.days)}${cell(r,i,s=>s.up+s.tp,r.s.up+r.s.tp)}</tr>`).join('')}</tbody></table></div>
+  el.innerHTML=`<div class="rph"><h3 class="ph" style="margin:0">So sánh</h3><div class="seg"><button type="button" data-rp="w" class="${rpMode==='w'?'on':''}">Theo tuần</button><button type="button" data-rp="m" class="${rpMode==='m'?'on':''}">Theo tháng</button></div></div>
+  <div class="rpt"><table><thead><tr><th>${rpMode==='w'?'Tuần':'Tháng'}</th><th>Ôn đủ</th><th>Câu</th><th>Nhớ</th><th>Đọc bài</th><th>Mới</th></tr></thead><tbody>
+  ${vis.map((r,i)=>`<tr data-rk="${r.k}" class="${r.k===rpSel?'sel':''}"><td>${esc(r.l)}${r.cur?' <small>· nay</small>':''}${weekNotes[r.k]?' <b class="nb">●</b>':''}</td>${cell(r,i,s=>s.days?s.full/s.days:0,r.s.full+'/'+r.s.days)}${cell(r,i,s=>s.q,r.s.q)}${cell(r,i,pct,pct(r.s)==null?'–':pct(r.s)+'%')}${cell(r,i,s=>s.days?s.rd/s.days:0,r.s.rd+'/'+r.s.days)}${cell(r,i,s=>s.up+s.tp,r.s.up+r.s.tp)}</tr>`).join('')}</tbody></table></div>
   <div class="wnote"><b>${esc(sel.l)}</b>${note&&note.text?`<p>${esc(note.text)}</p>`:`<p class="mut">${sel.cur?'Đang diễn ra — ':''}Claude sẽ gửi báo cáo ${rpMode==='w'?'tối Chủ nhật':'ngày 1 tháng sau'}. Số liệu trong bảng tự cập nhật hằng ngày.</p>`}</div>
-  <p class="hint">▲▼ so với ${rpMode==='w'?'tuần':'tháng'} liền trước. Số liệu tính từ ${first.split('-').reverse().join('/')}. Bấm một dòng để xem báo cáo của Claude (dấu ● là đã có).</p>`}
+  <p class="hint">Ôn đủ / Đọc bài = số ngày · Mới = bài báo + chuyên đề thêm vào · ▲▼ so với ${rpMode==='w'?'tuần':'tháng'} trước · ● có báo cáo của Claude, bấm dòng để xem.</p>`}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-rp]');if(m){rpMode=m.dataset.rp;rpSel='';renderReport();return}const r=e.target.closest('tr[data-rk]');if(r){rpSel=r.dataset.rk;renderReport()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a.op,[data-openpdf],[data-openhtml],[data-logp]');if(!a)return;
   const tr=a.closest('[data-tid]'),pr=a.closest('[data-pid]');
@@ -723,7 +734,7 @@ const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(f.length)handleFiles(f)});
-$('#pgW').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
+$('#pgT').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
 window.addEventListener('hashchange',()=>setTimeout(renderNote,0));window.addEventListener('hashchange',route);
 route();render();
 
