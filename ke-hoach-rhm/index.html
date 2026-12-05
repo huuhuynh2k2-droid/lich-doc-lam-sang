@@ -171,6 +171,7 @@ nav.tabs a.on{color:var(--acc)}
     <div class="jobs" id="jobs"></div>
     <div class="search"><input id="pq" type="search" placeholder="Tìm tiêu đề, tác giả, từ khoá…"><label class="btn ghost" for="pf" id="pfBtn" style="display:grid;place-items:center;margin:0;color:var(--ink);font-size:16px;cursor:pointer;flex:none">Tải PDF (máy này)</label><select id="pst" aria-label="Lọc trạng thái" style="width:auto;flex:none"><option value="">Mọi trạng thái</option><option value="chua">Chưa đọc</option><option value="dang">Đang đọc</option><option value="da">Đã đọc</option></select></div>
     <div class="shelf" id="shelf"></div>
+    <div id="mineBar" hidden style="margin:8px 0"><button class="btn red" id="delMine" style="width:100%"></button></div>
     <div id="paperList"></div>
   </section>
 
@@ -332,6 +333,7 @@ function renderTopics(){
 /* ---- papers view ---- */
 const PST={chua:'Chưa đọc',dang:'Đang đọc',da:'Đã đọc'};
 function renderPapers(){
+  {const seed=new Set((D().papers||[]).map(x=>x.id)),mine=papers.filter(x=>!seed.has(x.id));const bar=$('#mineBar'),b=$('#delMine');bar.hidden=!mine.length;if(mine.length&&!b.dataset.c)b.textContent='Xoá '+mine.length+' bài tải lên từ máy này';}
   const q=$('#pq').value.trim().toLowerCase(),st=$('#pst').value;
   const list=papers.filter(p=>(!st||(p.status||'chua')===st)&&(!q||[p.titleVi,p.title,p.authors,p.journal,p.year,p.chuDe,p.tomTat,(p.tuKhoa||[]).join(' '),p.fileName,bmName(p.bm)].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
@@ -587,6 +589,11 @@ $('#copyWk').onclick=async()=>{
   try{await navigator.clipboard.writeText(txt);toast('Đã sao chép')}catch(e){o.hidden=false;o.select();toast('Hãy chọn và sao chép thủ công')}
 };
 /* upload */
+$('#delMine').onclick=async()=>{const b=$('#delMine');const seed=new Set((D().papers||[]).map(x=>x.id));const mine=Object.keys(store.edits.papers).filter(id=>!seed.has(id));
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='Bấm lần nữa để xoá '+mine.length+' bài (không hoàn tác được)';setTimeout(()=>{delete b.dataset.c;renderPapers()},5000);return}
+  delete b.dataset.c;for(const id of mine){await pdfDel(id);delete store.edits.papers[id]}
+  items.filter(x=>x.paperId&&mine.includes(x.paperId)).forEach(x=>{if(store.edits.items[x.id])store.edits.items[x.id].paperId=''});
+  save();sync();toast('Đã xoá '+mine.length+' bài tải lên từ máy này')};
 $('#hf').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)handleHtml(f)};
 $('#pf').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)handleFiles(f)};
 const drop=$('#drop');
