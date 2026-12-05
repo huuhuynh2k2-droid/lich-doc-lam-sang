@@ -217,7 +217,8 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 /* ---- bộ môn RHM ---- */
 const BM=[
  ['nha-chu','Nha chu','#2e8b57',['periodont','gingiv','scaling and root planing','root planing','attachment loss','probing depth','pocket depth','plaque index','bleeding on probing','furcation','gingival recession','periodontal regeneration']],
- ['noi-nha','Chữa răng – Nội nha','#d9822b',['endodont','root canal','pulp','pulpitis','apical periodontitis','periapical lesion','obturation','irrigation','caries','carious','cavity preparation','direct restoration','class ii','class v','non-carious cervical','vital pulp']],
+ ['noi-nha','Chữa răng – Nội nha','#d9822b',['endodont','root canal','pulp','pulpitis','apical periodontitis','periapical lesion','obturation','irrigation','vital pulp']],
+ ['phuc-hoi','Phục hồi','#b4536a',['caries','carious','cavity preparation','direct restoration','composite restoration','class ii','class v','non-carious cervical','matrix','wedge','proximal contact','restorative']],
  ['phuc-hinh','Phục hình','#3a6fd8',['prosthodont','crown','denture','fixed partial','fixed dental prosthes','veneer','cad/cam','cad-cam','zirconia','lithium disilicate','post and core','core build','removable partial','complete denture','onlay','inlay']],
  ['chinh-hinh','Chỉnh hình răng mặt','#8a4fd1',['orthodont','malocclusion','bracket','aligner','cephalometr','class iii','class ii malocclusion','maxillary expansion','anchorage','miniscrew','tooth movement','retainer','crowding']],
  ['rang-tre-em','Răng trẻ em','#e0569a',['pediatric dent','paediatric dent','primary teeth','primary molar','deciduous','pulpotomy','pulpectomy','early childhood caries','children','child','preschool','space maintainer','molar incisor hypomineral']],
@@ -231,7 +232,8 @@ const BM=[
  ['co-so','Giải phẫu – Mô phôi – Sinh học miệng','#7a7a7a',['anatomy','anatomical','histolog','odontogenesis','tooth development','enamel formation','dentinogenesis','saliva','oral microbiome','stem cell']],
  ['khac','Khác','#9aa3ad',[]]
 ];
-const VI={'nha-chu':['nha chu','viêm lợi','viêm nướu','cạo vôi','túi nha chu'],'noi-nha':['nội nha','ống tủy','tủy răng','bơm rửa','single cone','trám bít','xoang i','xoang ii','xoang iii','xoang v','trám xoang','băng trám','sâu răng','nứt răng'],
+const VI={'nha-chu':['nha chu','viêm lợi','viêm nướu','cạo vôi','túi nha chu'],'noi-nha':['nội nha','ống tủy','tủy răng','bơm rửa','single cone','trám bít'],
+ 'phuc-hoi':['phục hồi','xoang i','xoang ii','xoang iii','xoang v','trám xoang','băng trám','chêm','sâu răng','nứt răng','composite'],
  'phuc-hinh':['phục hình','mão','cùi','cement','zirconia','sứ','hàm giả','panavia','inlay','onlay'],'chinh-hinh':['chỉnh hình','chỉnh nha','móc adams','lò xo','sọ nghiêng','dây cung','bẻ dây','khí cụ'],
  'rang-tre-em':['trẻ em','răng sữa','nhi khoa'],'phau-thuat':['phẫu thuật','nhổ răng','răng khôn','quanh thân răng','gãy xương hàm','tiểu phẫu'],'implant':['implant','cấy ghép'],
  'benh-hoc-mieng':['niêm mạc','hôi miệng','ung thư miệng','loét miệng','bệnh học miệng'],'x-quang':['phim','x quang','x-quang','panorama','toàn cảnh','phân giác','cận chóp','cbct'],
