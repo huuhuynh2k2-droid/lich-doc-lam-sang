@@ -236,7 +236,6 @@ nav.tabs a.on{color:var(--acc)}
   <a href="#chuyen-de" data-v="chuyen-de"><b>❏</b>Chuyên đề</a>
   <a href="#bai-bao" data-v="bai-bao"><b>▤</b>Bài báo</a>
   <a href="#tien-bo" data-v="tien-bo"><b>↗</b>Tiến bộ</a>
-  <a href="#nhap" data-v="nhap"><b>＋</b>Nhập</a>
 </nav>
 <div id="ovHost"></div>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
@@ -658,7 +657,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.op,[data-openp
 document.addEventListener('click',e=>{const w=e.target.closest('[data-wk]');if(w){wkOff=Math.min(0,wkOff+(+w.dataset.wk));selDay='';renderProgress()}});
 
 /* ---- routing & events ---- */
-const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo','nhap'];
+const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tuan';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';$('#wkProg').hidden=v!=='tuan';}
 function render(){renderWeek();renderTopics();renderReview();renderCardList();renderPapers();renderProgress()}
 
