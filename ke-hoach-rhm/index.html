@@ -110,6 +110,7 @@ nav.tabs a.on{color:var(--acc)}
 .crow .f{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .lim{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}.lim input{width:90px}
 .tc{display:flex;align-items:center;gap:12px;border-left:4px solid var(--c,var(--line));padding:12px 4px 12px 12px}.tc .tt{flex:1}.tc h3{font-size:16px}.tc .meta{margin-top:1px}.card a.op{flex:none;margin:0;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--soft);text-decoration:none}
+#kChips{display:none}.grp{margin:10px 0 4px}.grp summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-bottom:2px solid var(--c);min-height:44px}.grp summary::-webkit-details-marker{display:none}.grp summary i{width:10px;height:22px;border-radius:3px;background:var(--c)}.grp summary b{flex:1;font-size:17px}.grp summary span{font-size:13px;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 9px}.grp summary::after{content:'▾';color:var(--mut);transition:transform .2s}.grp:not([open]) summary::after{transform:rotate(-90deg)}
 @media(max-width:600px){.day{grid-template-columns:52px minmax(0,1fr);gap:8px}.dl span{font-size:24px}nav.tabs a{font-size:11px}}
 </style>
 </head>
@@ -320,7 +321,10 @@ function renderTopics(){
   const q=$('#q').value.trim().toLowerCase();
   const list=topics.filter(t=>(!kFilter||t.bm===kFilter)&&(!q||[t.title,bmName(t.bm),t.summary,(t.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  $('#topicList').innerHTML=list.length?list.map(t=>{const u=safeUrl(t.link);return `<div class="card tc" data-tid="${esc(t.id)}" style="--c:${bmCol(t.bm)}"><div class="tt"><h3>${esc(t.title)}</h3>${t.bm?`<div class="meta">${esc(bmName(t.bm))}</div>`:''}</div>${u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:t.local?`<a class="op" href="#chuyen-de" data-openhtml="${esc(t.id)}">Mở ↗</a>`:''}</div>`}).join(''):`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới” hoặc tạo từ một mục trong lịch tuần.'}</div>`;
+  const card=t=>{const u=safeUrl(t.link);return `<div class="card tc" data-tid="${esc(t.id)}" style="--c:${bmCol(t.bm)}"><div class="tt"><h3>${esc(t.title)}</h3></div>${u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:t.local?`<a class="op" href="#chuyen-de" data-openhtml="${esc(t.id)}">Mở ↗</a>`:''}</div>`};
+  if(!list.length){$('#topicList').innerHTML=`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới” hoặc tạo từ một mục trong lịch tuần.'}</div>`;return}
+  const groups=[...BM.map(b=>b[0]),''].map(k=>[k,list.filter(t=>(BMK[t.bm]?t.bm:'')===k)]).filter(g=>g[1].length);
+  $('#topicList').innerHTML=groups.map(([k,l])=>`<details class="grp" open style="--c:${k?bmCol(k):'var(--mut)'}"><summary><i></i><b>${esc(k?bmName(k):'Chưa xếp mục')}</b><span>${l.length}</span></summary>${l.map(card).join('')}</details>`).join('')
 }
 
 /* ---- papers view ---- */
