@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viêm nha chu – Định nghĩa ca bệnh, Giai đoạn &amp; Độ tiến triển (AAP/EFP 2017)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2;--surface:#ffffff;--surface2:#f0eee8;--text:#1d1f24;--muted:#5d6370;--line:#dedad0;
+  --accent:#0f6e6e;--accent-soft:#e1f0ef;--warn:#9a5b00;--warn-soft:#fbefd9;--danger:#a3262a;--danger-soft:#f9e1e1;
+  --ok:#2f6b2f;--ok-soft:#e3f1e1;--info:#2b4f8a;--info-soft:#e3eaf7;
+  --s1:#e6f2e4;--s2:#fff4cf;--s3:#fde2c6;--s4:#f8d3d3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171b;--surface:#1d2026;--surface2:#252931;--text:#e7e8ea;--muted:#a3a9b5;--line:#343944;
+    --accent:#5cc4bf;--accent-soft:#163533;--warn:#f0b65a;--warn-soft:#3a2d15;--danger:#f08c8f;--danger-soft:#3d1f21;
+    --ok:#8fd08a;--ok-soft:#1d321c;--info:#8fb2ef;--info-soft:#1c2840;
+    --s1:#1e3320;--s2:#3a3417;--s3:#40301b;--s4:#432224;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+nav.toc a{display:block;color:var(--text);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc a.sub{padding-left:22px;color:var(--muted);font-size:13px}
+main{padding:36px 44px 80px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.kicker{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:8px 0 10px}
+h2{font-size:24px;margin:48px 0 14px;padding-top:8px;border-top:2px solid var(--accent);scroll-margin-top:16px}
+h3{font-size:18px;margin:28px 0 10px;scroll-margin-top:16px}
+p{margin:10px 0}
+.lead{color:var(--muted);font-size:17px;max-width:820px}
+.box{border-radius:10px;padding:14px 18px;margin:16px 0;border-left:4px solid}
+.box.key{background:var(--accent-soft);border-color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn)}
+.box.danger{background:var(--danger-soft);border-color:var(--danger)}
+.box.info{background:var(--info-soft);border-color:var(--info)}
+.box.ok{background:var(--ok-soft);border-color:var(--ok)}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul,.box ol{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:var(--surface)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+.tscroll table{margin:0}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.s1{background:var(--s1)}td.s2{background:var(--s2)}td.s3{background:var(--s3)}td.s4{background:var(--s4)}
+.rowh{font-weight:600;white-space:nowrap}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--surface2);padding:1px 5px;border-radius:4px}
+.formula{font-family:"JetBrains Mono",monospace;background:var(--surface);border:1px dashed var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14.5px;line-height:1.8;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.card ul{padding-left:18px;margin:6px 0}
+.ref{font-size:12px;color:var(--muted);vertical-align:super}
+.step{display:flex;gap:12px;margin:12px 0}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700}
+.step .c{flex:1}
+ol.refs{font-size:14px;padding-left:22px}
+ol.refs li{margin:6px 0}
+ol.refs a{color:var(--accent)}
+.pit{counter-reset:p}
+.pit .p{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.pit .p b.t{color:var(--danger)}
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.calc fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:10px 14px}
+.calc legend{font-weight:600;padding:0 6px;color:var(--accent)}
+.calc label{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14.5px;flex-wrap:wrap}
+.calc input[type=number],.calc select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;font-size:14px;min-width:90px}
+.calc .out{background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.calc .out .dx{font-size:18px;font-weight:700;margin-bottom:6px}
+.calc button{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <h2>Mục lục</h2>
+  <a href="#tong-quan">0. Tổng quan &amp; khung phân loại</a>
+  <a href="#dinh-nghia">1. Định nghĩa ca bệnh</a>
+  <a href="#tham-kham">2. Dữ liệu lâm sàng &amp; cận lâm sàng</a>
+  <a class="sub" href="#ls">2.1 Hỏi bệnh &amp; khám</a>
+  <a class="sub" href="#cal">2.2 Đo CAL đúng cách</a>
+  <a class="sub" href="#xq">2.3 X quang &amp; RBL</a>
+  <a class="sub" href="#xn">2.4 Xét nghiệm</a>
+  <a href="#staging">3. Giai đoạn (Staging)</a>
+  <a href="#grading">4. Độ tiến triển (Grading)</a>
+  <a href="#danh-gia">5. Tình trạng bệnh &amp; công thức chẩn đoán</a>
+  <a class="sub" href="#cong-thuc-nhanh">5.1 Công thức nhanh tại ghế</a>
+  <a class="sub" href="#trang-thai">5.2 Ổn định / thuyên giảm / không ổn định</a>
+  <a class="sub" href="#cong-thuc">5.3 Công thức viết &amp; ví dụ</a>
+  <a href="#cam-bay">6. Cạm bẫy lâm sàng</a>
+  <a href="#tai-lieu">Tài liệu tham khảo</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">Chuyên đề Nha chu · Phân loại AAP/EFP 2017 (công bố 2018)</div>
+  <h1>Viêm nha chu (Periodontitis): Định nghĩa ca bệnh, Giai đoạn và Độ tiến triển</h1>
+  <p class="lead">Nội dung đối chiếu với các báo cáo đồng thuận World Workshop 2017 (J Clin Periodontol / J Periodontol 2018), hướng dẫn triển khai EFP (Tonetti &amp; Sanz 2019), Kornman &amp; Papapanou (2020), hướng dẫn S3 của EFP và các bài báo, guideline liên quan. Số trong ngoặc vuông [ ] trỏ đến danh mục tài liệu cuối trang.</p>
+  <p class="small">Các <b>câu nhớ</b> (PHIM – KHÓI – ĐƯỜNG – HỌ, CAL – MẤT – KHÓ – BÁM – TỔNG, "nền nhà – thang máy"…) và <b>trình tự hỏi/khám</b> là công cụ ghi nhớ do người soạn đề xuất, không phải tiêu chí của phân loại. Tiêu chí chẩn đoán luôn theo các tài liệu được trích.</p>
+</header>
+
+<!-- 0 -->
+<section id="tong-quan">
+<h2>0. Tổng quan &amp; khung phân loại</h2>
+<p>Viêm nha chu là bệnh viêm mạn tính đa yếu tố, gắn với màng sinh học mảng bám rối loạn cân bằng (dysbiotic), đặc trưng bởi sự phá hủy tiến triển bộ máy nâng đỡ răng [1,10].</p>
+<div class="box key">
+<h4>Thay đổi cốt lõi so với phân loại 1999</h4>
+<ul>
+<li>Các thể trước đây gọi là <b>"mạn tính"</b> và <b>"tấn công (aggressive)"</b> được gộp thành <b>một nhóm "viêm nha chu"</b>, mô tả bằng hệ đa trục: <b>Giai đoạn (Stage I–IV)</b> và <b>Độ tiến triển (Grade A–C)</b>, kèm <b>mức lan rộng</b> [1,3].</li>
+<li><b>Bệnh nha chu hoại tử</b> (có sinh lý bệnh, biểu hiện và điều trị riêng) và <b>viêm nha chu như biểu hiện của bệnh toàn thân</b> (các bệnh hiếm như hội chứng Papillon–Lefèvre, thiếu hụt bám dính bạch cầu) được tách riêng [1,3,4].</li>
+<li>Lần đầu tiên có định nghĩa rõ cho <b>sức khỏe nha chu</b> và <b>viêm lợi</b> trên nền nha chu nguyên vẹn hoặc đã tiêu giảm [5,11].</li>
+</ul>
+</div>
+<div class="tscroll"><table>
+<tr><th>Nhóm (Phân loại 2017) [2]</th><th>Thực thể</th></tr>
+<tr><td>Sức khỏe nha chu, bệnh &amp; tình trạng lợi</td><td>Sức khỏe nha chu; viêm lợi do mảng bám; bệnh lợi không do mảng bám</td></tr>
+<tr><td><b>Viêm nha chu</b> (các dạng)</td><td>Bệnh nha chu hoại tử · Viêm nha chu (Stage + Grade) · Viêm nha chu như biểu hiện bệnh toàn thân</td></tr>
+<tr><td>Các tình trạng khác ảnh hưởng mô nha chu</td><td>Biểu hiện nha chu của bệnh toàn thân; áp xe nha chu và tổn thương nội nha–nha chu; biến dạng niêm mạc–lợi; lực khớp cắn sang chấn; yếu tố liên quan răng/phục hình</td></tr>
+<tr><td>Bệnh quanh implant</td><td>Sức khỏe quanh implant, viêm niêm mạc quanh implant, viêm quanh implant, thiếu hụt mô mềm/cứng</td></tr>
+</table></div>
+</section>
+
+<!-- 1 -->
+<section id="dinh-nghia">
+<h2>1. Định nghĩa ca bệnh (Case definition)</h2>
+<p>Trong chăm sóc lâm sàng, một ca viêm nha chu được xác định khi đặc điểm chính là <b>mất mô nâng đỡ nha chu do viêm</b>. CAL được đánh giá vòng quanh toàn bộ các răng đã mọc bằng cây đo túi chuẩn, lấy <b>đường nối men–cement (CEJ)</b> làm mốc [6].</p>
+<div class="box key">
+<h4>Một bệnh nhân là CA VIÊM NHA CHU khi [3,6]:</h4>
+<ol>
+<li><b>CAL kẽ răng</b> phát hiện được ở <b>≥ 2 răng không kề nhau</b>; <b>hoặc</b></li>
+<li><b>CAL mặt ngoài/mặt trong ≥ 3 mm</b> <u>kèm</u> <b>túi &gt; 3 mm</b> phát hiện được ở <b>≥ 2 răng</b>;</li>
+</ol>
+<p><b>VÀ</b> CAL quan sát được <b>không thể quy cho nguyên nhân không phải viêm nha chu</b>: (1) tụt lợi do sang chấn; (2) sâu răng lan vào vùng cổ răng; (3) CAL ở mặt xa răng hàm lớn thứ hai liên quan đến lệch lạc hoặc nhổ răng hàm lớn thứ ba; (4) tổn thương nội nha dẫn lưu qua nha chu viền; (5) nứt chân răng dọc [3,6].</p>
+</div>
+<div class="box info">
+<h4>Ghi chú</h4>
+<ul>
+<li>BOP quan trọng để đánh giá kết quả điều trị và nguy cơ bệnh tồn dư, nhưng <b>BOP tự nó không làm thay đổi định nghĩa ca bệnh</b> – vốn dựa trên CAL [6].</li>
+<li>Bệnh nhân viêm nha chu đã điều trị và ổn định vẫn là "bệnh nhân viêm nha chu", có nguy cơ tái phát cao hơn và cần theo dõi chặt; khác với người có nha chu tiêu giảm do nguyên nhân khác (VD tụt lợi, sau phẫu thuật kéo dài thân răng) [5].</li>
+</ul>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="tham-kham">
+<h2>2. Dữ liệu thăm khám lâm sàng và cận lâm sàng</h2>
+
+<h3 id="ls">2.1 Hỏi bệnh và khám lâm sàng</h3>
+<h4>A. Hỏi bệnh</h4>
+<div class="box key">
+<h4>Cách nhớ: ① Có bệnh không? → ② Grade? → ③ An toàn?</h4>
+<ul>
+<li><b>① Có bệnh:</b> "Triệu chứng + cách chải răng"</li>
+<li><b>② Grade:</b> "<b>PHIM – KHÓI – ĐƯỜNG – HỌ</b>"</li>
+<li><b>③ An toàn:</b> "<b>3T + 1D</b>" (Thuốc · Tim · Thai + Dị ứng)</li>
+</ul>
+<p class="small">Câu hỏi "răng mất vì sao" (dữ liệu cho Câu 2 của Stage) hỏi ngay khi khám, ở bước <b>2. MẤT</b>.</p>
+</div>
+<div class="tscroll"><table>
+<tr><th>Hỏi gì</th><th>Câu hỏi với bệnh nhân</th><th>Để làm gì</th></tr>
+<tr><th colspan="3" style="background:var(--s1)">① CÓ BỆNH KHÔNG? – "Triệu chứng + cách chải răng"</th></tr>
+<tr><td><b>Triệu chứng</b></td><td>"Chảy máu/mủ lợi, tụt lợi, thưa răng, răng lung lay, nhai kém? Từ bao giờ?"</td><td>(Đây là các biểu hiện thường gặp của viêm nha chu [31]; cần hỏi chủ động.)</td></tr>
+<tr><td><b>Chải răng, nghiến răng</b></td><td>"Bàn chải lông cứng, chải ngang mạnh không? Có nghiến răng không?"</td><td>(Tụt lợi do sang chấn là nguyên nhân CAL phải loại trừ [6]; lực khớp cắn quá mức không gây mất bám dính nhưng làm răng đã tiêu giảm nâng đỡ lung lay tăng dần [4,15].)</td></tr>
+<tr><th colspan="3" style="background:var(--s3)">② GRADE – "PHIM – KHÓI – ĐƯỜNG – HỌ"</th></tr>
+<tr><td><b>PHIM</b> cũ</td><td>"Còn giữ phim răng cũ không, chụp năm nào?"</td><td>(Phim/hồ sơ cũ là bằng chứng trực tiếp về tốc độ tiến triển để xếp Grade [3,7].)</td></tr>
+<tr><td><b>KHÓI</b> – hút thuốc</td><td>"Mỗi ngày mấy điếu? Đã bỏ chưa?"</td><td>(&lt; 10 điếu/ngày → tối thiểu Grade B; ≥ 10 điếu/ngày → Grade C [3,7].)</td></tr>
+<tr><td><b>ĐƯỜNG</b> – tiểu đường</td><td>"Có tiểu đường không? HbA1c gần nhất?"</td><td>(HbA1c &lt; 7,0% → tối thiểu Grade B; ≥ 7,0% → Grade C [3,7].)</td></tr>
+<tr><td><b>HỌ</b> – gia đình</td><td>"Bố mẹ, anh chị em có ai rụng răng sớm?"</td><td>(Tính nhạy cảm di truyền là yếu tố nguy cơ không thay đổi được [17]; <b>không phải tiêu chí chính thức</b> của bảng Grade, chỉ để gợi ý.)</td></tr>
+<tr><th colspan="3" style="background:var(--s4)">③ AN TOÀN – "3T + 1D"</th></tr>
+<tr><td><b>Thuốc</b></td><td>"Đang uống thuốc gì?" (xem đơn thuốc)</td><td>(Chẹn kênh calci, phenytoin, cyclosporin gây phì đại lợi [16]; với thuốc chống đông/kháng kết tập, thủ thuật nguy cơ chảy máu thấp thường làm mà không ngừng thuốc [29]; thuốc chống tiêu xương (bisphosphonat, denosumab) liên quan hoại tử xương hàm [28].)</td></tr>
+<tr><td><b>Tim</b></td><td>"Có van tim nhân tạo/sửa van, từng bị viêm nội tâm mạc, tim bẩm sinh không?"</td><td>(Nhóm nguy cơ cao cần kháng sinh dự phòng trước thủ thuật răng miệng [27].)</td></tr>
+<tr><td><b>Thai</b></td><td>(Nữ) "Có đang mang thai không?"</td><td>(Điều trị nha chu, chụp phim và gây tê an toàn trong suốt thai kỳ, không nên trì hoãn điều trị cần thiết [30].)</td></tr>
+<tr><td><b>Dị ứng</b></td><td>"Dị ứng thuốc gì – kháng sinh, thuốc tê?"</td><td>(Chọn thuốc an toàn.)</td></tr>
+</table></div>
+
+<h4>B. Khám lâm sàng</h4>
+<div class="box key">
+<h4>Cách nhớ: "CAL – MẤT – KHÓ – BÁM – TỔNG" (theo thứ tự công thức Stage → Grade)</h4>
+<table>
+<tr><th>Bước</th><th>Trả lời câu nào</th><th>Khám gì</th></tr>
+<tr><td><b>1. CAL</b></td><td>Bước 0 + Câu 1</td><td>Cây đo túi toàn hàm, mỗi vị trí đọc <b>"Sâu – Tụt – Máu"</b> → tính CAL kẽ lớn nhất</td></tr>
+<tr><td><b>2. MẤT</b></td><td>Câu 2</td><td>Đếm răng mất, hỏi luôn từng răng mất vì sao</td></tr>
+<tr><td><b>3. KHÓ</b></td><td>Câu 3</td><td>Túi ≥ 6 mm · chẽ chân · lung lay · khớp cắn, số răng còn lại · sống hàm → <b>chốt Stage + đếm lan rộng ngay</b></td></tr>
+<tr><td><b>4. BÁM</b></td><td>Grade</td><td>Mảng bám – so với mức phá hủy</td></tr>
+<tr><td><b>5. TỔNG</b></td><td>Tình trạng hiện tại</td><td>BOP%, túi còn lại</td></tr>
+</table>
+<p class="small">Đây là thứ tự suy luận; khi thao tác có thể làm bước 2–4 xen kẽ trong lúc thăm dò.</p>
+</div>
+<p class="small">Dụng cụ: cây đo túi có vạch mm (VD UNC-15 hoặc WHO), cây đo chẽ Nabers, gương, thuốc nhuộm mảng bám. Thăm dò <b>6 vị trí/răng</b> (ngoài–gần, ngoài–giữa, ngoài–xa, trong–gần, trong–giữa, trong–xa) [33].</p>
+<div class="tscroll"><table>
+<tr><th style="width:18%">Chỉ số</th><th>Cách đo</th><th style="width:30%">Để làm gì</th></tr>
+<tr><th colspan="3" style="background:var(--s1)">1. CAL – cây đo túi, mỗi vị trí đọc "Sâu – Tụt – Máu"</th></tr>
+<tr><td><b>Sâu</b> – độ sâu túi (PD)</td><td>"Bước" cây đo dọc theo rãnh lợi quanh răng [11]; ghi số sâu nhất ở mỗi vị trí, từ <b>bờ lợi</b> đến đáy túi.</td><td>(Cần để tính CAL; túi ≥ 6 mm dùng ở bước KHÓ, túi ≥ 5 mm dùng ở bước TỔNG.)</td></tr>
+<tr><td><b>Tụt</b> – vị trí bờ lợi (REC)</td><td>Đọc khoảng cách từ <b>CEJ</b> đến <b>bờ lợi</b>: (+) nếu bờ lợi dưới CEJ (tụt lợi), (–) nếu bờ lợi trên CEJ.</td><td>(Cần để tính CAL.)</td></tr>
+<tr><td><b>Máu</b> – chảy máu khi thăm dò (BOP)</td><td>Thăm dò nhẹ, lực khoảng <b>0,25 N</b> (lực lớn hơn dễ gây chảy máu giả ở lợi lành) [19]; ghi các vị trí chảy máu.</td><td>(Tính BOP% ở bước TỔNG.)</td></tr>
+<tr><td>→ <b>Mất bám dính</b> (CAL)</td><td><span class="mono">CAL = PD + REC</span> (dùng dấu ± của REC) [32,34]. Ghi giá trị lớn nhất <b>ở kẽ răng</b>. Không đo được CAL → dùng RBL trên phim [9].</td><td>(CAL kẽ ở ≥ 2 răng không kề nhau xác định ca bệnh; CAL lớn nhất cho Stage nền 1–2 / 3–4 / ≥ 5 mm [3].)</td></tr>
+<tr><th colspan="3" style="background:var(--s2)">2. MẤT – đếm răng (Câu 2)</th></tr>
+<tr><td><b>Răng mất do viêm nha chu</b></td><td>Đếm răng mất trên sơ đồ; chỉ vào từng chỗ trống và <b>hỏi ngay</b>: "Răng này mất vì sao – lung lay tự rụng hay sâu, gãy, nhổ chỉnh nha?"</td><td>(Mất ≤ 4 răng do VNC → tối thiểu Stage III; ≥ 5 răng → Stage IV [3,7].)</td></tr>
+<tr><th colspan="3" style="background:var(--s3)">3. KHÓ – yếu tố phức tạp (Câu 3)</th></tr>
+<tr><td><b>Túi ≥ 6 mm</b></td><td>Lấy từ số liệu PD ở bước 1.</td><td>(Yếu tố phức tạp của Stage III [3].)</td></tr>
+<tr><td><b>Tổn thương chẽ chân</b> (Hamp)</td><td>Đưa cây đo cong Nabers theo chiều ngang vào lối chẽ chân răng nhiều chân.<br>Độ I: mất ngang &lt; 3 mm · Độ II: &gt; 3 mm nhưng chưa xuyên hết · Độ III: xuyên thấu [24].</td><td>(Chẽ độ II–III là yếu tố phức tạp của Stage III [3].)</td></tr>
+<tr><td><b>Độ lung lay</b></td><td>Giữ răng giữa hai cán dụng cụ, đẩy theo chiều ngoài–trong; ấn theo chiều đứng.<br>Độ 1: &lt; 1 mm ngang · Độ 2: ≥ 1 mm ngang, không lún · Độ 3: ≥ 1 mm ngang và lún theo chiều đứng (chỉ số Miller cải biên) [25].</td><td>(Lung lay ≥ độ 2 do sang chấn khớp cắn thứ phát là dấu hiệu Stage IV [3]. Bảng phân loại không quy định chỉ số lung lay cụ thể.)</td></tr>
+<tr><td><b>Răng còn lại &amp; khớp cắn</b></td><td>Đếm số răng còn lại và số cặp răng đối kháng; nhìn răng di lệch, xòe, sụp khớp cắn.</td><td>(&lt; 20 răng / &lt; 10 cặp đối kháng, sụp khớp cắn, di lệch, xòe là dấu hiệu Stage IV [3,7].)</td></tr>
+<tr><td><b>Sống hàm vùng mất răng</b></td><td>Nhìn và sờ vùng mất răng, đánh giá mức khuyết sống hàm.</td><td>(Khuyết vừa thuộc Stage III, khuyết nặng thuộc Stage IV [3].)</td></tr>
+<tr><td>→ <b>Mức lan rộng</b><br><span class="small">(làm ngay khi chốt Stage)</span></td><td>Đếm số răng có CAL/tiêu xương do viêm nha chu ÷ tổng số răng còn lại.</td><td>(&lt; 30% → khu trú; ≥ 30% → toàn thể; hoặc kiểu răng hàm – răng cửa [3,7].)</td></tr>
+<tr><th colspan="3" style="background:var(--s4)">4. BÁM – mảng bám (Grade)</th></tr>
+<tr><td><b>Chỉ số mảng bám</b> (O'Leary)</td><td>Nhuộm mảng bám; ghi có/không mảng bám ở bờ lợi trên 4 mặt mỗi răng [26].<br><span class="mono">% = số mặt có mảng bám ÷ tổng số mặt × 100</span></td><td>(So sánh lượng mảng bám với mức phá hủy – một tiêu chí kiểu hình của Grade [3].)</td></tr>
+<tr><th colspan="3" style="background:var(--surface2)">5. TỔNG – tổng hợp trên phiếu khám</th></tr>
+<tr><td><b>Tình trạng hiện tại</b></td><td><span class="mono">BOP% = số vị trí chảy máu ÷ tổng số vị trí × 100</span>; đếm số túi ≥ 5 mm và túi 4 mm có BOP.</td><td>(Xếp ổn định / thuyên giảm / không ổn định [11].)</td></tr>
+</table></div>
+
+<h3 id="cal">2.2 Đo CAL đúng cách – nền tảng của chẩn đoán</h3>
+<div class="formula">
+Bờ lợi <b>ở dưới</b> CEJ (tụt lợi):&nbsp;&nbsp; CAL = PD + REC<br>
+Bờ lợi <b>ở trên</b> CEJ:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CAL = PD − (khoảng bờ lợi → CEJ)<br>
+Bờ lợi <b>ngang</b> CEJ:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CAL = PD
+</div>
+<div class="box warn">
+<h4>Thực hành</h4>
+<ul>
+<li>Stage dùng <b>CAL kẽ răng tại vị trí mất nhiều nhất</b>, không dùng PD [3]. PD cao do lợi phì đại (túi giả) không phải mất bám dính.</li>
+<li>Không đo được CAL (VD CEJ bị che) → dùng <b>RBL trên X quang</b> [9].</li>
+<li>Sai số chuẩn của cây đo tay khoảng <b>1 mm</b> ngay cả khi người khám đã chuẩn hóa [20]; vì vậy ranh giới CAL 1–2 mm (Stage I) là vùng khó nhất.</li>
+</ul>
+</div>
+
+<h3 id="xq">2.3 X quang và đo tiêu xương (RBL)</h3>
+<ul>
+<li>Đánh giá toàn bộ răng và xương ổ có thể dùng <b>phim toàn cảnh chất lượng tốt</b>, đơn thuần hoặc bổ sung <b>phim cận chóp</b> tùy tình huống; nghi tổn thương nội nha–nha chu thì chụp phim cận chóp [23].</li>
+<li>Bộ phim toàn hàm có chất lượng đầy đủ là bước đầu của sàng lọc theo cây quyết định EFP [7].</li>
+<li><b>RBL</b> biểu thị bằng <b>% chiều dài chân răng</b> [3]. Ở răng không mất bám dính, khoảng cách CEJ – mào xương trên phim cánh cắn khoảng 0,4–1,9 mm, nên mốc khoảng 2 mm dưới CEJ được coi là mào xương bình thường [21].</li>
+<li>Phân biệt <b>tiêu xương ngang</b> và <b>tiêu xương dọc</b>:
+  <div class="tscroll"><table>
+  <tr><th></th><th>Tiêu xương NGANG</th><th>Tiêu xương DỌC (góc, khuyết trong xương)</th></tr>
+  <tr><td><b>Định nghĩa</b></td><td>Đáy túi nằm <b>trên</b> mào xương ổ (khuyết trên xương) [22]; mào xương hạ thấp song song với đường nối CEJ hai răng kế nhau [34]</td><td>Đáy túi nằm <b>dưới</b> mào xương ổ còn lại [22]; trên phim là vùng thấu quang chạy chéo dọc chân răng [22,34]</td></tr>
+  <tr><td><b>Ý nghĩa</b></td><td>(Stage I–II: "chủ yếu tiêu xương ngang" [3].)</td><td>(Tiêu xương dọc ≥ 3 mm là yếu tố phức tạp của Stage III [3]; răng còn túi sâu kèm khuyết trong xương ≥ 3 mm được khuyến cáo phẫu thuật tái tạo [10].)</td></tr>
+  </table></div>
+  <span class="small">Phim 2 chiều cho thấy cấu trúc 3 chiều; có giá trị dự đoán âm thấp nên không thấy tiêu xương trên phim không loại trừ được khuyết hổng → đối chiếu với CAL khi khám [22].</span></li>
+<li>% tiêu xương / tuổi tính tại <b>răng tổn thương nặng nhất</b> → dùng cho Grade [6].</li>
+</ul>
+
+<h3 id="xn">2.4 Xét nghiệm</h3>
+<div class="tscroll"><table>
+<tr><th>Xét nghiệm</th><th>Vai trò trong phân loại</th><th>Ghi chú</th></tr>
+<tr><td><b>HbA1c</b></td><td>Yếu tố điều chỉnh Grade (&lt; 7,0% → tối thiểu B; ≥ 7,0% → C) [3,7]</td><td>Đồng thuận IDF–EFP đưa hướng dẫn cho nha sĩ và bác sĩ về phát hiện sớm và phối hợp quản lý đái tháo đường – viêm nha chu [18]</td></tr>
+</table></div>
+</section>
+
+<!-- 3 -->
+<section id="staging">
+<h2>3. Hệ thống phân loại Giai đoạn (Staging)</h2>
+<p><b>Giai đoạn</b> phụ thuộc chủ yếu vào <b>mức độ nặng</b> lúc khám và <b>mức độ phức tạp</b> của việc điều trị [1].</p>
+<div class="tscroll"><table>
+<tr><th>Tiêu chí [3,9]</th><th>Stage I</th><th>Stage II</th><th>Stage III</th><th>Stage IV</th></tr>
+<tr><td class="rowh" rowspan="3">Mức độ nặng</td>
+<td class="s1"><b>CAL kẽ răng</b> (vị trí nặng nhất): <b>1–2 mm</b></td>
+<td class="s2">CAL <b>3–4 mm</b></td>
+<td class="s3">CAL <b>≥ 5 mm</b></td>
+<td class="s4">CAL <b>≥ 5 mm</b></td></tr>
+<tr>
+<td class="s1">RBL: 1/3 cổ (<b>&lt; 15%</b>)</td>
+<td class="s2">RBL: 1/3 cổ (<b>15–33%</b>)</td>
+<td class="s3">RBL đến <b>1/3 giữa</b> chân răng trở xuống</td>
+<td class="s4">RBL đến <b>1/3 giữa</b> chân răng trở xuống</td></tr>
+<tr>
+<td class="s1">Không mất răng do VNC</td>
+<td class="s2">Không mất răng do VNC</td>
+<td class="s3">Mất <b>≤ 4 răng</b> do VNC</td>
+<td class="s4">Mất <b>≥ 5 răng</b> do VNC</td></tr>
+<tr><td class="rowh">Mức độ phức tạp</td>
+<td class="s1">PD tối đa <b>≤ 4 mm</b><br>Chủ yếu tiêu xương ngang</td>
+<td class="s2">PD tối đa <b>≤ 5 mm</b><br>Chủ yếu tiêu xương ngang</td>
+<td class="s3">Ngoài các yếu tố Stage II:<br>• PD <b>≥ 6 mm</b><br>• Tiêu xương dọc <b>≥ 3 mm</b><br>• Chẽ chân độ II–III<br>• Khuyết sống hàm mức vừa</td>
+<td class="s4">Ngoài các yếu tố Stage III, cần <b>phục hồi chức năng phức tạp</b> do:<br>• Rối loạn chức năng nhai<br>• Sang chấn khớp cắn thứ phát (lung lay <b>≥ độ 2</b>)<br>• Khuyết sống hàm nặng<br>• Sụp khớp cắn, di lệch, xòe răng<br>• <b>&lt; 20 răng</b> còn lại (10 cặp đối kháng)</td></tr>
+<tr><td class="rowh">Mức độ lan rộng</td><td colspan="4">Thêm vào Stage như một mô tả: <b>Khu trú</b> (&lt; 30% số răng), <b>Toàn thể</b>, hoặc <b>Kiểu răng hàm–răng cửa</b> [3,7]</td></tr>
+</table></div>
+<div class="box key">
+<h4>Nguyên tắc vận hành Staging</h4>
+<ol>
+<li>Stage ban đầu xác định bằng <b>CAL</b>; không có CAL thì dùng <b>RBL</b>. Thông tin mất răng do viêm nha chu có thể làm thay đổi Stage [9].</li>
+<li>Có một hoặc nhiều yếu tố phức tạp thì Stage có thể chuyển lên mức cao hơn [9].</li>
+<li>Stage là khái niệm <b>theo bệnh nhân</b>, không theo răng – mỗi bệnh nhân chỉ có một Stage [8].</li>
+<li>Stage có thể <b>tăng</b> theo thời gian nếu bệnh nặng lên [8], và <b>không lùi</b> về Stage thấp hơn vì yếu tố phức tạp ban đầu vẫn phải được tính trong giai đoạn duy trì [1].</li>
+</ol>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="grading">
+<h2>4. Hệ thống phân loại Độ tiến triển (Grading)</h2>
+<p>Grade nhằm chỉ ra tốc độ tiến triển, khả năng đáp ứng với điều trị chuẩn và tác động tiềm tàng lên sức khỏe toàn thân. Ban đầu giả định <b>Grade B</b> rồi tìm bằng chứng cụ thể để chuyển sang A hoặc C [9].</p>
+<div class="tscroll"><table>
+<tr><th colspan="2">Tiêu chí [3,9]</th><th>Grade A – Chậm</th><th>Grade B – Trung bình</th><th>Grade C – Nhanh</th></tr>
+<tr><td class="rowh" rowspan="3">Tiêu chí chính</td><td><b>Bằng chứng trực tiếp</b>: tiêu xương trên phim hoặc CAL theo dõi dọc</td><td class="s1">Không mất trong 5 năm</td><td class="s2">Mất &lt; 2 mm trong 5 năm</td><td class="s4">Mất ≥ 2 mm trong 5 năm</td></tr>
+<tr><td rowspan="2"><b>Bằng chứng gián tiếp</b></td><td class="s1">% tiêu xương / tuổi <b>&lt; 0,25</b></td><td class="s2"><b>0,25 – 1,0</b></td><td class="s4"><b>&gt; 1,0</b></td></tr>
+<tr><td class="s1">Mảng bám nhiều nhưng phá hủy ít</td><td class="s2">Phá hủy tương xứng với mảng bám</td><td class="s4">Phá hủy vượt quá mức mong đợi so với mảng bám; kiểu bệnh gợi ý giai đoạn tiến triển nhanh và/hoặc khởi phát sớm</td></tr>
+<tr><td class="rowh" rowspan="2">Yếu tố điều chỉnh</td><td><b>Hút thuốc</b></td><td class="s1">Không hút</td><td class="s2">&lt; 10 điếu/ngày</td><td class="s4">≥ 10 điếu/ngày</td></tr>
+<tr><td><b>Đái tháo đường</b></td><td class="s1">Đường huyết bình thường / không chẩn đoán ĐTĐ</td><td class="s2">HbA1c &lt; 7,0% ở người ĐTĐ</td><td class="s4">HbA1c ≥ 7,0% ở người ĐTĐ</td></tr>
+<tr><td class="rowh">Nguy cơ tác động toàn thân</td><td>Gánh nặng viêm (hs-CRP) [3]</td><td>&lt; 1 mg/L</td><td>1–3 mg/L</td><td>&gt; 3 mg/L</td></tr>
+</table></div>
+<div class="box key">
+<h4>Nguyên tắc vận hành Grading</h4>
+<ol>
+<li>Có bằng chứng trực tiếp thì dùng bằng chứng trực tiếp [9]. Không có hồ sơ cũ → dùng tỷ số tiêu xương/tuổi; có hồ sơ cũ → tính tốc độ tiến triển trong 5 năm trước [7].</li>
+<li>Bằng chứng gián tiếp là tiêu xương ở <b>răng nặng nhất</b> theo tuổi [6]. VD: 40 tuổi, tiêu xương 60% → 1,5 → Grade C.</li>
+<li><b>Yếu tố nguy cơ nâng Grade</b> độc lập với tiêu chí chính [6]: hút ≥ 10 điếu/ngày → Grade C; ĐTĐ HbA1c &lt; 7,0% → lên B, ≥ 7,0% → lên C [7].</li>
+<li>Grade có thể thay đổi theo cả hai chiều theo thời gian sau khi đánh giá lại tổng thể các thông số [8].</li>
+</ol>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="danh-gia">
+<h2>5. Đánh giá tình trạng bệnh và công thức chẩn đoán</h2>
+
+<h3 id="cong-thuc-nhanh">5.1 Công thức chẩn đoán nhanh tại ghế</h3>
+<div class="box key">
+<h4>Bước 0 – Có phải viêm nha chu?</h4>
+<p>CAL kẽ răng ở <b>≥ 2 răng không kề nhau</b> (hoặc CAL mặt ngoài/trong ≥ 3 mm + túi &gt; 3 mm ở ≥ 2 răng) <b>VÀ</b> loại trừ 5 nguyên nhân: tụt lợi do sang chấn · sâu cổ răng · mặt xa răng 7 liên quan răng 8 · tổn thương nội nha dẫn lưu · nứt chân răng dọc [3,6]. Không đạt → xét viêm lợi (BOP ≥ 10%) hoặc sức khỏe nha chu [7,14].</p>
+</div>
+
+<div class="formula" style="font-size:16px;text-align:center"><b>STAGE = mức CAO NHẤT của Câu 1–3, rồi Câu 4 đếm lan rộng</b></div>
+
+<div class="grid2">
+<div class="card"><h4>Câu 1 – Mất bám dính bao nhiêu?</h4>
+<p class="small">CAL kẽ răng, vị trí nặng nhất (không có CAL thì dùng RBL) [9]</p>
+<table>
+<tr><th>CAL kẽ</th><th>RBL</th><th>→</th></tr>
+<tr><td class="s1">1–2 mm</td><td class="s1">&lt; 15%</td><td class="s1"><b>I</b></td></tr>
+<tr><td class="s2">3–4 mm</td><td class="s2">15–33%</td><td class="s2"><b>II</b></td></tr>
+<tr><td class="s3">≥ 5 mm</td><td class="s3">quá 1/3 chân răng</td><td class="s3"><b>III</b></td></tr>
+</table>
+<p>👉 <b>"1-2 → I, 3-4 → II, 5 trở lên → III"</b>; mốc phim <b>15 và 33</b> [3,7].</p>
+<p class="small"><b>Vì sao không có Stage IV ở đây?</b> Stage III và IV có <b>cùng mức CAL ≥ 5 mm</b> [3], nên CAL chỉ đưa tối đa đến III. Muốn lên IV phải qua Câu 2 hoặc Câu 3.</p></div>
+
+<div class="card"><h4>Câu 2 – Đã mất bao nhiêu răng VÌ viêm nha chu?</h4>
+<p><b>Vì sao phải hỏi:</b> mất răng do viêm nha chu là một tiêu chí mức độ nặng của Stage [3]; răng đã mất thì không còn chỗ để đo CAL, nên chỉ dựa vào Câu 1 sẽ đánh giá thấp bệnh nhân đã mất nhiều răng.</p>
+<ul>
+<li>Không mất răng nào do VNC → giữ nguyên kết quả Câu 1.</li>
+<li>Mất <b>1–4 răng</b> → Stage <b>tối thiểu là III</b>. Nếu Câu 1 cho I hoặc II thì nâng lên III; nếu Câu 1 đã là III thì giữ nguyên III.</li>
+<li>Mất <b>≥ 5 răng</b> → <b>Stage IV</b> [3,7].</li>
+</ul>
+<p class="small">Chỉ đếm răng mất do VNC; không đếm răng mất do sâu, chấn thương, nhổ chỉnh nha, răng khôn.</p>
+<p class="small"><b>VD:</b> CAL kẽ tối đa 4 mm (Câu 1 → II), đã nhổ 2 răng hàm vì lung lay do nha chu → <b>Stage III</b>.</p></div>
+
+<div class="card"><h4>Câu 3 – Răng còn lại có khó điều trị không?</h4>
+<p><b>Vì sao phải hỏi:</b> Stage còn phản ánh <b>mức phức tạp của điều trị</b> [1]; có một hoặc nhiều yếu tố phức tạp thì Stage có thể lên mức cao hơn [9].</p>
+<p><b>Cách dùng – 2 tầng [3]:</b></p>
+<ul>
+<li>Túi sâu nhất <b>5 mm</b> → không còn là Stage I (Stage I: PD tối đa ≤ 4 mm) → tối thiểu II.</li>
+<li><b>Tầng III.</b> Có <b>bất kỳ 1</b> trong:
+  <ul>
+  <li>túi <b>≥ 6 mm</b> (S3 EFP: túi sâu còn lại sau điều trị ban đầu → cân nhắc điều trị bước 3, kể cả phẫu thuật [10]),</li>
+  <li>khuyết xương <b>dọc ≥ 3 mm</b> (S3 EFP: khuyến cáo phẫu thuật tái tạo [10]),</li>
+  <li>chẽ chân <b>độ II–III</b>,</li>
+  <li>khuyết sống hàm mức vừa.</li>
+  </ul>
+  → Stage <b>tối thiểu là III</b>.</li>
+<li><b>Tầng IV – cần phục hồi chức năng phức tạp:</b> rối loạn chức năng nhai, lung lay <b>≥ độ 2</b> (sang chấn khớp cắn thứ phát), sụp khớp cắn, răng di lệch/xòe, còn <b>&lt; 20 răng</b> (10 cặp đối kháng), khuyết sống hàm nặng → <b>Stage IV</b>.</li>
+</ul>
+<p class="small"><b>VD:</b> CAL kẽ tối đa 4 mm (Câu 1 → II), không mất răng, nhưng răng 36 có chẽ chân độ II → <b>Stage III</b>.</p></div>
+
+<div class="card"><h4>Câu 4 – Bao nhiêu răng bị như vậy?</h4>
+<ol>
+<li>Đếm số răng có <b>mất bám dính (CAL) hoặc tiêu xương do viêm nha chu</b> (mỗi răng tính 1 lần).</li>
+<li>Chia cho tổng số răng <b>còn lại</b> (răng mất không tính).</li>
+</ol>
+<p class="mono" style="display:block;text-align:center;padding:6px">% = số răng có CAL/tiêu xương ÷ số răng còn lại × 100</p>
+<ul>
+<li><b>&lt; 30%</b> → khu trú</li>
+<li><b>≥ 30%</b> → toàn thể</li>
+<li>Chỉ răng 6 + răng cửa → kiểu răng hàm – răng cửa</li>
+</ul>
+<p class="small"><b>VD:</b> còn 28 răng, 10 răng có CAL/tiêu xương → 10 ÷ 28 = 36% → <b>toàn thể</b>.</p>
+<p class="small">Nguồn: cây quyết định EFP [7]; mốc tính theo % răng hiện có, như phân loại 1999 [3]. Văn bản EFP ghi "30% trở lên" là toàn thể, sơ đồ ghi "&gt; 30%" – không thống nhất đúng tại mốc 30% [7].</p></div>
+</div>
+
+<div class="box info">
+<h4>Ghép lại: "nền nhà và thang máy" (cách nhớ)</h4>
+<ul>
+<li><b>Câu 1 là nền nhà</b>: cho Stage khởi điểm (I, II hoặc III).</li>
+<li><b>Câu 2 và Câu 3 là thang máy chỉ đi lên</b>: có dấu hiệu thì đưa Stage lên tầng tương ứng; không có thì Stage đứng yên.</li>
+<li><b>Stage cuối cùng = tầng cao nhất</b> mà một trong 3 câu đạt tới.</li>
+</ul>
+<table>
+<tr><th>Câu 1 (CAL)</th><th>Câu 2 (mất răng do VNC)</th><th>Câu 3 (phức tạp)</th><th>→ Stage</th></tr>
+<tr><td>2 mm → I</td><td>0</td><td>không</td><td><b>I</b></td></tr>
+<tr><td>3 mm → II</td><td>0</td><td>túi 6 mm → III</td><td><b>III</b></td></tr>
+<tr><td>4 mm → II</td><td>3 răng → III</td><td>không</td><td><b>III</b></td></tr>
+<tr><td>6 mm → III</td><td>2 răng → III</td><td>chẽ II → III</td><td><b>III</b></td></tr>
+<tr><td>7 mm → III</td><td>6 răng → IV</td><td>sụp khớp cắn → IV</td><td><b>IV</b></td></tr>
+</table>
+</div>
+
+<div class="formula" style="font-size:16px;text-align:center"><b>GRADE = bắt đầu từ B → Bước 1 (bằng chứng tiến triển) → Bước 2 (yếu tố nguy cơ chỉ nâng lên)</b></div>
+
+<div class="grid2">
+<div class="card"><h4>Bước 1 – Bằng chứng tiến triển</h4>
+<p><b>Có phim/hồ sơ cũ:</b> so sánh mất xương/CAL trong 5 năm → không mất → A; &lt; 2 mm → B; ≥ 2 mm → C [3,7].</p>
+<p><b>Không có:</b> tỷ số % tiêu xương (răng nặng nhất) ÷ tuổi [6]:</p>
+<table>
+<tr><td class="s1">&lt; 0,25</td><td class="s1"><b>A</b></td></tr>
+<tr><td class="s2">0,25 – 1,0</td><td class="s2"><b>B</b></td></tr>
+<tr><td class="s4">&gt; 1,0</td><td class="s4"><b>C</b></td></tr>
+</table>
+<ul class="small">
+<li>Kiểu hình: phá hủy vượt quá mức mong đợi so với mảng bám, hoặc kiểu bệnh gợi ý tiến triển nhanh/khởi phát sớm → C [3,9].</li>
+</ul>
+<p>👉 <b>"0,25 và 1"</b>. VD: 40 tuổi, tiêu xương 60% → 1,5 → C.</p></div>
+
+<div class="card"><h4>Bước 2 – Yếu tố nguy cơ (chỉ nâng, không hạ)</h4>
+<table>
+<tr><th></th><th>→ tối thiểu B</th><th>→ C</th></tr>
+<tr><td>Hút thuốc</td><td>&lt; 10 điếu/ngày</td><td class="s4"><b>≥ 10 điếu/ngày</b></td></tr>
+<tr><td>Đái tháo đường</td><td>HbA1c &lt; 7,0%</td><td class="s4"><b>HbA1c ≥ 7,0%</b></td></tr>
+</table>
+<p>👉 <b>"10 điếu – 7%"</b>: chạm 1 trong 2 ngưỡng → Grade C [3,7].</p></div>
+</div>
+
+<div class="box danger">
+<h4>4 lưu ý tránh sai</h4>
+<ol>
+<li><b>Dùng CAL, không dùng PD</b> để xếp mức nặng [3].</li>
+<li><b>Stage không lùi</b> sau điều trị [1]; cải thiện thì mô tả ở phần tình trạng.</li>
+<li>Stage là <b>của bệnh nhân</b>: mỗi người <b>một</b> Stage [8].</li>
+<li>Ca không khớp rõ ràng vào bảng (VD bệnh nhân lớn tuổi có mất bám dính tối thiểu, viêm nha chu rõ chỉ ở một răng, yếu tố có hay không làm tăng độ phức tạp) là <b>vùng xám</b> cần phán đoán lâm sàng [8].</li>
+</ol>
+</div>
+
+<h3 id="trang-thai">5.2 Tình trạng bệnh: ổn định – thuyên giảm – không ổn định</h3>
+<p>Mô tả tình trạng hiện tại của bệnh nhân viêm nha chu, nhất là sau điều trị [5,11]:</p>
+<div class="tscroll"><table>
+<tr><th>Tình trạng</th><th>PD</th><th>BOP</th><th>Ý nghĩa xử trí</th></tr>
+<tr><td class="s1"><b>Ổn định</b></td><td>≤ 4 mm, không có vị trí 4 mm kèm BOP</td><td>&lt; 10%</td><td>Sức khỏe lợi trên nha chu tiêu giảm [10]; chăm sóc nha chu hỗ trợ định kỳ (bước 4 S3 EFP) [10]</td></tr>
+<tr><td class="s2"><b>Thuyên giảm</b></td><td>≤ 4 mm, không có vị trí 4 mm kèm BOP</td><td>≥ 10%</td><td>Viêm lợi trên bệnh nhân viêm nha chu – vẫn là bệnh nhân viêm nha chu, cần đánh giá và quản lý nguy cơ [5]</td></tr>
+<tr><td class="s4"><b>Không ổn định</b></td><td><b>≥ 5 mm</b>, hoặc 4 mm kèm BOP</td><td>bất kỳ</td><td>Khi đánh giá lại còn túi &gt; 4 mm kèm BOP và/hoặc túi ≥ 6 mm → cân nhắc điều trị bước 3 S3 EFP [10]</td></tr>
+</table></div>
+<p class="small">Túi 5–6 mm không chảy máu, nhất là ngay sau điều trị, không nhất thiết là bệnh đang hoạt động – cần phán đoán lâm sàng [11]. Dù đạt ổn định, chẩn đoán vẫn giữ Stage/Grade ban đầu, chỉ thêm mô tả tình trạng [1].</p>
+
+<h3 id="cong-thuc">5.3 Công thức viết chẩn đoán và ví dụ</h3>
+<div class="formula">
+<b>Viêm nha chu</b> + [Mức lan rộng: khu trú / toàn thể / kiểu răng hàm–răng cửa]<br>
+&nbsp;&nbsp;+ <b>Giai đoạn</b> [I / II / III / IV]<br>
+&nbsp;&nbsp;+ <b>Độ tiến triển</b> [A / B / C]<br>
+&nbsp;&nbsp;+ [Tình trạng hiện tại: ổn định / thuyên giảm / không ổn định]<br>
+&nbsp;&nbsp;+ [Yếu tố nguy cơ: hút thuốc … điếu/ngày; ĐTĐ HbA1c …%]
+</div>
+<p class="small">Cấu trúc theo hướng dẫn triển khai của Hội Nha chu Anh (BSP) [11]. Các ca dưới đây là ca giả định để minh họa.</p>
+
+<div class="grid2">
+<div class="card"><h4>Ca 1</h4>
+<p>Nam 52 tuổi, hút 15 điếu/ngày. CAL kẽ răng tối đa 6 mm; RBL tối đa 45% (răng 36); chẽ chân độ II răng 36, 46; PD tối đa 7 mm; mất 2 răng do VNC; 40% số răng có mất bám dính. Không ĐTĐ.</p>
+<ul>
+<li>Stage: CAL ≥ 5 mm, mất ≤ 4 răng, chẽ II → <b>III</b></li>
+<li>Lan rộng: 40% → <b>toàn thể</b></li>
+<li>Grade: 45/52 = 0,87 → B; hút ≥ 10 điếu → <b>C</b></li>
+</ul>
+<p><b>→ Viêm nha chu toàn thể, Giai đoạn III, Độ C; không ổn định; hút thuốc 15 điếu/ngày.</b></p></div>
+<div class="card"><h4>Ca 2</h4>
+<p>Nữ 19 tuổi, mảng bám ít. CAL 5–7 mm khu trú ở răng 16, 26, 11, 21; RBL 50% răng 16; khuyết hổng dọc 4 mm; không mất răng.</p>
+<ul>
+<li>Stage: CAL ≥ 5 mm + khuyết dọc ≥ 3 mm → <b>III</b></li>
+<li>Lan rộng: <b>kiểu răng hàm–răng cửa</b></li>
+<li>Grade: 50/19 = 2,6 &gt; 1 + phá hủy vượt mảng bám → <b>C</b></li>
+</ul>
+<p><b>→ Viêm nha chu kiểu răng hàm–răng cửa, Giai đoạn III, Độ C.</b></p></div>
+<div class="card"><h4>Ca 3</h4>
+<p>Nam 68 tuổi, ĐTĐ type 2 HbA1c 6,6%. CAL kẽ tối đa 4 mm ở 6 răng không kề nhau; RBL 25%; PD tối đa 5 mm; tiêu xương ngang; không mất răng do VNC; 20% số răng có mất bám dính.</p>
+<ul>
+<li>Stage: CAL 3–4 mm, PD ≤ 5 → <b>II</b></li>
+<li>Lan rộng: 20% → <b>khu trú</b></li>
+<li>Grade: 25/68 = 0,37 → B; HbA1c &lt; 7% → giữ <b>B</b></li>
+</ul>
+<p><b>→ Viêm nha chu khu trú, Giai đoạn II, Độ B; ĐTĐ type 2 HbA1c 6,6%.</b></p></div>
+<div class="card"><h4>Ca 4</h4>
+<p>Nữ 58 tuổi, còn 17 răng (mất 8 răng do VNC); lung lay độ 2 nhiều răng, xòe răng cửa trên, sụp khớp cắn.</p>
+<ul>
+<li>Stage: mất ≥ 5 răng + &lt; 20 răng + cần phục hồi phức tạp → <b>IV</b></li>
+<li>Grade tính theo bằng chứng tiến triển và yếu tố nguy cơ như trên.</li>
+</ul>
+<p>Điều trị theo hướng dẫn S3 EFP cho Stage IV [12].</p></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="cam-bay">
+<h2>6. Cạm bẫy lâm sàng</h2>
+<div class="pit">
+<div class="p"><b class="t">1. Dùng PD thay cho CAL để xếp Stage.</b> Mức nặng của Stage dựa trên CAL kẽ răng [3]. PD tăng do phì đại lợi (VD do thuốc [16]) không phải mất bám dính; ngược lại, tụt lợi lớn có PD nông nhưng CAL lớn.</div>
+<div class="p"><b class="t">2. Quên loại trừ nguyên nhân CAL không do viêm nha chu.</b> Tụt lợi do sang chấn, CAL mặt xa răng 7 liên quan răng 8, tổn thương nội nha dẫn lưu, nứt chân răng dọc, sâu cổ răng [6].</div>
+<div class="p"><b class="t">3. Nhầm Stage I với viêm lợi.</b> Sai số chuẩn của cây đo tay khoảng 1 mm [20], trong khi Stage I là CAL 1–2 mm. Cần CAL kẽ ở ≥ 2 răng không kề nhau. Bệnh nhân lớn tuổi X quang nguyên vẹn với mất bám dính tối thiểu là một vùng xám [8].</div>
+<div class="p"><b class="t">4. Hạ Stage sau điều trị.</b> Stage không lùi [1]; mô tả cải thiện bằng "tình trạng" [11].</div>
+<div class="p"><b class="t">5. Xếp Stage theo từng răng.</b> Stage là của bệnh nhân; viêm nha chu rõ ở một răng duy nhất là vùng xám [8].</div>
+<div class="p"><b class="t">6. Đếm sai răng mất do viêm nha chu.</b> Chỉ tính răng mất do viêm nha chu [3]; phải hỏi lý do mất từng răng.</div>
+<div class="p"><b class="t">7. Lạm dụng yếu tố phức tạp.</b> Chỉ dùng các yếu tố đã định nghĩa trong bảng Stage [3]; việc yếu tố nào có/không làm tăng độ phức tạp là vùng xám được Kornman &amp; Papapanou nêu riêng [8].</div>
+<div class="p"><b class="t">8. Tin tuyệt đối vào phim.</b> Phim có giá trị dự đoán âm thấp: không thấy tiêu xương không loại trừ khuyết hổng [22]. Phim toàn cảnh chất lượng tốt dùng được, bổ sung phim cận chóp khi cần [23].</div>
+<div class="p"><b class="t">9. Dùng tỷ số tiêu xương/tuổi máy móc.</b> Phải tính ở răng nặng nhất [6]. Bằng chứng gián tiếp này "không lý tưởng" vì chỉ phân biệt rõ khi bệnh nặng ở tuổi trẻ hoặc nhẹ ở tuổi cao [3].</div>
+<div class="p"><b class="t">10. Bỏ qua yếu tố điều chỉnh Grade.</b> Không hỏi số điếu thuốc, không có HbA1c → Grade có thể bị đánh giá thấp, vì yếu tố nguy cơ nâng Grade độc lập với tiêu chí chính [6,7].</div>
+<div class="p"><b class="t">11. Bỏ sót tổn thương cấp tính.</b> Áp xe nha chu, bệnh nha chu hoại tử, tổn thương nội nha–nha chu được phân loại riêng [1,13]; bệnh nha chu hoại tử liên quan suy giảm đáp ứng miễn dịch của vật chủ [1].</div>
+<div class="p"><b class="t">12. Gán Stage/Grade cho viêm nha chu do bệnh toàn thân hiếm.</b> Các bệnh hiếm ảnh hưởng lớn đến diễn tiến viêm nha chu (VD Papillon–Lefèvre, thiếu hụt bám dính bạch cầu) thuộc nhóm "viêm nha chu như biểu hiện bệnh toàn thân" [1,4]. Ngược lại, đái tháo đường không phải chẩn đoán riêng mà là yếu tố điều chỉnh mô tả kèm chẩn đoán viêm nha chu [4].</div>
+</div>
+</section>
+
+<!-- refs -->
+<section id="tai-lieu">
+<h2>Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>Papapanou PN, Sanz M, Buduneli N, et al. Periodontitis: Consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S162–S170. doi:10.1111/jcpe.12946</li>
+<li>Caton JG, Armitage G, Berglundh T, et al. A new classification scheme for periodontal and peri-implant diseases and conditions – Introduction and key changes from the 1999 classification. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S1–S8. doi:10.1111/jcpe.12935</li>
+<li>Tonetti MS, Greenwell H, Kornman KS. Staging and grading of periodontitis: Framework and proposal of a new classification and case definition. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S149–S161. doi:10.1111/jcpe.12945</li>
+<li>Jepsen S, Caton JG, Albandar JM, et al. Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S219–S229. doi:10.1111/jcpe.12951</li>
+<li>Chapple ILC, Mealey BL, Van Dyke TE, et al. Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: Consensus report of workgroup 1. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S68–S77. doi:10.1111/jcpe.12940</li>
+<li>Sanz M, Tonetti M. Clinical definition of periodontitis – Guidance for clinicians. European Federation of Periodontology, 2019. <a href="https://www.efp.org/publications/projects/new-classification/guidance/report-02.pdf">efp.org</a></li>
+<li>Tonetti MS, Sanz M. Implementation of the new classification of periodontal diseases: Decision-making algorithms for clinical practice and education. <i>J Clin Periodontol</i> 2019;46(4):398–405 · EFP: Periodontitis – clinical decision tree for staging and grading. <a href="https://www.efp.org/publications/projects/new-classification/guidance/report-02b.pdf">efp.org</a></li>
+<li>Kornman KS, Papapanou PN. Clinical application of the new classification of periodontal diseases: Ground rules, clarifications and "gray zones". <i>J Periodontol</i> 2020;91(3):352–360. doi:10.1002/JPER.19-0557</li>
+<li>American Academy of Periodontology. Staging and grading periodontitis (bảng phỏng theo Tonetti, Greenwell, Kornman. J Periodontol 2018;89 Suppl 1:S159–S172), 2018.</li>
+<li>Sanz M, Herrera D, Kebschull M, et al. Treatment of stage I–III periodontitis – The EFP S3 level clinical practice guideline. <i>J Clin Periodontol</i> 2020;47(Suppl 22):4–60. doi:10.1111/jcpe.13290</li>
+<li>Dietrich T, Ower P, Tank M, et al. Periodontal diagnosis in the context of the 2017 classification system of periodontal diseases and conditions – implementation in clinical practice. <i>Br Dent J</i> 2019;226:16–22. doi:10.1038/sj.bdj.2019.3</li>
+<li>Herrera D, Sanz M, Kebschull M, et al. Treatment of stage IV periodontitis: The EFP S3 level clinical practice guideline. <i>J Clin Periodontol</i> 2022;49(Suppl 24):4–71.</li>
+<li>Herrera D, Retamal-Valdes B, Alonso B, Feres M. Acute periodontal lesions (periodontal abscesses and necrotizing periodontal diseases) and endo-periodontal lesions. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S78–S94.</li>
+<li>Trombelli L, Farina R, Silva CO, Tatakis DN. Plaque-induced gingivitis: Case definition and diagnostic considerations. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S44–S67. doi:10.1111/jcpe.12939</li>
+<li>Fan J, Caton JG. Occlusal trauma and excessive occlusal forces: Narrative review, case definitions, and diagnostic considerations. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S199–S206. doi:10.1111/jcpe.12949</li>
+<li>Murakami S, Mealey BL, Mariotti A, Chapple ILC. Dental plaque–induced gingival conditions. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S17–S27. doi:10.1111/jcpe.12937</li>
+<li>Kinane DF, Stathopoulou PG, Papapanou PN. Periodontal diseases. <i>Nat Rev Dis Primers</i> 2017;3:17038. doi:10.1038/nrdp.2017.38</li>
+<li>Sanz M, Ceriello A, Buysschaert M, et al. Scientific evidence on the links between periodontal diseases and diabetes: Consensus report and guidelines of the joint workshop by the IDF and the EFP. <i>J Clin Periodontol</i> 2018;45:138–149.</li>
+<li>Lang NP, Nyman S, Senn C, Joss A. Bleeding on probing as it relates to probing pressure and gingival health. <i>J Clin Periodontol</i> 1991;18:257–261.</li>
+<li>Goodson JM. Clinical measurements of periodontitis. <i>J Clin Periodontol</i> 1986;13:446–460.</li>
+<li>Hausmann E, et al. What alveolar crest level on a bite-wing radiograph represents bone loss? <i>J Periodontol</i> 1991;62(9):570–572.</li>
+<li>Papapanou PN, Tonetti MS. Diagnosis and epidemiology of periodontal osseous lesions. <i>Periodontol 2000</i> 2000;22:8–21.</li>
+<li>Preshaw PM. Detection and diagnosis of periodontal conditions amenable to prevention. <i>BMC Oral Health</i> 2015;15(Suppl 1):S5. doi:10.1186/1472-6831-15-S1-S5</li>
+<li>Hamp SE, Nyman S, Lindhe J. Periodontal treatment of multirooted teeth. Results after 5 years. <i>J Clin Periodontol</i> 1975;2:126–135.</li>
+<li>Laster L, et al. An evaluation of clinical tooth mobility measurements. <i>J Periodontol</i> 1975;46:603–607 · American Dental Association. SNODENT – Tooth mobility (Miller classification).</li>
+<li>O'Leary TJ, Drake RB, Naylor JE. The plaque control record. <i>J Periodontol</i> 1972;43(1):38.</li>
+<li>Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. <i>Eur Heart J</i> 2023;44(39):3948–4042. doi:10.1093/eurheartj/ehad193</li>
+<li>Ruggiero SL, Dodson TB, Aghaloo T, et al. American Association of Oral and Maxillofacial Surgeons' position paper on medication-related osteonecrosis of the jaws – 2022 update. <i>J Oral Maxillofac Surg</i> 2022;80(5):920–943.</li>
+<li>Scottish Dental Clinical Effectiveness Programme (SDCEP). Management of dental patients taking anticoagulants or antiplatelet drugs, 2nd ed. 2022 (NICE accredited).</li>
+<li>American Dental Association. Oral Health Topics: Pregnancy · ACOG Committee Opinion No. 569: Oral health care during pregnancy and through the lifespan, 2013.</li>
+<li>FDI World Dental Federation. Periodontal diseases – Fact sheet, 2025.</li>
+<li>Berglundh T, Giannobile WV, Lang NP, Sanz M (eds). <i>Lindhe's Clinical Periodontology and Implant Dentistry</i>, 7th ed. Wiley-Blackwell, 2021 · Newman MG, Takei HH, Klokkevold PR, Carranza FA. <i>Newman and Carranza's Clinical Periodontology</i>, 13th ed. Elsevier, 2019.</li>
+<li>Billings M, Holtfreter B, Papapanou PN, et al. Age-dependent distribution of periodontitis in two countries: Findings from NHANES 2009 to 2014 and SHIP-TREND 2008 to 2012. <i>J Clin Periodontol</i> 2018;45(Suppl 20):S130–S148.</li>
+<li>Dental Radiography (open textbook), eCampusOntario – chương đánh giá tiêu xương: tiêu xương ngang/dọc · Reproducibility of manual periodontal probing following a comprehensive standardization and calibration training program (định nghĩa CAL = PD − khoảng CEJ–bờ lợi), PMC9552317.</li>
+</ol>
+</section>
+</main>
+</div>
+
+</body>
+</html>

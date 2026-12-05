@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ thuật chụp phim phân giác</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lâm sàng, chính xác, tài liệu giảng dạy cho học viên sau đại học
+   IDEA: hộp đèn đọc phim (lightbox) – phim X quang trên nền sáng
+   PICTURE: sơ đồ hình học Cieszynski tương tác, chỉnh góc đứng → thấy dài/ngắn hình
+   COLOUR and TYPE: nền phim xanh-đen + trắng hộp đèn, nhấn đỏ cam tia X; Be Vietnam Pro
+   LAYOUT: hero là hộp đèn + sơ đồ; dưới là 5 phần đánh số bằng chữ, bảng, ô lâm sàng */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d151b);--ink:light-dark(#14212b,#e6eef3);--mut:light-dark(#4d5f6c,#9fb2bf);
+--line:light-dark(#d8e1e7,#25343f);--soft:light-dark(#f2f6f8,#13202a);
+--film:#0f1c24;--film2:#16303d;--glow:#dff3ff;--ray:#e8573a;--ok:#2c9a6f;--warn:#c98a12;--acc:light-dark(#c8432a,#ff7a5c);--blue:light-dark(#1f6f9a,#6cc0ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.hero{background:var(--film);color:#e6eef3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero p{color:#b9cad5}
+.kick{font-size:14px;color:#8fb3c7;margin-bottom:10px}
+.box{background:radial-gradient(120% 90% at 40% 30%,#1f3b4a,#0b161d);border:1px solid #2c4a5a;border-radius:14px;padding:12px;box-shadow:0 0 0 6px #0a1318,0 20px 50px #0008}
+.box svg{width:100%;height:auto;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:14px;color:#cfe0ea}
+.ctrl input{flex:1 1 200px;accent-color:var(--ray);height:44px}
+.read{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.pill{padding:4px 10px;border-radius:99px;background:#ffffff14;font-size:14px;white-space:nowrap}
+.pill b{font-variant-numeric:tabular-nums}
+.st{font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:2px solid var(--blue)}
+@media(max-width:900px){nav.toc{position:static}}
+section.band{border-top:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--soft);border-radius:12px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:16.5px}
+.card p,.card li{font-size:15.5px}
+ul,ol{padding-left:1.25em;margin:0 0 12px}li{margin:3px 0}
+.note{border-left:4px solid var(--blue);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.note.w{border-color:var(--warn)}.note.r{border-color:var(--acc)}
+.note b:first-child{display:block;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.diag{background:var(--soft);border-radius:12px;padding:12px}
+.diag svg{width:100%;height:auto;display:block}
+.diag figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+figure{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--film);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.ref li{font-size:14.5px;margin:6px 0}
+.tag{font-size:12.5px;padding:1px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+sup a{color:var(--blue);text-decoration:none;font-size:12px}
+a{color:var(--blue)}
+.mtoc{list-style:none;padding:0;margin:8px 0 0;columns:2 340px;column-gap:40px}
+.mtoc>li{break-inside:avoid;margin:0 0 18px}
+.mtoc a{color:var(--ink);text-decoration:none;display:block;padding:5px 0;border-radius:6px}
+.mtoc a:hover,.mtoc a:focus-visible{color:var(--blue);outline:none;text-decoration:underline}
+.mtoc .t1{font-weight:700;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.mtoc ol{list-style:none;padding:0;margin:0}
+.mtoc ol a{font-size:15.5px;padding:4px 0 4px 2px}
+.mtoc ol span{display:inline-block;min-width:2.6em;color:var(--mut);font-variant-numeric:tabular-nums}
+.lnote{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--mut);border-left:3px solid var(--warn);padding:2px 0 2px 10px}
+.lnote b{color:var(--warn)}
+.steps .kw{list-style:disc;padding-left:1.2em;margin:4px 0 0}.steps .kw li{counter-increment:none;padding:1px 0;border:0}.steps .kw li::before{content:none}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<div class="kick">Chuyên đề lâm sàng · X quang nha khoa trong miệng</div>
+<h1>Kỹ thuật chụp phim quanh chóp theo phương pháp phân giác</h1>
+<p>Tia trung tâm vuông góc với đường phân giác của góc tạo bởi trục răng và phim. Đúng hình học thì chiều dài răng trên phim bằng chiều dài thật. Sai vài độ là răng ngắn hoặc dài đi rõ rệt.</p>
+<p style="font-size:14.5px">Kéo thanh trượt để thay đổi góc đứng so với góc lý tưởng và xem chiều dài ảnh thay đổi. Mô hình 2 chiều, tia song song, răng cửa hàm trên.</p>
+</div>
+<figure class="box">
+<svg id="geo" viewBox="0 0 560 400" role="img" aria-label="Sơ đồ hình học quy tắc đẳng giác Cieszynski"></svg>
+<div class="ctrl">
+<label for="dv">Lệch góc đứng</label>
+<input id="dv" type="range" min="-25" max="25" step="1" value="0">
+</div>
+<div class="read">
+<span class="pill">Góc lệch <b id="o1">0°</b></span>
+<span class="pill">Ảnh / răng thật <b id="o2">100%</b></span>
+<span class="pill st" id="o3">Đúng chiều dài</span>
+</div>
+</figure>
+</div>
+</header>
+
+<nav class="toc" aria-label="Mục lục"><div class="scroll">
+<a href="#muc-luc">Mục lục</a><a href="#p3">1. Quy trình và góc chụp</a><a href="#m1-4">1.4 Cách nhớ điểm đặt côn</a><a href="#m1-5">1.5 Cách hiểu góc đứng</a><a href="#tom">2. Tóm tắt</a>
+</div></nav>
+
+<main>
+<section class="band" id="muc-luc"><div class="wrap">
+<h2>Mục lục</h2>
+<ol class="mtoc"><li><a class="t1" href="#p3">1. Quy trình thực hành và thông số góc chụp</a><ol><li><a href="#m1-1"><span>1.1</span> Tư thế đầu</a></li><li><a href="#m1-2"><span>1.2</span> Các bước chụp</a></li><li><a href="#m1-3"><span>1.3</span> Bảng góc đứng tham chiếu (người lớn, tư thế đầu chuẩn)</a></li><li><a href="#m1-4"><span>1.4</span> Cách nhớ điểm đặt côn cho từng răng</a></li><li><a href="#m1-5"><span>1.5</span> Cách hiểu góc đứng: tính từ đâu đến đâu</a></li><li><a href="#m1-6"><span>1.6</span> Tiêu chuẩn một phim quanh chóp đạt yêu cầu</a></li></ol></li><li><a class="t1" href="#tom">2. Tóm tắt thực hành</a></li></ol>
+</div></section>
+
+
+
+
+<!-- 3 -->
+<section class="band" id="p3"><div class="wrap">
+<h2>1. Quy trình thực hành và thông số góc chụp</h2>
+<p class="lead">Góc tham chiếu dưới đây chỉ đúng khi đầu bệnh nhân ở tư thế chuẩn. Đổi tư thế đầu là đổi toàn bộ bảng góc.</p>
+
+<h3 id="m1-1">1.1 Tư thế đầu</h3>
+<div class="grid2">
+<div class="card"><h4>Hàm trên</h4><p>Mặt phẳng dọc giữa thẳng đứng; đường cánh mũi – bình tai (ala–tragus) song song sàn nhà. Khi đó mặt nhai hàm trên gần nằm ngang.</p></div>
+<div class="card"><h4>Hàm dưới</h4><p>Ngửa đầu nhẹ để đường bình tai – khóe miệng song song sàn nhà; mặt nhai hàm dưới nằm ngang khi há miệng.</p></div>
+</div>
+
+<h3 id="m1-2">1.2 Các bước chụp</h3>
+<ol class="steps">
+<li><b>Đặt phim</b> sát mặt trong răng cần chụp, vượt rìa cắn/mặt nhai khoảng 2–3 mm. Răng cần chụp nằm giữa phim.</li>
+<li><b>Cố định phim bằng ngón tay</b>
+<ul class="kw">
+<li>Tay <b>đối diện</b> bên chụp</li>
+<li>HT: <b>ngón cái</b></li>
+<li>HD: <b>ngón trỏ</b></li>
+<li>Ngón đặt phía <b>thân răng</b>, không che chóp</li>
+<li>Ngón khác <b>duỗi</b>, ngoài đường tia</li>
+<li>Ấn <b>nhẹ</b>, không cong phim</li>
+</ul></li>
+<li><b>Chỉnh góc đứng</b> để tia vuông góc đường phân giác; dùng bảng góc tham chiếu làm điểm xuất phát rồi hiệu chỉnh theo độ nghiêng thực của phim. Sai góc đứng là một trong các lỗi thường gặp nhất của kỹ thuật phân giác.<div class="lnote"><b>Lưu ý:</b> Đầu máy X quang xoay được theo hai trục. Góc đứng là xoay ống côn lên–xuống. Góc ngang là xoay ống côn trái–phải. Mỗi góc giải quyết một vấn đề khác nhau trên phim.</div></li>
+<li><b>Chỉnh góc ngang</b>: tia đi qua khoảng tiếp giáp, song song mặt tiếp cận các răng, vuông góc phim theo chiều ngang.</li>
+<li><b>Điểm vào</b> của tia trung tâm theo mốc trên mặt (bảng dưới); đầu nón phủ toàn bộ phim.</li>
+<li><b>Phát tia</b>, lấy phim, kiểm tra chất lượng ngay: đủ chóp + ≥ 2–3 mm xương quanh chóp, không chồng hình, không cắt nón.</li>
+</ol>
+
+<h3 id="m1-3">1.3 Bảng góc đứng tham chiếu (người lớn, tư thế đầu chuẩn)</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Vùng</th><th>Hàm trên</th><th>Hàm dưới</th><th>Điểm vào tia trung tâm</th></tr></thead>
+<tbody>
+<tr><td>Răng cửa</td><td class="n">+40° đến +50°</td><td class="n">−15° đến −25°</td><td>HT: đỉnh mũi. HD: đường giữa, từ bờ dưới xương hàm (giữa cằm) đo <b>lên trên</b> 1 cm</td></tr>
+<tr><td>Răng nanh</td><td class="n">+45° đến +55°</td><td class="n">−20° đến −30°</td><td>HT: cánh mũi. HD: dưới cánh mũi, từ bờ dưới xương hàm đo <b>lên trên</b> 1 cm</td></tr>
+<tr><td>Răng cối nhỏ</td><td class="n">+30° đến +40°</td><td class="n">−10° đến −15°</td><td>HT: trên đường cánh mũi–bình tai, dưới đồng tử. HD: dưới đồng tử, từ bờ dưới xương hàm đo <b>lên trên</b> 1 cm</td></tr>
+<tr><td>Răng cối lớn</td><td class="n">+20° đến +30°</td><td class="n">−5° đến 0°</td><td>HT: dưới đuôi mắt ngoài/ xương gò má trên đường cánh mũi–bình tai. HD: dưới đuôi mắt ngoài, từ bờ dưới xương hàm đo <b>lên trên</b> 1 cm</td></tr>
+</tbody></table>
+</div>
+<p style="font-size:14.5px;color:var(--mut)">Khoảng giá trị tổng hợp từ Iannucci & Howerton và Whaites & Drage; các sách khác nhau vài độ. Dấu (+) = tia chếch xuống; dấu (−) = tia chếch lên.</p>
+
+<h3 id="m1-4">1.4 Cách nhớ điểm đặt côn cho từng răng</h3>
+<p>Không cần nhớ riêng từng răng. Chỉ cần nhớ <b>2 đường ngang</b> (một cho mỗi hàm) và <b>4 đường dọc</b> trên mặt. Điểm đặt tâm côn của mỗi nhóm răng là <b>giao điểm</b> của một đường dọc với một đường ngang.</p>
+<div class="grid2">
+<div class="card"><h4>Bước 1 – Hai đường ngang (độ cao)</h4><ul>
+<li><b>Hàm trên:</b> đường cánh mũi – bình tai.</li>
+<li><b>Hàm dưới:</b> đường cong chạy song song bờ dưới xương hàm, cách bờ dưới 1 cm <b>về phía trên</b> (về phía răng).</li></ul></div>
+<div class="card"><h4>Bước 2 – Bốn đường dọc (trước – sau)</h4>
+<table style="margin:4px 0 0"><thead><tr><th>Đường dọc</th><th>Nhóm răng</th></tr></thead><tbody>
+<tr><td>Đỉnh mũi (đường giữa)</td><td>Răng cửa (R1–R2)</td></tr>
+<tr><td>Cánh mũi</td><td>Răng nanh (R3)</td></tr>
+<tr><td>Con ngươi (nhìn thẳng)</td><td>Răng cối nhỏ (R4–R5)</td></tr>
+<tr><td>Đuôi mắt ngoài</td><td>Răng cối lớn (R6–R7–R8)</td></tr>
+</tbody></table>
+<p style="margin-top:8px">Càng ra sau trên mặt thì càng tới răng phía sau trên cung hàm.</p></div>
+</div>
+<div class="note"><b>Câu nhớ</b><i>“Cửa đỉnh, nanh cánh, nhỏ ngươi, lớn đuôi. Trên theo mũi – tai, dưới sờ bờ hàm rồi lên một ngón tay.”</i></div>
+
+
+<h3 id="m1-5">1.5 Cách hiểu góc đứng: tính từ đâu đến đâu</h3>
+<p>Góc đứng (vertical angulation) là góc giữa <b>tia trung tâm</b> (trục của ống côn) và <b>mặt phẳng ngang</b>. Khi đầu bệnh nhân ở đúng tư thế chuẩn (mục 1.1), mặt phẳng ngang này chính là <b>mặt phẳng nhai</b>, song song sàn nhà.</p>
+<div class="grid2">
+<figure class="diag">
+<svg viewBox="0 0 640 330" role="img" aria-label="Mốc 0 độ và chiều dương âm của góc đứng">
+<g font-family="Be Vietnam Pro,sans-serif" font-size="14">
+<line x1="20" y1="180" x2="620" y2="180" stroke="var(--mut)" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="20" y="170" fill="var(--mut)">Mặt phẳng nhai // sàn nhà = 0°</text>
+<path d="M455 82 h30 v70 q0 18 -4 26 h-22 q-4 -8 -4 -26z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M455 278 h30 v-70 q0 -18 -4 -26 h-22 q-4 8 -4 26z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+<text x="500" y="110" fill="var(--ink)">Răng hàm trên</text>
+<text x="500" y="262" fill="var(--ink)">Răng hàm dưới</text>
+<rect x="-62" y="-15" width="62" height="30" rx="4" fill="var(--film)" transform="translate(271,17) rotate(25)"/>
+<line x1="271" y1="17" x2="470" y2="110" stroke="var(--acc)" stroke-width="3"/>
+<polygon points="470,110 455,98 452,111" fill="var(--acc)"/>
+<line x1="271" y1="17" x2="420" y2="17" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M341 17 A70 70 0 0 1 334.4 46.6" fill="none" stroke="var(--acc)" stroke-width="2"/>
+<text x="350" y="44" fill="var(--acc)" font-weight="700">+25°</text>
+<text x="120" y="70" fill="var(--acc)">Ống côn chĩa xuống: dấu (+)</text>
+<rect x="-62" y="-15" width="62" height="30" rx="4" fill="var(--film)" transform="translate(214,295) rotate(-10)"/>
+<line x1="214" y1="295" x2="470" y2="250" stroke="var(--blue)" stroke-width="3"/>
+<polygon points="470,250 455,246 457,259" fill="var(--blue)"/>
+<line x1="214" y1="295" x2="360" y2="295" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M284 295 A70 70 0 0 0 282.9 282.8" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<text x="292" y="314" fill="var(--blue)" font-weight="700">−10°</text>
+<text x="40" y="250" fill="var(--blue)">Ống côn chĩa lên: dấu (−)</text>
+</g>
+</svg>
+<figcaption>Ví dụ: răng cối nhỏ trên +25°, răng cối lớn dưới −10°. Mốc 0° là tia nằm ngang, song song mặt phẳng nhai.</figcaption>
+</figure>
+<div>
+<div class="card" style="margin-bottom:12px"><h4>Mốc 0°</h4><p>Ống côn nằm ngang, tia trung tâm đi song song sàn nhà và song song mặt phẳng nhai.</p></div>
+<div class="card" style="margin-bottom:12px"><h4>Dấu (+) – hàm trên</h4><p>Ống côn đặt cao, chĩa <b>xuống</b>; tia đi từ trên xuống. Ví dụ “+20° đến +30°” ở răng cối lớn trên: từ vị trí nằm ngang, chúc đầu ống xuống để tia nghiêng 20–30° so với mặt phẳng ngang.</p></div>
+<div class="card"><h4>Dấu (−) – hàm dưới</h4><p>Ống côn đặt thấp, chĩa <b>lên</b>; tia đi từ dưới lên.</p></div>
+</div>
+</div>
+<p>Con số được đọc trực tiếp trên <b>thước chia độ ở khớp xoay của đầu máy X quang</b>, nơi vị trí ống nằm ngang được đánh số 0°.</p>
+<p><b>Cách nhớ:</b> mốc 0° là mặt phẳng nhai nằm ngang; hàm trên (+) chĩa xuống, hàm dưới (−) chĩa lên; số càng lớn tia càng dốc. Răng cửa trên có góc lớn nhất (+40° đến +50°) vì phim vùng này nằm nghiêng nhiều nhất so với trục răng.</p>
+<h3 id="m1-6">1.6 Tiêu chuẩn một phim quanh chóp đạt yêu cầu</h3>
+<div class="grid3">
+<div class="card"><h4>Bao phủ</h4><p>Toàn bộ thân, chân và ≥ 2–3 mm xương vượt chóp; mép phim song song mặt nhai, viền đều 2–3 mm.</p></div>
+<div class="card"><h4>Hình học</h4><p>Chiều dài răng tương đương răng kế cận cùng nhóm; khoảng tiếp giáp mở; múi ngoài – trong gần chồng nhau ở răng sau.</p></div>
+<div class="card"><h4>Độ đậm và nét</h4><p>Phân biệt men, ngà, tủy, dây chằng nha chu, lá cứng; không mờ chuyển động; không ảnh giả.</p></div>
+</div>
+</div></section>
+
+
+
+
+
+<!-- Tóm tắt -->
+<section class="band" id="tom"><div class="wrap">
+<h2>2. Tóm tắt thực hành</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Điểm chính</th><th>Nội dung</th></tr></thead>
+<tbody>
+<tr><td>Tư thế đầu</td><td>HT: đường cánh mũi–bình tai song song sàn; HD: đường bình tai–khóe miệng song song sàn; mặt phẳng dọc giữa thẳng đứng</td></tr>
+<tr><td>Đặt phim</td><td>Sát mặt trong răng, vượt rìa cắn/mặt nhai 2–3 mm; răng trước đặt dọc, răng sau đặt ngang; không ấn cong phim</td></tr>
+<tr><td>Góc đứng</td><td>Tính từ mặt phẳng nhai nằm ngang (0°); HT (+) chĩa xuống 20–55°, HD (−) chĩa lên 0–30°; mục tiêu là tia vuông góc đường phân giác</td></tr>
+<tr><td>Hiệu chỉnh</td><td>Phim nằm phẳng (khẩu cái nông, mất răng, trẻ em) → tăng góc; phim đứng → giảm góc</td></tr>
+<tr><td>Góc ngang và điểm vào</td><td>Tia qua khoảng tiếp giáp; điểm vào theo mốc mũi – đồng tử – đuôi mắt; HD: từ bờ dưới xương hàm tại vị trí răng đó, đo lên trên (về phía răng) 1 cm</td></tr>
+<tr><td>Phim đạt</td><td>Đủ chóp + 2–3 mm xương quanh chóp, tiếp giáp mở, chiều dài tương đương răng kế cận, không cắt nón</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+
+</main>
+
+<footer class="band"><div class="wrap">Chuyên đề tham khảo cho học viên. Bảng góc là điểm xuất phát; luôn hiệu chỉnh theo giải phẫu và độ nghiêng phim thực tế.</div></footer>
+
+<script>
+{
+const s=document.getElementById('geo'),r=document.getElementById('dv');
+const o1=document.getElementById('o1'),o2=document.getElementById('o2'),o3=document.getElementById('o3');
+const rad=d=>d*Math.PI/180;
+const C={x:250,y:330},L=210,tA=rad(18),rA=rad(62),bis=(tA+rA)/2;
+const t={x:Math.sin(tA),y:-Math.cos(tA)},rv={x:Math.sin(rA),y:-Math.cos(rA)},bv={x:Math.sin(bis),y:-Math.cos(bis)};
+const P={x:C.x+L*t.x,y:C.y+L*t.y};
+const cr=(a,b)=>a.x*b.y-a.y*b.x;
+const f=v=>v.toFixed(1);
+function draw(){
+ const dv=+r.value,phi=rad(40+dv);
+ const d={x:Math.cos(phi),y:Math.sin(phi)};
+ const sl=cr({x:P.x-C.x,y:P.y-C.y},d)/cr(rv,d);
+ const Q={x:C.x+sl*rv.x,y:C.y+sl*rv.y};
+ const ratio=sl/L;
+ const tooth=`M${f(C.x-9)} ${C.y} L${f(C.x+9)} ${C.y}`;
+ const nx=-t.y,ny=t.x,w=(k,a)=>`${f(C.x+t.x*L*k+nx*a)} ${f(C.y+t.y*L*k+ny*a)}`;
+ const shape=`M${w(0,-7)} L${w(.42,-15)} L${w(.48,-13)} L${w(1,-2)} L${w(1,2)} L${w(.48,13)} L${w(.42,15)} L${w(0,7)}Z`;
+ const rays=[0,.5,1].map(k=>{const p={x:C.x+t.x*L*k,y:C.y+t.y*L*k};const s2=cr({x:p.x-C.x,y:p.y-C.y},d)/cr(rv,d);const q={x:C.x+s2*rv.x,y:C.y+s2*rv.y};return `<line x1="${f(p.x-d.x*240)}" y1="${f(p.y-d.y*240)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="#e8573a" stroke-width="${k===1?2.6:1.4}" opacity="${k===1?1:.55}"/>`}).join('');
+ const ok=Math.abs(ratio-1)<.04;
+ s.innerHTML=`
+ <line x1="${C.x}" y1="${C.y}" x2="${f(C.x+rv.x*300)}" y2="${f(C.y+rv.y*300)}" stroke="#5fa8cf" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+ <line x1="${C.x}" y1="${C.y}" x2="${f(C.x+bv.x*290)}" y2="${f(C.y+bv.y*290)}" stroke="#9fb2bf" stroke-width="1.6" stroke-dasharray="6 5"/>
+ <path d="${shape}" fill="#e9f2f6" stroke="#ffffff" stroke-width="1.5"/>
+ ${rays}
+ <line x1="${C.x}" y1="${C.y}" x2="${f(Q.x)}" y2="${f(Q.y)}" stroke="${ok?'#3ccf8e':'#ffd25a'}" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+ <circle cx="${f(P.x)}" cy="${f(P.y)}" r="5" fill="#ffffff"/>
+ <circle cx="${f(Q.x)}" cy="${f(Q.y)}" r="5" fill="${ok?'#3ccf8e':'#ffd25a'}"/>
+ <g font-family="Be Vietnam Pro,sans-serif" font-size="14" fill="#dbe7ee">
+ <text x="${f(P.x-70)}" y="${f(P.y-6)}">Chóp răng</text>
+ <text x="${f(C.x+rv.x*300-30)}" y="${f(C.y+rv.y*300-10)}" fill="#8fd0f2">Phim</text>
+ <text x="${f(C.x+bv.x*290-20)}" y="${f(C.y+bv.y*290-8)}" fill="#b9cad5">Phân giác</text>
+ <text x="${f(C.x-60)}" y="${C.y+24}">Rìa cắn</text>
+ <text x="16" y="28" fill="#ff8a70">Tia X</text>
+ <text x="${f(Q.x+12)}" y="${f(Q.y+18)}" fill="${ok?'#3ccf8e':'#ffd25a'}">Ảnh chóp</text>
+ </g>`;
+ o1.textContent=(dv>0?'+':'')+dv+'°';
+ o2.textContent=Math.round(ratio*100)+'%';
+ o3.textContent=ok?'Đúng chiều dài':ratio<1?'Ngắn hình – góc đứng thừa':'Dài hình – góc đứng thiếu';
+ o3.style.color=ok?'#3ccf8e':'#ffd25a';
+}
+r.addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>

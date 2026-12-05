@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyên đề: Quy trình trám bít ống tủy trong nội nha</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e1e5ec;
+  --accent:#0e7490; --accent-soft:#e0f2f7; --warn:#b45309; --warn-soft:#fef3e2;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdecec; --ref:#0e7490;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151c; --card:#1a2029; --ink:#e6e9ef; --muted:#a3abba; --line:#2c3440;
+    --accent:#5fc3dc; --accent-soft:#16323b; --warn:#f0b35a; --warn-soft:#3a2c17;
+    --ok:#6fd393; --ok-soft:#173224; --bad:#f28b8b; --bad-soft:#3b1c1c; --ref:#7fd3e8;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.65}
+.wrap{display:grid;grid-template-columns:260px 1fr;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+nav.toc b{display:block;margin-bottom:8px;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+main{min-width:0}
+header{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;border-top:5px solid var(--accent)}
+header h1{margin:0 0 6px;font-size:28px;line-height:1.3}
+header p{margin:0;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:22px}
+h2{margin:0 0 14px;font-size:22px;color:var(--accent)}
+h3{margin:22px 0 8px;font-size:18px}
+h4{margin:16px 0 6px;font-size:16px}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+sup.r a{color:var(--ref);text-decoration:none;font-weight:600;font-size:12px}
+sup.r a:hover{text-decoration:underline}
+.box{border-radius:10px;padding:14px 16px;margin:14px 0;border-left:4px solid}
+.box.key{background:var(--accent-soft);border-color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:var(--ok)}
+.box.bad{background:var(--bad-soft);border-color:var(--bad)}
+.box .t{font-weight:700;display:block;margin-bottom:4px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--ink);font-weight:600}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 92%,var(--accent) 8%)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin:0 2px}
+.tag.q1{background:var(--ok-soft);color:var(--ok)}
+.tag.q2{background:var(--accent-soft);color:var(--accent)}
+.tag.tb{background:var(--warn-soft);color:var(--warn)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--card);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.refs li{margin:8px 0;font-size:14.5px}
+.refs li:target{background:var(--warn-soft);border-radius:6px}
+.muted{color:var(--muted);font-size:14px}
+.toc-list{margin:0;padding-left:22px;font-weight:600}
+.toc-list ol{font-weight:400;padding-left:20px;margin:2px 0 6px}
+.toc-list a{color:var(--accent);text-decoration:none}
+.toc-list a:hover{text-decoration:underline}
+h2,h3{scroll-margin-top:16px}
+.to-top{position:fixed;right:18px;bottom:18px;background:var(--accent);color:var(--card);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:10}
+@media (max-width:900px){nav.toc{display:none}}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:14px}nav.toc{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <b>Mục lục</b>
+  <a href="#tom-tat">Tóm tắt thực hành</a>
+  <a href="#p1">1. Mục tiêu sinh học & tiêu chuẩn trước trám bít</a>
+  <a href="#p2">2. Vật liệu: lõi & xi măng</a>
+  <a href="#p3">3. Kỹ thuật & bằng chứng</a>
+  <a href="#p4">4. Quy trình Step-by-Step</a>
+  <a href="#p5">5. Đánh giá chất lượng & tai biến</a>
+  <a href="#refs">Tài liệu tham khảo</a>
+</nav>
+
+<main>
+<header>
+  <h1>Chuyên đề: Quy trình trám bít ống tủy trong nội nha</h1>
+  <p>Tổng hợp từ guideline ESE (S3-2023, Quality Guidelines 2006), tổng quan hệ thống/phân tích gộp trên IEJ, J Endod, Sci Rep và textbook chuẩn (Cohen's Pathways of the Pulp, Torabinejad). Số trong ngoặc <sup class="r"><a href="#r1">[n]</a></sup> bấm để nhảy tới tài liệu gốc.</p>
+</header>
+
+<section id="muc-luc" class="toc-inline">
+<h2>Mục lục</h2>
+<ol class="toc-list">
+  <li><a href="#tom-tat">Tóm tắt thực hành (Bottom line)</a></li>
+  <li><a href="#p1">Mục tiêu sinh học &amp; Tiêu chuẩn trước khi trám bít</a>
+    <ol><li><a href="#p1-1">Mục tiêu sinh học</a></li><li><a href="#p1-2">Giới hạn chóp</a></li><li><a href="#p1-3">Checklist "Sẵn sàng trám bít"</a></li></ol></li>
+  <li><a href="#p2">Vật liệu trám bít (Lõi &amp; Xi măng)</a>
+    <ol><li><a href="#p2-1">Vật liệu lõi: Gutta-percha</a></li><li><a href="#p2-2">Xi măng trám bít</a></li></ol></li>
+  <li><a href="#p3">Các kỹ thuật trám bít &amp; Nên chọn kỹ thuật nào</a>
+    <ol><li><a href="#p3-1">Bốn kỹ thuật: cách làm &amp; tỉ lệ thành công</a></li><li><a href="#p3-2">Bằng chứng Q1 &amp; kết luận</a></li></ol></li>
+  <li><a href="#p4">Quy trình trám bít Step-by-Step</a>
+    <ol><li><a href="#p4-1">Các bước chung</a></li><li><a href="#p4-2a">Single-cone + bioceramic</a></li><li><a href="#p4-2b">Lèn ngang nguội</a></li><li><a href="#p4-2c">Lèn dọc nóng</a></li><li><a href="#p4-3">Sau trám bít</a></li></ol></li>
+  <li><a href="#p5">Đánh giá chất lượng &amp; Xử trí tai biến</a>
+    <ol><li><a href="#p5-1">Tiêu chuẩn trên phim</a></li><li><a href="#p5-2">Đánh giá kết quả theo thời gian</a></li><li><a href="#p5-3">Tai biến &amp; xử trí</a></li></ol></li>
+  <li><a href="#refs">Tài liệu tham khảo</a></li>
+</ol>
+</section>
+
+<section id="tom-tat">
+<h2>Tóm tắt thực hành (Bottom line)</h2>
+<div class="box key">
+<span class="t">5 điều cần nhớ</span>
+<ol>
+<li><b>Chất lượng quan trọng hơn kỹ thuật.</b> Bốn yếu tố cải thiện có ý nghĩa kết quả điều trị tủy lần đầu: không có tổn thương quanh chóp trước điều trị, khối trám <b>không có lỗ rỗng</b>, khối trám <b>kết thúc trong vòng 2 mm</b> so với chóp X-quang, và <b>phục hồi thân răng đạt yêu cầu</b><sup class="r"><a href="#r3">[3]</a></sup>.</li>
+<li><b>Chưa có kỹ thuật nào vượt trội rõ rệt.</b> Lèn ngang nguội và lèn dọc nóng có kết quả lâu dài, chất lượng trám và đau sau điều trị tương đương; khác biệt duy nhất là lèn nóng dễ <b>quá chóp</b> hơn<sup class="r"><a href="#r12">[12]</a></sup>. Tổng quan hệ thống nền của ESE S3 không thấy khác biệt về tồn tại răng, đau hay dùng thuốc giữa các kỹ thuật/vật liệu<sup class="r"><a href="#r11">[11]</a></sup>.</li>
+<li><b>Phân tích gộp lớn nhất hiện có (84 nghiên cứu, 11.965 mẫu)</b>: điều trị lần đầu không khác biệt giữa các kỹ thuật ở 6, 12 và &gt;36 tháng; lợi thế thoáng qua ở 24 tháng của lèn ngang nguội/carrier-based so với single-cone không kéo dài<sup class="r"><a href="#r13">[13]</a></sup>.</li>
+<li><b>Single-cone + xi măng calcium silicate (bioceramic)</b> là xu hướng hiện nay, với kết quả tương đương các kỹ thuật/vật liệu khác trong lành thương viêm quanh chóp<sup class="r"><a href="#r16">[16]</a></sup>; tỷ lệ thành công hồi cứu 90,9%<sup class="r"><a href="#r14">[14]</a></sup>.</li>
+<li><b>Xi măng phải hợp với kỹ thuật:</b> chọn xi măng cần cân nhắc theo kỹ thuật trám; không phải xi măng calcium silicate nào cũng chịu được nhiệt của lèn nóng<sup class="r"><a href="#r10">[10]</a></sup>.</li>
+</ol>
+</div>
+</section>
+
+<!-- ============ PHẦN 1 ============ -->
+<section id="p1">
+<h2>1. Mục tiêu sinh học & Tiêu chuẩn trước khi trám bít</h2>
+
+<h3 id="p1-1">1.1. Mục tiêu sinh học</h3>
+<p>Khái niệm kinh điển của Schilder: trám bít hệ thống ống tủy <b>"theo ba chiều"</b> sau khi làm sạch và tạo hình<sup class="r"><a href="#r7">[7]</a></sup>. Ở góc nhìn vi sinh – sinh học, khối trám bít có ba nhiệm vụ<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup>:</p>
+<ul>
+<li><b>Chôn vùi (entomb)</b> vi khuẩn còn sót lại sau sửa soạn hóa – cơ học, lấy đi nguồn dinh dưỡng của chúng.</li>
+<li><b>Ngăn rò rỉ chóp</b> – không cho dịch mô quanh chóp thấm vào ống tủy nuôi vi khuẩn.</li>
+<li><b>Ngăn rò rỉ thân răng (coronal leakage)</b> – phối hợp với phục hồi thân răng để chặn tái nhiễm từ khoang miệng.</li>
+</ul>
+<p>Mục tiêu cuối cùng của điều trị là phòng/điều trị viêm quanh chóp và <b>giữ răng suốt đời</b><sup class="r"><a href="#r1">[1]</a></sup>. Ng và cs. kết luận điều trị tủy nên đạt và duy trì tiếp cận giải phẫu chóp trong lúc làm sạch, trám bít bằng vật liệu lèn chặt tới giới hạn chóp <b>không đẩy ra mô quanh chóp</b>, và ngăn tái nhiễm bằng phục hồi thân răng tốt<sup class="r"><a href="#r3">[3]</a></sup>.</p>
+
+<div class="box warn">
+<span class="t">Trám bít ≠ khử khuẩn</span>
+Trám bít không "chữa" được ống tủy làm sạch kém. Tình trạng nhiễm khuẩn tại thời điểm trám quyết định kết quả: răng viêm quanh chóp có cấy vi khuẩn âm tính khi trám lành 94%, so với 68% nếu cấy dương tính<sup class="r"><a href="#r5">[5]</a></sup>.
+</div>
+
+<h3 id="p1-2">1.2. Giới hạn chóp (apical limit)</h3>
+<ul>
+<li>Nghiên cứu mô học của Ricucci & Langeland ủng hộ giới hạn sửa soạn và trám bít <b>tại hoặc ngay trong vùng thắt chóp</b>; vật liệu ra ngoài lỗ chóp kèm phản ứng viêm<sup class="r"><a href="#r6">[6]</a></sup>.</li>
+<li>Sjögren và cs. (theo dõi 8–10 năm): việc làm sạch ống tủy tới toàn bộ chiều dài và <b>mức của khối trám</b> ảnh hưởng có ý nghĩa đến kết quả<sup class="r"><a href="#r4">[4]</a></sup>.</li>
+<li>Thực hành: khối trám nằm trong khoảng <b>0–2 mm</b> ngắn hơn chóp X-quang được xem là đạt<sup class="r"><a href="#r2">[2]</a>,<a href="#r3">[3]</a></sup>.</li>
+</ul>
+
+<h3 id="p1-3">1.3. Checklist "Sẵn sàng trám bít"</h3>
+<div class="tbl"><table>
+<tr><th>Tiêu chí</th><th>Yêu cầu</th><th>Cơ sở</th></tr>
+<tr><td>Lâm sàng</td><td>Răng hết đau tự nhiên, gõ/sờ chóp không đau rõ; không sưng; lỗ dò (nếu có) đã đóng hoặc đang thu nhỏ</td><td>Textbook<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup></td></tr>
+<tr><td>Ống tủy khô</td><td>Không dịch xuất tiết/máu kéo dài (côn giấy rút ra khô sạch). Dịch tiết kéo dài → đặt Ca(OH)<sub>2</sub> và hẹn lại</td><td>Textbook<sup class="r"><a href="#r19">[19]</a></sup></td></tr>
+<tr><td>Sửa soạn hoàn tất</td><td>Đủ chiều dài làm việc (WL) đã xác định bằng định vị chóp + X-quang; tạo hình thuôn liên tục, giữ nguyên vị trí lỗ chóp; đủ kích thước chóp để bơm rửa hiệu quả</td><td><sup class="r"><a href="#r2">[2]</a>,<a href="#r4">[4]</a>,<a href="#r19">[19]</a></sup></td></tr>
+<tr><td>Bơm rửa cuối</td><td>NaOCl + EDTA loại lớp mùn ngà trước khi trám (lưu ý kết thúc bằng nước muối/nước cất nếu nhà sản xuất xi măng yêu cầu)</td><td>Textbook<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup></td></tr>
+<tr><td>Kiểm soát nhiễm</td><td>Đặt đê cao su suốt quá trình; trám tạm kín giữa các lần hẹn</td><td>ESE<sup class="r"><a href="#r2">[2]</a></sup></td></tr>
+<tr><td>Cone-fit</td><td>Côn chính vừa tới WL (hoặc ngắn 0,5 mm), có "tug-back", kiểm tra bằng X-quang</td><td>Textbook<sup class="r"><a href="#r19">[19]</a></sup></td></tr>
+</table></div>
+<p class="muted">Ghi chú về số lần hẹn: trong một cohort 1.259 răng (IEJ 2024), điều trị một lần hẹn đi kèm giảm khả năng thành công (OR 0,40) — đây là dữ liệu quan sát, dễ nhiễu do chọn ca, nên chỉ dùng như lời nhắc thận trọng với ca hoại tử/viêm quanh chóp còn xuất tiết<sup class="r"><a href="#r15">[15]</a></sup>.</p>
+</section>
+
+<!-- ============ PHẦN 2 ============ -->
+<section id="p2">
+<h2>2. Vật liệu trám bít ống tủy (chỉ các loại đang dùng trên lâm sàng)</h2>
+
+<h3 id="p2-1">2.1. Vật liệu lõi: Gutta-percha (GP)</h3>
+<ul>
+<li>GP (đồng phân trans của polyisoprene) là vật liệu lõi trơ, rắn được chọn lựa truyền thống cho trám bít ống tủy<sup class="r"><a href="#r19">[19]</a></sup>. Côn GP thương mại chứa phần lớn là <b>oxid kẽm</b> (chất độn), GP chiếm khoảng 20%, cùng sáp/nhựa và muối kim loại cản quang<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup>.</li>
+<li>Các dạng đang dùng: côn chuẩn ISO (.02) cho lèn ngang; <b>côn khớp hệ trâm (matched-taper .04/.06/biến thiên)</b> cho single-cone và lèn dọc; GP dạng tiêm/nhiệt dẻo cho backfill; GP bọc lõi (carrier-based).</li>
+<li><b>Hạn chế:</b> GP <b>không dính vào ngà</b> → luôn phải dùng kèm xi măng<sup class="r"><a href="#r9">[9]</a></sup>.</li>
+</ul>
+
+<h3 id="p2-2">2.2. Xi măng trám bít (sealer)</h3>
+<p>Xi măng lấp các khoảng trống, ống tủy phụ và ống bên mà vật liệu lõi không tới được<sup class="r"><a href="#r9">[9]</a></sup>. Các nhóm hiện dùng phổ biến:</p>
+<div class="tbl"><table>
+<tr><th>Nhóm</th><th>Ví dụ thương mại</th><th>Đặc điểm chính</th><th>Lưu ý lâm sàng</th></tr>
+<tr><td><b>Epoxy resin</b></td><td>AH Plus</td><td>Chuẩn tham chiếu trong nghiên cứu; ổn định thể tích, độ hòa tan thấp<sup class="r"><a href="#r9">[9]</a></sup></td><td>Dùng tốt với mọi kỹ thuật kể cả lèn nóng<sup class="r"><a href="#r10">[10]</a></sup>; cần ống tủy khô. Trong cohort IEJ 2024, xi măng resin đi kèm thành công thấp hơn so với bioceramic (OR 0,58 — dữ liệu quan sát)<sup class="r"><a href="#r15">[15]</a></sup></td></tr>
+<tr><td><b>Calcium silicate (tricalcium silicate, "bioceramic")</b></td><td>BioRoot RCS; EndoSequence BC Sealer / TotalFill BC; iRoot SP</td><td>Đông cứng nhờ nước (ưa ẩm), kiềm, tương hợp sinh học; vi kẽ thấp nhất trong các nhóm so với AH Plus<sup class="r"><a href="#r9">[9]</a></sup></td><td>Thiết kế cho <b>single-cone/hydraulic</b>; xi măng calcium silicate của Septodont được khuyên dùng với GP nguội, không phải lèn nóng<sup class="r"><a href="#r10">[10]</a></sup>. Không làm khô ống tủy quá mức</td></tr>
+<tr><td><b>Salicylate resin + MTA</b></td><td>MTA Fillapex</td><td>Nền nhựa salicylate có MTA</td><td>Phù hợp với kỹ thuật GP nóng theo nghiên cứu tính chất vật liệu<sup class="r"><a href="#r10">[10]</a></sup></td></tr>
+<tr><td><b>Calcium hydroxide</b></td><td>Apexit Plus</td><td>Giải phóng Ca(OH)<sub>2</sub> sau đông</td><td>Phù hợp với lèn nóng<sup class="r"><a href="#r10">[10]</a></sup>; độ hòa tan cao hơn<sup class="r"><a href="#r9">[9]</a></sup></td></tr>
+<tr><td><b>Oxid kẽm – eugenol (ZOE)</b></td><td>Các xi măng ZOE thông dụng</td><td>Lịch sử dài, kháng khuẩn</td><td>Hòa tan theo thời gian, eugenol cản trở trùng hợp composite<sup class="r"><a href="#r9">[9]</a></sup>; hiện ít được ưu tiên</td></tr>
+</table></div>
+
+<div class="box ok">
+<span class="t">Bằng chứng lâm sàng về xi măng bioceramic</span>
+<ul>
+<li>Chybowski 2018 (J Endod, 307 răng, single-cone + EndoSequence BC): thành công 90,9%; tổn thương &lt;5 mm thành công cao hơn &gt;5 mm; <b>đùn xi măng ra chóp gặp 47,4% nhưng không ảnh hưởng kết quả</b><sup class="r"><a href="#r14">[14]</a></sup>.</li>
+<li>Zavattini 2020 (thử nghiệm không ngẫu nhiên 150 răng): BioRoot RCS + single-cone so với AH Plus — khác biệt không có ý nghĩa<sup class="r"><a href="#r17">[17]</a></sup>.</li>
+<li>Phân tích gộp J Endod 2024: single-cone + xi măng calcium silicate cho kết quả tương tự các vật liệu/kỹ thuật khác trong lành thương viêm quanh chóp<sup class="r"><a href="#r16">[16]</a></sup>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ PHẦN 3 ============ -->
+<section id="p3">
+<h2>3. Các kỹ thuật trám bít phổ biến & Nên chọn kỹ thuật nào?</h2>
+
+<h3 id="p3-1">3.1. Bốn kỹ thuật đang dùng: cách thực hiện & tỉ lệ thành công</h3>
+<div class="box warn"><span class="t">Đọc bảng này thế nào cho đúng</span>
+Tỉ lệ thành công lấy từ các nghiên cứu khác nhau về quần thể, nhóm răng, tiêu chí (PA hay CBCT, "chặt" hay "lỏng") và thời gian theo dõi, nên <b>không so sánh trực tiếp giữa các dòng</b>. Chỉ so sánh trong cùng một nghiên cứu, và dựa vào phân tích gộp ở mục 3.2 để kết luận. Cách thực hiện tổng hợp từ textbook<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup>.</div>
+<div class="tbl"><table>
+<tr><th style="width:15%">Kỹ thuật</th><th style="width:37%">Cách thực hiện</th><th style="width:48%">Tỉ lệ thành công (nghiên cứu Q1/Q2)</th></tr>
+
+<tr><td><b>1. Lèn ngang nguội</b><br>(Cold Lateral Compaction – CLC)<br><span class="muted">Kỹ thuật tham chiếu trong hầu hết thử nghiệm<sup class="r"><a href="#r11">[11]</a>,<a href="#r18">[18]</a></sup></span></td>
+<td><ol style="margin:0;padding-left:18px">
+<li>Thử côn chính chuẩn ISO tới WL, có tug-back, chụp phim.</li>
+<li>Phủ xi măng thành ống tủy và côn chính, đặt côn tới WL.</li>
+<li>Đưa cây lèn ngang (spreader) tới cách WL 1–2 mm, ép về phía chóp và sang bên, giữ vài giây, xoay rút ra.</li>
+<li>Đặt côn phụ phủ xi măng vào khoảng trống; lặp lại đến khi spreader chỉ vào được 2–3 mm.</li>
+<li>Cắt côn bằng dụng cụ nóng ở miệng ống tủy, lèn dọc phần thân.</li>
+</ol><span class="muted">Nguồn: [19],[20]</span></td>
+<td><ul style="margin:0;padding-left:18px">
+<li><b>79%</b> không bệnh lý sau 3 năm (7/34 răng có bệnh) — RCT Chu 2005, <i>IEJ</i><sup class="r"><a href="#r23">[23]</a></sup>.</li>
+<li><b>98,2%</b> sau 2 năm — RCT Kandemir Demirci 2016, <i>J Endod</i>; răng trước hàm trên có tổn thương quanh chóp &lt;5 mm<sup class="r"><a href="#r24">[24]</a></sup>.</li>
+<li><b>73%</b> lành sau 4–6 năm ở răng <b>có</b> viêm quanh chóp, nhóm "kỹ thuật thay thế" (step-back + lèn ngang) — Toronto Study, <i>J Endod</i><sup class="r"><a href="#r22">[22]</a>,<a href="#r25">[25]</a></sup>.</li>
+<li>Ưu điểm: kiểm soát chiều dài tốt hơn lèn nóng (ít quá chóp)<sup class="r"><a href="#r12">[12]</a></sup>.</li>
+</ul></td></tr>
+
+<tr><td><b>2. Lèn dọc nóng</b><br>(Warm Vertical Compaction – Schilder; biến thể Continuous Wave)</td>
+<td><ol style="margin:0;padding-left:18px">
+<li>Thử côn khớp độ thuôn tới WL; chọn plugger nhiệt vừa tới cách WL 4–5 mm và cây lèn tay.</li>
+<li>Phủ xi măng chịu nhiệt (vd. AH Plus), đặt côn chính tới WL.</li>
+<li><b>Down-pack:</b> plugger nóng đẩy một lượt tới cách WL 4–5 mm, giữ áp lực khi nguội, rút ra kèm GP phần thân.</li>
+<li>Lèn tay nút GP chóp; chụp phim kiểm tra.</li>
+<li><b>Back-fill:</b> bơm GP nóng từng đoạn 2–3 mm, lèn tay từng đoạn tới miệng ống tủy.</li>
+</ol><span class="muted">Nguồn: [7],[19],[20]</span></td>
+<td><ul style="margin:0;padding-left:18px">
+<li><b>89%</b> lành sau 4–6 năm ở răng <b>có</b> viêm quanh chóp với kỹ thuật Schilder, so với 73% ở kỹ thuật thay thế (OR 2,8) — Toronto Study gộp pha I–III (373 răng), <i>J Endod</i> 2006<sup class="r"><a href="#r25">[25]</a></sup>. Tác giả nhấn mạnh cần RCT để xác nhận.</li>
+<li><b>89% (PA) / 80% (CBCT)</b> sau 12 tháng, nhóm WVC + AH Plus — Zavattini 2020, <i>J Clin Med</i><sup class="r"><a href="#r17">[17]</a></sup>.</li>
+<li>So với CLC: không khác biệt về kết quả lâu dài, nhưng <b>quá chóp nhiều hơn</b> (phân tích gộp 10 NC, 1.748 răng)<sup class="r"><a href="#r12">[12]</a></sup>; lành tổn thương nhanh hơn<sup class="r"><a href="#r11">[11]</a></sup>.</li>
+</ul></td></tr>
+
+<tr><td><b>3. Carrier-based</b><br>(Thermafil, GuttaCore)</td>
+<td><ol style="margin:0;padding-left:18px">
+<li>Dùng thước/obturator kiểm tra (verifier) cỡ khớp với trâm cuối tới WL.</li>
+<li>Phủ một lớp mỏng xi măng ở 1/3 thân ống tủy.</li>
+<li>Làm nóng obturator (lõi bọc GP) trong lò chuyên dụng.</li>
+<li>Đưa obturator vào một lần, chậm và đều, tới WL.</li>
+<li>Cắt lõi ở miệng ống tủy, lèn nhẹ GP quanh lõi.</li>
+</ol><span class="muted">Nguồn: [19],[20]</span></td>
+<td><ul style="margin:0;padding-left:18px">
+<li><b>83%</b> — tỉ lệ thành công gộp trong phân tích gộp các NC lâm sàng về core-carrier, <i>BMC Oral Health</i> 2017; đau ngắn hạn sau điều trị 24%<sup class="r"><a href="#r26">[26]</a></sup>.</li>
+<li><b>81%</b> không bệnh lý sau 3 năm (vs CLC 79%, khác biệt không ý nghĩa); <b>nhanh hơn ~20 phút</b> (78 vs 98 phút) — RCT Chu 2005<sup class="r"><a href="#r23">[23]</a></sup>.</li>
+<li><b>96,4%</b> sau 2 năm (vs CLC 98,2%, không khác biệt) — RCT Kandemir Demirci 2016<sup class="r"><a href="#r24">[24]</a></sup>.</li>
+<li>Nhược điểm: trám quá chóp nhiều hơn CLC<sup class="r"><a href="#r11">[11]</a></sup>.</li>
+</ul></td></tr>
+
+<tr><td><b>4. Single-cone / thủy lực</b><br>(côn khớp hệ trâm + xi măng calcium silicate)</td>
+<td><ol style="margin:0;padding-left:18px">
+<li>Chọn côn GP khớp kích thước chóp và độ thuôn của trâm NiTi cuối; thử côn tới WL, chụp phim.</li>
+<li>Làm khô bằng côn giấy, không làm khô quá mức (xi măng đông cứng nhờ ẩm<sup class="r"><a href="#r9">[9]</a></sup>).</li>
+<li>Bơm xi măng calcium silicate vào 1/3 giữa – thân, không ép đầu kim sát chóp.</li>
+<li>Phủ xi măng lên côn, đưa chậm tới WL để xi măng trào ngược.</li>
+<li>Cắt côn bằng nhiệt ở miệng ống tủy, lèn nhẹ.</li>
+</ol><span class="muted">Nguồn: [19],[20],[17]</span></td>
+<td><ul style="margin:0;padding-left:18px">
+<li><b>90,9%</b> (≥1 năm, 307 răng, EndoSequence BC) — Chybowski 2018, <i>J Endod</i>; tổn thương &lt;5 mm thành công cao hơn &gt;5 mm; đùn xi măng 47,4% không ảnh hưởng kết quả<sup class="r"><a href="#r14">[14]</a></sup>.</li>
+<li><b>90% (PA) / 84% (CBCT)</b> sau 12 tháng, BioRoot RCS — Zavattini 2020; tương đương nhóm WVC + AH Plus<sup class="r"><a href="#r17">[17]</a></sup>.</li>
+<li>Phân tích gộp 2024: kết quả lành thương tương tự các kỹ thuật/vật liệu khác<sup class="r"><a href="#r16">[16]</a></sup>.</li>
+<li>Lưu ý: ở 24 tháng, CLC (+5,0%) và carrier-based (+7,5%) cao hơn single-cone, nhưng sau 3 năm không còn khác biệt<sup class="r"><a href="#r13">[13]</a></sup>.</li>
+</ul></td></tr>
+</table></div>
+<div class="box key"><span class="t">Con số tổng hợp lớn nhất (Mushtaq 2026, 84 NC, 11.965 mẫu)<sup class="r"><a href="#r13">[13]</a></sup></span>
+Điều trị lần đầu: thành công chung 87,1% (6 tháng), 87,2% (12 tháng), 92,0% (24 tháng) và 84,9% (&gt;3 năm). Sau 3 năm <b>không có khác biệt</b> có ý nghĩa giữa lèn dọc nóng, lèn ngang nóng, lèn ngang nguội, single-cone và carrier-based.</div>
+
+<h3 id="p3-2">3.2. Bằng chứng: Nên dùng kỹ thuật nào?</h3>
+<div class="tbl"><table>
+<tr><th>Nghiên cứu</th><th>Thiết kế</th><th>Kết quả chính</th></tr>
+<tr><td>Peng 2007, <i>J Endod</i> <span class="tag q1">Q1</span><sup class="r"><a href="#r12">[12]</a></sup></td><td>Phân tích gộp 10 NC lâm sàng (1.748 răng): GP nóng vs CLC</td><td>Không khác biệt về đau sau điều trị, kết quả lâu dài, chất lượng trám; GP nóng <b>quá chóp nhiều hơn</b></td></tr>
+<tr><td>Pirani & Camilleri, <i>Int Endod J</i> (SR nền của ESE S3) <span class="tag q1">Q1</span><sup class="r"><a href="#r11">[11]</a></sup></td><td>Tổng quan hệ thống RCT/NRS về kỹ thuật & vật liệu trám điều trị viêm quanh chóp</td><td>Không khác biệt về tồn tại răng, đau, dùng thuốc. Lèn dọc giúp tổn thương lành nhanh hơn; Thermafil quá chóp nhiều hơn; single-cone lành tương đương CLC. Toàn bộ RCT nguy cơ sai lệch cao</td></tr>
+<tr><td>Mushtaq 2026, <i>Sci Rep</i> <span class="tag q1">Q1</span><sup class="r"><a href="#r13">[13]</a></sup></td><td>SR + MA 84 nghiên cứu (11.965 mẫu); WVC, WLC, CLC, SC, CB</td><td>Điều trị lần đầu: thành công 87,1% (6 th), 87,2% (12 th) không khác biệt; 24 th CLC và CB nhỉnh hơn SC; &gt;3 năm 84,9% không khác biệt. Tay nghề và chọn ca ảnh hưởng nhiều hơn bản thân kỹ thuật; độ chắc chắn bằng chứng thấp–rất thấp</td></tr>
+<tr><td>Marconi 2022, <i>Restor Dent Endod</i> <span class="tag q2">Q2–Q3</span><sup class="r"><a href="#r18">[18]</a></sup></td><td>SR các kỹ thuật so với CLC</td><td>Nhìn chung không khác biệt tỷ lệ thành công</td></tr>
+<tr><td>J Endod 2024 <span class="tag q1">Q1</span><sup class="r"><a href="#r16">[16]</a></sup></td><td>SR + MA (5 NC) single-cone + CSBC</td><td>Kết quả lành thương tương tự kỹ thuật/vật liệu khác</td></tr>
+</table></div>
+
+<div class="box key">
+<span class="t">Kết luận dựa trên bằng chứng</span>
+<p>Hiện <b>không có kỹ thuật nào được chứng minh vượt trội</b> về kết cục lâm sàng; chất lượng bằng chứng thấp<sup class="r"><a href="#r11">[11]</a>,<a href="#r13">[13]</a></sup>. Điều quyết định là đạt được khối trám <b>đủ chiều dài, đặc, không rỗng</b> và <b>phục hồi thân răng tốt</b><sup class="r"><a href="#r3">[3]</a></sup>. Gợi ý chọn kỹ thuật theo tình huống (tổng hợp từ các nguồn trên và textbook<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup>):</p>
+<ul>
+<li><b>Ống tủy thường quy, tạo hình bằng NiTi, chóp còn thắt:</b> single-cone + xi măng calcium silicate — nhanh, kết quả tương đương<sup class="r"><a href="#r14">[14]</a>,<a href="#r16">[16]</a></sup>.</li>
+<li><b>Giải phẫu phức tạp, tiêu ngót nội, eo nối (isthmus), ống tủy phụ:</b> lèn dọc nóng với xi măng chịu nhiệt (AH Plus, MTA Fillapex…)<sup class="r"><a href="#r10">[10]</a></sup>.</li>
+<li><b>Ưu tiên kiểm soát chiều dài, trang bị hạn chế, đào tạo cơ bản:</b> lèn ngang nguội vẫn là lựa chọn đáng tin cậy<sup class="r"><a href="#r12">[12]</a></sup>.</li>
+<li><b>Chóp mở / chóp rộng:</b> cân nhắc nút chặn chóp bằng MTA trước khi trám (ngoài phạm vi chuyên đề).</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ PHẦN 4 ============ -->
+<section id="p4">
+<h2>4. Quy trình trám bít chuẩn trên lâm sàng (Step-by-Step)</h2>
+<p class="muted">Quy trình tổng hợp theo textbook<sup class="r"><a href="#r19">[19]</a>,<a href="#r20">[20]</a></sup> và tiêu chuẩn ESE<sup class="r"><a href="#r2">[2]</a></sup>; luôn đọc hướng dẫn của nhà sản xuất xi măng.</p>
+
+<h3 id="p4-1">4.1. Các bước chung (mọi kỹ thuật)</h3>
+<ol class="steps">
+<li><b>Xác nhận "sẵn sàng trám bít"</b> theo checklist mục 1.3; đê cao su đã đặt.</li>
+<li><b>Xác nhận lại chiều dài làm việc</b> bằng máy định vị chóp; so với phim.</li>
+<li><b>Bơm rửa cuối:</b> NaOCl → EDTA (loại lớp mùn ngà) → (± kích hoạt) → bơm rửa kết thúc theo yêu cầu xi măng.</li>
+<li><b>Thử côn chính (cone-fit):</b> côn tới WL (hoặc ngắn ≤0,5 mm), có tug-back; <b>chụp phim thử côn</b>. Côn ngắn → kiểm tra lại tạo hình; côn vượt chóp → cắt hoặc dùng côn lớn hơn.</li>
+<li><b>Làm khô ống tủy</b> bằng côn giấy đo đúng WL (không đâm qua chóp). Với xi măng calcium silicate: khô nhưng không làm khô quá mức (côn giấy cuối có thể hơi ẩm)<sup class="r"><a href="#r9">[9]</a></sup>.</li>
+<li><b>Trộn / đưa xi măng</b> vào ống tủy (côn chính, côn giấy, trâm quay ngược, hoặc đầu bơm cho xi măng đóng ống tiêm) — tránh bơm đầu kim sát chóp có áp lực.</li>
+</ol>
+
+<h3 id="p4-2a">4.2a. Single-cone + xi măng calcium silicate</h3>
+<ol class="steps">
+<li>Bơm xi măng vào 1/3 giữa – thân ống tủy (đầu kim ở 1/3 trên – giữa, không ép).</li>
+<li>Phủ xi măng lên côn chính, đưa <b>chậm</b> tới WL (cho xi măng trào ngược, giảm áp lực thủy lực ra chóp).</li>
+<li>Cắt côn ở miệng ống tủy bằng dụng cụ nóng; lèn nhẹ đầu côn bằng cây lèn dọc.</li>
+<li>Chụp phim sau trám; làm sạch buồng tủy; trám kín thân răng.</li>
+</ol>
+
+<h3 id="p4-2b">4.2b. Lèn ngang nguội (CLC)</h3>
+<ol class="steps">
+<li>Đặt côn chính phủ xi măng tới WL.</li>
+<li>Đưa cây lèn ngang (spreader) cách WL 1–2 mm, giữ vài giây, xoay rút ra.</li>
+<li>Đặt côn phụ phủ xi măng vào khoảng trống; lặp lại tới khi spreader không vào quá 2–3 mm.</li>
+<li>Cắt côn bằng nhiệt ở miệng ống tủy, lèn dọc phần thân; chụp phim.</li>
+</ol>
+
+<h3 id="p4-2c">4.2c. Lèn dọc nóng (Continuous Wave)</h3>
+<ol class="steps">
+<li>Chọn plugger nhiệt vừa tới cách WL 4–5 mm; chọn cây lèn tay phù hợp.</li>
+<li>Đặt côn chính phủ xi măng chịu nhiệt (vd. AH Plus) tới WL.</li>
+<li><b>Down-pack:</b> plugger nóng ấn một lượt tới cách WL ~4–5 mm, giữ áp lực khi nguội, rồi rút ra kèm phần GP thân.</li>
+<li>Lèn tay ép phần GP chóp (nút chóp 4–5 mm); chụp phim kiểm tra.</li>
+<li><b>Back-fill:</b> bơm GP nóng từng đoạn 2–3 mm, lèn tay mỗi đoạn tới miệng ống tủy.</li>
+<li>Chụp phim sau trám; trám kín thân răng.</li>
+</ol>
+
+<h3 id="p4-3">4.3. Sau trám bít</h3>
+<div class="box warn">
+<span class="t">Phục hồi thân răng là một phần của trám bít</span>
+Phân tích gộp của Gillen 2011 đánh giá tác động của chất lượng trám bít và phục hồi thân răng lên tỷ lệ không viêm quanh chóp — cả hai đều quan trọng; trám bít tốt cần đi kèm phục hồi tốt<sup class="r"><a href="#r8">[8]</a></sup>. Phục hồi thân răng khiếm khuyết làm giảm khả năng thành công (OR 0,35)<sup class="r"><a href="#r15">[15]</a></sup>.
+</div>
+<ul>
+<li>Làm sạch xi măng/GP ở buồng tủy (cồn), đặt lớp lót che miệng ống tủy (orifice barrier) và phục hồi kín ngay khi có thể<sup class="r"><a href="#r19">[19]</a></sup>.</li>
+<li>Dặn bệnh nhân: đau nhẹ khi cắn 1–3 ngày có thể gặp; tái khám nếu sưng.</li>
+<li>Hẹn tái khám lâm sàng – X-quang tối thiểu sau 1 năm, tiếp tục đến 4 năm nếu lành thương chưa hoàn toàn<sup class="r"><a href="#r2">[2]</a></sup>.</li>
+</ul>
+</section>
+
+<!-- ============ PHẦN 5 ============ -->
+<section id="p5">
+<h2>5. Đánh giá chất lượng & Xử trí tai biến</h2>
+
+<h3 id="p5-1">5.1. Tiêu chuẩn đánh giá trên phim sau trám</h3>
+<div class="tbl"><table>
+<tr><th>Thông số</th><th>Đạt</th><th>Không đạt</th></tr>
+<tr><td><b>Chiều dài</b></td><td>Kết thúc 0–2 mm ngắn hơn chóp X-quang</td><td>Quá chóp, hoặc ngắn &gt;2 mm<sup class="r"><a href="#r2">[2]</a>,<a href="#r3">[3]</a></sup></td></tr>
+<tr><td><b>Độ đặc (density)</b></td><td>Đồng nhất, không lỗ rỗng, không khe giữa vật liệu và thành ống tủy</td><td>Thấy lỗ rỗng / khe<sup class="r"><a href="#r2">[2]</a>,<a href="#r3">[3]</a></sup></td></tr>
+<tr><td><b>Độ thuôn</b></td><td>Thuôn liên tục từ thân đến chóp, giống hình dạng ống tủy ban đầu</td><td>Không thuôn, có bậc, lệch trục<sup class="r"><a href="#r2">[2]</a></sup></td></tr>
+<tr><td><b>Phục hồi thân răng</b></td><td>Kín, không thấy khe/sâu tái phát</td><td>Hở, thiếu, sâu tái phát<sup class="r"><a href="#r8">[8]</a></sup></td></tr>
+</table></div>
+<p>Ý nghĩa tiên lượng (cohort 1.259 răng): khối trám chất lượng kém (OR 0,18), vượt chóp &gt;2 mm (OR 0,44), ngắn &gt;2 mm (OR 0,62) đều làm giảm khả năng thành công<sup class="r"><a href="#r15">[15]</a></sup>.</p>
+
+<h3 id="p5-2">5.2. Đánh giá kết quả theo thời gian</h3>
+<ul>
+<li><b>Thành công:</b> không triệu chứng, chức năng bình thường, khoảng dây chằng quanh chóp bình thường trên phim<sup class="r"><a href="#r2">[2]</a></sup>.</li>
+<li><b>Chưa chắc chắn:</b> tổn thương còn nhưng nhỏ lại → tiếp tục theo dõi tới 4 năm<sup class="r"><a href="#r2">[2]</a></sup>.</li>
+<li><b>Thất bại:</b> triệu chứng tồn tại, tổn thương mới hoặc tăng kích thước → cân nhắc điều trị lại / phẫu thuật nội nha.</li>
+</ul>
+
+<h3 id="p5-3">5.3. Tai biến thường gặp & xử trí</h3>
+<div class="tbl"><table>
+<tr><th>Tai biến</th><th>Nguyên nhân</th><th>Phòng ngừa</th><th>Xử trí</th></tr>
+<tr><td><b>Trám thiếu (&gt;2 mm)</b></td><td>Tắc ngà vụn, bậc, côn không tới WL</td><td>Giữ thông chóp, bơm rửa đủ, thử côn + phim</td><td>Phát hiện ngay → tháo trám, sửa soạn lại, trám lại. Phát hiện muộn, không triệu chứng → theo dõi; xấu đi → điều trị lại<sup class="r"><a href="#r3">[3]</a>,<a href="#r4">[4]</a></sup></td></tr>
+<tr><td><b>Trám quá chóp (GP/xi măng)</b></td><td>Lỗ chóp bị mở rộng, côn nhỏ, lực lèn nóng, carrier-based</td><td>Côn tug-back tại WL; plugger cách WL 4–5 mm; chú ý nguy cơ cao hơn với kỹ thuật nóng/carrier<sup class="r"><a href="#r11">[11]</a>,<a href="#r12">[12]</a></sup></td><td>GP quá chóp có ảnh hưởng tiên lượng<sup class="r"><a href="#r3">[3]</a>,<a href="#r15">[15]</a></sup>: nếu còn rút được (chưa đông) → rút và trám lại. Xi măng bioceramic đùn nhẹ thường không ảnh hưởng kết quả → theo dõi<sup class="r"><a href="#r14">[14]</a></sup></td></tr>
+<tr><td><b>Vật liệu vào ống thần kinh răng dưới</b> (dị cảm/đau môi – cằm)</td><td>Chóp răng sau hàm dưới sát ống TK; quá chóp/áp lực</td><td>Đánh giá khoảng cách chóp – ống TK trên phim/CBCT trước điều trị; kiểm soát áp lực bơm xi măng</td><td><b>Cấp cứu:</b> chụp CBCT ngay; chuyển phẫu thuật hàm mặt. Lấy bỏ sớm vật liệu tiếp xúc dây TK cho tiên lượng phục hồi tốt nhất (trong 72 giờ)<sup class="r"><a href="#r21">[21]</a></sup></td></tr>
+<tr><td><b>Lỗ rỗng / khối trám không đặc</b></td><td>Lèn không đủ, xi măng đưa không đều</td><td>Kỹ thuật đúng; kiểm tra phim từng giai đoạn (đặc biệt sau down-pack)</td><td>Phát hiện ngay → tháo và trám lại (khối trám có lỗ rỗng giảm thành công<sup class="r"><a href="#r3">[3]</a></sup>)</td></tr>
+<tr><td><b>Nứt/gãy chân răng dọc</b></td><td>Lực lèn ngang/dọc quá mức trên chân răng mỏng</td><td>Lực lèn vừa phải; spreader NiTi; không tạo hình quá rộng</td><td>Tiên lượng xấu; thường phải nhổ / cắt chân<sup class="r"><a href="#r19">[19]</a></sup></td></tr>
+<tr><td><b>Sót ống tủy</b></td><td>Không phát hiện ống thứ 2 (MB2, 2 ống trong 1 chân)</td><td>Phim nhiều góc, kính phóng đại, CBCT khi nghi ngờ</td><td>Điều trị lại. Hai ống trong một chân là yếu tố tiên lượng xấu (OR 0,67)<sup class="r"><a href="#r15">[15]</a></sup></td></tr>
+<tr><td><b>Rò rỉ thân răng</b></td><td>Trám tạm hở, phục hồi chậm</td><td>Phục hồi kín sớm, orifice barrier</td><td>Phơi nhiễm khoang miệng kéo dài → cân nhắc điều trị lại trước phục hồi cuối<sup class="r"><a href="#r8">[8]</a></sup></td></tr>
+<tr><td><b>Đau sau trám (flare-up)</b></td><td>Đùn vật liệu/vi khuẩn, nhiễm khuẩn tồn dư</td><td>Kiểm soát WL, bơm rửa đúng</td><td>Giảm đau (NSAID), chỉnh khớp cắn; sưng/áp xe → dẫn lưu ± kháng sinh khi có lan tỏa toàn thân<sup class="r"><a href="#r1">[1]</a>,<a href="#r19">[19]</a></sup></td></tr>
+</table></div>
+</section>
+
+<!-- ============ REFS ============ -->
+<section id="refs">
+<h2>Tài liệu tham khảo</h2>
+<p class="muted">Nhãn: <span class="tag q1">Q1</span> <span class="tag q2">Q2–Q3</span> theo SCImago (Dentistry) tại thời điểm tổng hợp; <span class="tag tb">Textbook</span> giáo trình chuẩn.</p>
+<ol class="refs">
+<li id="r1"><span class="tag q1">Q1</span> Duncan HF, Kirkevang LL, Peters OA, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. <i>Int Endod J.</i> 2023;56(Suppl 3):238–295. doi:10.1111/iej.13974</li>
+<li id="r2"><span class="tag q1">Q1</span> European Society of Endodontology. Quality guidelines for endodontic treatment: consensus report of the European Society of Endodontology. <i>Int Endod J.</i> 2006;39(12):921–930. doi:10.1111/j.1365-2591.2006.01180.x</li>
+<li id="r3"><span class="tag q1">Q1</span> Ng YL, Mann V, Rahbaran S, Lewsey J, Gulabivala K. Outcome of primary root canal treatment: systematic review of the literature – Part 2. Influence of clinical factors. <i>Int Endod J.</i> 2008;41(1):6–31. doi:10.1111/j.1365-2591.2007.01323.x</li>
+<li id="r4"><span class="tag q1">Q1</span> Sjögren U, Hägglund B, Sundqvist G, Wing K. Factors affecting the long-term results of endodontic treatment. <i>J Endod.</i> 1990;16(10):498–504.</li>
+<li id="r5"><span class="tag q1">Q1</span> Sjögren U, Figdor D, Persson S, Sundqvist G. Influence of infection at the time of root filling on the outcome of endodontic treatment of teeth with apical periodontitis. <i>Int Endod J.</i> 1997;30(5):297–306.</li>
+<li id="r6"><span class="tag q1">Q1</span> Ricucci D, Langeland K. Apical limit of root canal instrumentation and obturation, part 2. A histological study. <i>Int Endod J.</i> 1998;31(6):394–409.</li>
+<li id="r7"><span class="tag q2">Kinh điển</span> Schilder H. Filling root canals in three dimensions. <i>Dent Clin North Am.</i> 1967;11:723–744.</li>
+<li id="r8"><span class="tag q1">Q1</span> Gillen BM, Looney SW, Gu LS, et al. Impact of the quality of coronal restoration versus the quality of root canal fillings on success of root canal treatment: a systematic review and meta-analysis. <i>J Endod.</i> 2011;37(7):895–902. doi:10.1016/j.joen.2011.04.002</li>
+<li id="r9"><span class="tag q2">Q2</span> Komabayashi T, Colmenar D, Cvach N, Bhat A, Primus C, Imai Y. Comprehensive review of current endodontic sealers. <i>Dent Mater J.</i> 2020;39(5):703–720. doi:10.4012/dmj.2019-288</li>
+<li id="r10"><span class="tag q1">Q1</span> Camilleri J. Sealers and warm gutta-percha obturation techniques. <i>J Endod.</i> 2015;41(1):72–78. doi:10.1016/j.joen.2014.06.007</li>
+<li id="r11"><span class="tag q1">Q1</span> Pirani C, Camilleri J. Effectiveness of root canal filling materials and techniques for treatment of apical periodontitis: a systematic review. <i>Int Endod J.</i> 2023;56(Suppl 3):436–454. doi:10.1111/iej.13787</li>
+<li id="r12"><span class="tag q1">Q1</span> Peng L, Ye L, Tan H, Zhou X. Outcome of root canal obturation by warm gutta-percha versus cold lateral condensation: a meta-analysis. <i>J Endod.</i> 2007;33(2):106–109. doi:10.1016/j.joen.2006.09.010</li>
+<li id="r13"><span class="tag q1">Q1</span> Mushtaq A, Alsanafi S, Elmsmari F. Effect of root canal filling techniques and materials on endodontic treatment outcomes: a systematic review and meta-analysis. <i>Sci Rep.</i> 2026;16:9552. doi:10.1038/s41598-026-37936-7</li>
+<li id="r14"><span class="tag q1">Q1</span> Chybowski EA, Glickman GN, Patel Y, Fleury A, Solomon E, He J. Clinical outcome of non-surgical root canal treatment using a single-cone technique with Endosequence Bioceramic Sealer: a retrospective analysis. <i>J Endod.</i> 2018;44(6):941–945. PMID 29606401</li>
+<li id="r15"><span class="tag q1">Q1</span> Jurič R, Vidmar G, Blagus R, Jan J. Factors associated with the outcome of root canal treatment – A cohort study conducted in a private practice. <i>Int Endod J.</i> 2024;57(4):377–393. doi:10.1111/iej.14022</li>
+<li id="r16"><span class="tag q1">Q1</span> Clinical and radiographic failure of nonsurgical endodontic treatment and retreatment using single-cone technique with calcium silicate-based sealers: a systematic review and meta-analysis. <i>J Endod.</i> 2024. PMID 38548045</li>
+<li id="r17"><span class="tag q1">Q1</span> Zavattini A, Knight A, Foschi F, Mannocci F. Outcome of root canal treatments using a new calcium silicate root canal sealer: a non-randomized clinical trial. <i>J Clin Med.</i> 2020;9(3):782. PMID 32183124</li>
+<li id="r18"><span class="tag q2">Q2–Q3</span> Marconi DF, da Silva GS, Weissheimer T, et al. Influence of the root canal filling technique on the success rate of primary endodontic treatments: a systematic review. <i>Restor Dent Endod.</i> 2022;47(4):e40.</li>
+<li id="r19"><span class="tag tb">Textbook</span> Berman LH, Hargreaves KM, eds. <i>Cohen's Pathways of the Pulp.</i> 12th ed. St Louis: Elsevier; 2020. Chương: Obturation of the cleaned and shaped root canal system.</li>
+<li id="r20"><span class="tag tb">Textbook</span> Torabinejad M, Fouad AF, Shabahang S, eds. <i>Endodontics: Principles and Practice.</i> 6th ed. St Louis: Elsevier; 2020. Chương: Obturation.</li>
+<li id="r21"><span class="tag q2">Q2–Q3</span> Castro R, Guivarc'h M, Foletti JM, et al. Endodontic-related inferior alveolar nerve injuries: a review and a therapeutic flow chart. <i>J Stomatol Oral Maxillofac Surg.</i> 2018;119(5):412–418.</li>
+<li id="r22"><span class="tag q1">Q1</span> Farzaneh M, Abitbol S, Lawrence HP, Friedman S. Treatment outcome in endodontics – the Toronto Study. Phase II: initial treatment. <i>J Endod.</i> 2004;30(5):302–309.</li>
+<li id="r23"><span class="tag q1">Q1</span> Chu CH, Lo ECM, Cheung GSP. Outcome of root canal treatment using Thermafil and cold lateral condensation filling techniques. <i>Int Endod J.</i> 2005;38(3):179–185. PMID 15743421</li>
+<li id="r24"><span class="tag q1">Q1</span> Kandemir Demirci G, Çalışkan MK. A prospective randomized comparative study of cold lateral condensation versus core/gutta-percha in teeth with periapical lesions. <i>J Endod.</i> 2016;42(2):206–210. doi:10.1016/j.joen.2015.10.022</li>
+<li id="r25"><span class="tag q1">Q1</span> Marquis VL, Dao T, Farzaneh M, Abitbol S, Friedman S. Treatment outcome in endodontics: the Toronto Study. Phase III: initial treatment. <i>J Endod.</i> 2006;32(4):299–306. PMID 16554199</li>
+<li id="r26"><span class="tag q1">Q1–Q2</span> Wong AWY, Zhang S, Li SKY, Zhang C, Chu CH. Clinical studies on core-carrier obturation: a systematic review and meta-analysis. <i>BMC Oral Health.</i> 2017;17:167. doi:10.1186/s12903-017-0459-1</li>
+</ol>
+</section>
+
+<footer>Chuyên đề tổng hợp phục vụ học tập – cập nhật 11/2026. Không thay thế hướng dẫn của nhà sản xuất vật liệu và phán đoán lâm sàng.</footer>
+</main>
+</div>
+<a class="to-top" href="#muc-luc">☰ Mục lục</a>
+</body>
+</html>
