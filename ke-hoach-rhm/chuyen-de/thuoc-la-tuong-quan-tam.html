@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thước lá ghi tương quan tâm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lâm sàng, điềm tĩnh, chính xác như một bài giảng chuyên đề nha khoa phục hình.
+   IDEA: một "tấm hình giải phẫu khoa học" – sơ đồ lớn có chú thích bằng đường dẫn.
+   PICTURE: lát cắt nghiêng hàm: thước lá giữa răng cửa, khe hở răng sau, lồi cầu ngồi trước–trên, véc-tơ cơ.
+   COLOUR/TYPE: nền trắng, mực #10131a, carmine #c1121f (cảnh báo/lỗi), prussian #0b4f8a (cơ chế); Literata.
+   LAYOUT: tiêu đề + kết luận, hình lớn, rồi 4 phần đánh số bằng chữ, bảng so sánh, kỹ thuật Long và Campbell. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#4a5263,#a9b0bf);
+--line:light-dark(#d9dde5,#2a303b);--soft:light-dark(#f3f6fa,#161b23);
+--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--bluesoft:light-dark(#e8f0f8,#132233);--redsoft:light-dark(#fbecec,#2a1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 8px;line-height:1.3}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--mute);max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:360px;background:var(--soft);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;border-block:1px solid var(--line);padding:8px max(5vw,16px);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--blue)}
+section{border-top:1px solid var(--line)}
+.sect{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card h4{margin:0 0 6px;font-size:16.5px}
+.card p,.card li{font-size:15.5px}
+.note{background:var(--bluesoft);border-radius:12px;padding:14px 18px;margin:16px 0;max-width:80ch}
+.warn{background:var(--redsoft);border-radius:12px;padding:14px 18px;margin:16px 0;max-width:80ch}
+.warn b,.red{color:var(--red)}.blue{color:var(--blue)}
+ul,ol{padding-left:1.25em;margin:6px 0 12px}li{margin:4px 0;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mute);margin-left:4px}
+.refs li{font-size:14.5px;margin:6px 0}
+.refs .lv{font-size:12.5px;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+sup a{color:var(--blue);text-decoration:none;font-size:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.toc .card{padding:14px 16px}.toc h4 a{color:var(--blue);text-decoration:none}
+.toc ol{margin:6px 0 0;padding-left:1.2em}.toc li{font-size:15px;margin:3px 0}
+.toc li a{color:var(--ink);text-decoration:none;display:inline-block;padding:3px 0}
+.toc a:hover,.toc a:focus-visible{text-decoration:underline;color:var(--blue)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 2px 10px #0003;background:var(--bg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-size:15px}
+h2[id],h3[id],[id^=p]{scroll-margin-top:72px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="sect">Chuyên đề lâm sàng · Khớp cắn – Rối loạn thái dương hàm</div>
+    <h1>Ghi tương quan tâm bằng thước lá để làm máng nhai ổn định</h1>
+    <p class="lede">Thước lá là một chặn trước phẳng: nó nhả khớp răng sau, loại bỏ phản hồi từ các tiếp xúc răng – răng có mặt nghiêng dẫn hướng, để chính các cơ nâng hàm đưa lồi cầu về vị trí trước–trên ổn định. Bản ghi được lấy ở kích thước dọc hơi mở, đúng độ dày máng dự kiến.</p>
+    <div class="note"><b>Kết luận thực hành:</b> thước lá là kỹ thuật đơn giản, rẻ, ít phụ thuộc tay nghề, độ lặp lại tương đương các kỹ thuật chặn trước khác. Điều kiện bắt buộc: lực cắn nhẹ có kiểm soát, đủ lá để nhả khớp răng sau, cung mặt (facebow) khi lên giá khớp, và kiểm tra tải khớp âm tính trước khi ghi.</div>
+  </div>
+  <div>
+    <div class="fig" role="img" aria-label="Sơ đồ nghiêng hàm: thước lá giữa răng cửa, khe hở răng sau, lồi cầu ngồi vị trí trước trên dưới tác dụng của cơ nâng hàm, cơ chân bướm ngoài bó dưới thả lỏng">
+<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#eef1f5,#252c37)"/><stop offset="1" stop-color="light-dark(#d9dee6,#1b212a)"/></linearGradient>
+  </defs>
+  <!-- nền sọ, hố khớp, lồi khớp -->
+  <path d="M40 96 Q95 92 112 100 Q145 52 182 98 Q200 122 228 106 L610 106" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+  <path d="M40 96 Q95 92 112 100 Q145 52 182 98 Q200 122 228 106 L610 106 L610 60 L40 60Z" fill="url(#bone)" opacity=".7"/>
+  <!-- đĩa khớp -->
+  <path d="M128 86 Q150 68 176 88" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <!-- hàm dưới -->
+  <path d="M150 108 Q168 112 172 128 L196 248 L318 256 L530 258 Q548 262 548 290 Q546 332 500 336 L196 332 Q150 330 140 296 L134 130 Q136 110 150 108Z" fill="url(#bone)" stroke="var(--ink)" stroke-width="2"/>
+  <!-- mỏm vẹt -->
+  <path d="M196 248 L226 168 L246 250" fill="url(#bone)" stroke="var(--ink)" stroke-width="2"/>
+  <!-- lồi cầu -->
+  <ellipse cx="152" cy="104" rx="20" ry="15" fill="light-dark(#fff,#2b3340)" stroke="var(--ink)" stroke-width="2"/>
+  <!-- xương hàm trên -->
+  <path d="M300 106 L300 186 L536 186 Q556 160 548 106Z" fill="url(#bone)" stroke="var(--ink)" stroke-width="1.6"/>
+  <!-- răng trên -->
+  <g fill="light-dark(#fff,#dfe3ea)" stroke="var(--ink)" stroke-width="1.3">
+    <rect x="312" y="186" width="34" height="36" rx="6"/><rect x="350" y="186" width="34" height="36" rx="6"/><rect x="388" y="186" width="30" height="34" rx="6"/><rect x="422" y="186" width="26" height="34" rx="6"/><rect x="452" y="186" width="24" height="38" rx="6"/>
+    <path d="M500 186 L530 186 L534 236 Q522 242 512 236Z"/>
+  </g>
+  <!-- răng dưới -->
+  <g fill="light-dark(#fff,#dfe3ea)" stroke="var(--ink)" stroke-width="1.3">
+    <rect x="312" y="238" width="34" height="20" rx="6"/><rect x="350" y="238" width="34" height="20" rx="6"/><rect x="388" y="239" width="30" height="19" rx="6"/><rect x="422" y="240" width="26" height="18" rx="6"/><rect x="452" y="241" width="24" height="17" rx="6"/>
+    <path d="M494 258 L496 246 Q504 242 512 246 L516 258Z"/>
+  </g>
+  <!-- thước lá -->
+  <g stroke="var(--blue)" stroke-width="1">
+    <rect x="490" y="236" width="140" height="3" fill="var(--bluesoft)"/><rect x="490" y="239" width="140" height="3" fill="var(--bluesoft)"/><rect x="490" y="242" width="140" height="3" fill="var(--bluesoft)"/>
+  </g>
+  <!-- khe hở răng sau -->
+  <path d="M329 224 L329 236" stroke="var(--red)" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <!-- cơ cắn, cơ thái dương -->
+  <path d="M176 300 L262 120" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab)" opacity=".85"/>
+  <path d="M232 178 L250 76" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab)" opacity=".85"/>
+  <!-- chân bướm ngoài bó dưới -->
+  <path d="M170 122 L262 138" stroke="var(--mute)" stroke-width="2.4" stroke-dasharray="5 5"/>
+  <!-- véc-tơ lồi cầu -->
+  <path d="M146 128 L168 92" stroke="var(--red)" stroke-width="2.4" marker-end="url(#ar)"/>
+  <!-- chú thích -->
+  <g font-family="Literata,Georgia,serif" font-size="14" fill="var(--ink)">
+    <text x="40" y="40">Lồi cầu ngồi trước–trên,</text>
+    <text x="40" y="57">tựa sườn sau lồi khớp</text>
+    <path d="M110 62 L146 90" stroke="var(--mute)" stroke-width="1"/>
+    <text x="276" y="148" fill="var(--mute)">Chân bướm ngoài (bó dưới)</text>
+    <text x="276" y="164" fill="var(--mute)">thả lỏng khi mất phản hồi răng</text>
+    <text x="40" y="232" fill="var(--blue)">Cơ cắn + cơ thái dương</text>
+    <text x="40" y="249" fill="var(--blue)">nâng hàm, kéo lồi cầu lên</text>
+    <text x="300" y="300" fill="var(--red)">Khe hở răng sau ≈ độ dày máng</text>
+    <path d="M360 288 L334 238" stroke="var(--mute)" stroke-width="1"/>
+    <text x="474" y="380">Thước lá: chặn trước phẳng,</text>
+    <text x="474" y="397">không dẫn hướng ngang</text>
+    <path d="M560 366 L570 248" stroke="var(--mute)" stroke-width="1"/>
+  </g>
+</svg>
+    </div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Lực cơ nâng hàm</span><span><i style="background:var(--red)"></i>Dịch chuyển lồi cầu / khe hở</span><span><i style="background:var(--mute)"></i>Cơ thả lỏng</span></div>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Mục lục">
+  <a href="#p1">1. Cơ sở lý thuyết</a><a href="#p2">2. So sánh kỹ thuật</a><a href="#p3">3. Kỹ thuật</a><a href="#refs">Tài liệu</a><a href="#toc">Mục lục</a>
+</nav>
+
+<section id="toc" class="band" aria-label="Mục lục"><div class="wrap">
+  <h2>Mục lục</h2>
+  <div class="toc">
+    <div class="card"><h4><a href="#p1">1. Cơ sở lý thuyết và cơ chế sinh cơ học</a></h4><ol>
+      <li><a href="#p1a">Định nghĩa tương quan tâm hiện hành (GPT-10)</a></li>
+      <li><a href="#p1o">Vì sao gọi là "vị trí ổn định cơ – xương"?</a></li>
+      <li><a href="#p1b">Thước lá là gì</a></li>
+      <li><a href="#p1c">Bốn bước cơ chế</a></li>
+      <li><a href="#p1d">Lực cắn và vị trí lồi cầu</a></li>
+      <li><a href="#p1e">Vị trí của CR trong y văn hiện đại</a></li></ol></div>
+    <div class="card"><h4><a href="#p2">2. So sánh các kỹ thuật định vị CR</a></h4><ol>
+      <li><a href="#p2b">So sánh 6 kỹ thuật định vị CR</a></li></ol></div>
+    <div class="card"><h4><a href="#p3">3. Kỹ thuật ghi tương quan tâm</a></h4><ol>
+      <li><a href="#p3a">Chuẩn bị bệnh nhân</a></li>
+      <li><a href="#p3c">Kỹ thuật gốc của Long (1973)</a></li>
+      <li><a href="#p3d">Kỹ thuật của Campbell (2013)</a></li></ol></div>
+    <div class="card"><h4><a href="#refs">Tài liệu tham khảo</a></h4><ol>
+      <li><a href="#r1">Hướng dẫn &amp; thuật ngữ chuẩn</a></li>
+      <li><a href="#r5">Bài gốc về thước lá</a></li>
+      <li><a href="#r24">Phân tích gộp về máng ổn định</a></li></ol></div>
+  </div>
+</div></section>
+
+<!-- PHẦN 1 -->
+<section id="p1" class="band"><div class="wrap">
+  <div class="sect">Phần một</div>
+  <h2>Cơ sở lý thuyết và cơ chế sinh cơ học</h2>
+
+  <h3 id="p1a">Định nghĩa tương quan tâm hiện hành</h3>
+  <p>Theo <i>Glossary of Prosthodontic Terms</i> (GPT-10, 2023), tương quan tâm (centric relation, CR) là tương quan hàm trên – hàm dưới <b>không phụ thuộc tiếp xúc răng</b>, trong đó lồi cầu khớp ở vị trí <b>trước–trên</b>, tựa vào sườn sau của lồi khớp; ở vị trí này hàm dưới chỉ thực hiện chuyển động xoay quanh trục bản lề và là vị trí tham chiếu lặp lại được.<sup><a href="#r1">1</a></sup> Định nghĩa đã chuyển từ khái niệm "lui sau nhất" (thập niên 1950–1960) sang "trước–trên" — điều này quyết định cách dùng thước lá: <b>không ép lùi hàm</b>.<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></p>
+  <p>Okeson gọi vị trí đích này là <b>vị trí ổn định cơ – xương (musculoskeletally stable position)</b>: lồi cầu ở trên cùng, ra trước, tựa sườn sau lồi khớp, đĩa khớp xen giữa đúng chỗ, được xác định bởi các cơ nâng hàm.<sup><a href="#r4">4</a></sup></p>
+
+  <h3 id="p1o">Vì sao gọi là "vị trí ổn định cơ – xương"?</h3>
+  <div class="grid2">
+    <div class="card"><h4 class="blue">① Nguyên lý chỉnh hình chung</h4><p>Okeson lập luận rằng <b>mọi khớp động đều có một vị trí ổn định cơ – xương</b>: vị trí được giữ vững bởi chính các cơ bắc ngang qua khớp. Đó là vị trí ổn định chỉnh hình nhất, xác định được bằng cách quan sát hướng lực của các cơ giữ khớp. "Cơ" vì cơ quyết định vị trí, "xương" vì xương chịu tải.<sup><a href="#r4">4</a>,<a href="#r26">26</a></sup></p></div>
+    <div class="card"><h4 class="blue">② Hướng lực của cơ nâng hàm</h4><p>Cơ thái dương đưa lồi cầu <b>lên trên</b>; cơ cắn và chân bướm trong đưa lồi cầu <b>lên trên – ra trước</b>, tựa sườn sau lồi khớp. Ở tư thế nghỉ, trương lực cơ nâng hàm và bó dưới chân bướm ngoài giữ lồi cầu ổn định.<sup><a href="#r4">4</a>,<a href="#r26">26</a></sup></p></div>
+    <div class="card"><h4 class="blue">③ Giải phẫu chịu tải</h4><p>Sườn sau lồi khớp là xương dày, chịu lực tốt; vùng trung gian đĩa khớp mỏng, không mạch máu – thần kinh, thích hợp chịu nén. Mô sau đĩa giàu mạch máu – thần kinh thì không. Vì vậy vị trí <b>trên – sau nhất</b> chỉ là <b>vị trí dây chằng</b>, không phải vị trí do cơ quyết định — lý do bỏ khái niệm CR "lui sau nhất".<sup><a href="#r4">4</a></sup></p></div>
+    <div class="card"><h4 class="blue">④ Ổn định chỉnh hình của hệ nhai</h4><p>Vị trí khớp ổn định (do cơ quyết định) cần trùng với vị trí khớp cắn ổn định nhất là lồng múi tối đa. Máng ổn định tạo đúng điều này một cách tạm thời và có hồi phục: tiếp xúc đều trên máng ở vị trí khớp ổn định.<sup><a href="#r26">26</a>,<a href="#r27">27</a></sup></p></div>
+  </div>
+  <div class="warn"><b>Mức bằng chứng:</b> đây là khung lý thuyết dựa trên giải phẫu và nguyên lý chỉnh hình, không phải kết luận từ thử nghiệm lâm sàng. Chính Okeson chỉ viết rằng có thể <i>giả định hợp lý</i> sự ổn định chỉnh hình làm giảm yếu tố nguy cơ RLTDH.<sup><a href="#r27">27</a></sup> Các tổng quan về sau phản biện việc dùng vị trí này làm tiêu chuẩn chẩn đoán.<sup><a href="#r14">14</a>–<a href="#r16">16</a></sup></div>
+
+  <h3 id="p1b">Thước lá là gì</h3>
+  <p>Thước lá (leaf gauge) do Long giới thiệu năm 1973 trên <i>J Prosthet Dent</i>: một chồng lá nhựa mỏng xếp nối vào nhau, đặt giữa răng cửa để định vị CR và hỗ trợ chỉnh khớp cắn.<sup><a href="#r5">5</a></sup> Thước gốc của Long gồm <b>10 lá nhựa acetate, mỗi lá dày 0,010 inch (≈ 0,25 mm)</b>, rộng 0,5 inch, dài 2 inch, đục lỗ và tán đinh ở một đầu; tổng độ dày khoảng 2,5 mm.<sup><a href="#r5">5</a></sup> Các thước thương mại về sau (như thước Huffman) có lá mỏng hơn, khoảng 0,1 mm, và được đánh số, nên số lá chính là "thước đo" khe hở.<sup><a href="#r6">6</a></sup> <b>Khi ghi hồ sơ, cần ghi rõ loại thước</b>, vì "6 lá" của hai loại thước tương ứng hai độ mở khác nhau. Carroll, Woelfel và Huffman (1988) mô tả thước lá tổng độ dày 1–6 mm, tự làm bằng nhựa/phim X-quang hoặc mua sẵn, và khuyến cáo dùng thường quy để ghi các lần đóng hàm ở CR.<sup><a href="#r7">7</a></sup></p>
+
+  <h3 id="p1c">Bốn bước cơ chế</h3>
+  <div class="grid2">
+    <div class="card"><h4 class="blue">① Loại bỏ tiếp xúc răng sau có mặt nghiêng</h4><p>Chặn trước nhả khớp toàn bộ răng sau. Mất tín hiệu từ các <b>tiếp xúc răng – răng có sườn múi dẫn hướng</b> và điểm chạm sớm, "chương trình" đóng hàm né điểm chạm (engram) bị xoá dần — hiện tượng giải lập trình (deprogramming).<sup><a href="#r4">4</a>,<a href="#r8">8</a></sup></p><p style="font-size:14.5px;color:var(--mute)"><b>Lưu ý:</b> răng cửa vẫn có thụ thể nha chu và vẫn phát tín hiệu, nhưng chỉ chạm một mặt nhựa phẳng, không chạm răng đối diện, nên không có sườn múi nào đẩy hàm lệch và không có vị trí nào cần né. Tín hiệu từ chặn trước còn làm <b>giảm</b> hoạt động điện cơ của cơ thái dương và cơ cắn<sup><a href="#r28">28</a></sup>; mức giảm co cơ nâng hàm được quy cho việc mất tiếp xúc răng sau.<sup><a href="#r29">29</a></sup></p></div>
+    <div class="card"><h4 class="blue">② Chân bướm ngoài bó dưới thả lỏng</h4><p>Khi không còn phải giữ hàm ở tư thế né điểm chạm, bó dưới cơ chân bướm ngoài (cơ kéo lồi cầu ra trước–xuống) giảm hoạt động, lồi cầu không còn bị giữ lệch khỏi hố khớp.<sup><a href="#r8">8</a>,<a href="#r9">9</a></sup></p></div>
+    <div class="card"><h4 class="blue">③ Cơ nâng hàm tự định vị lồi cầu</h4><p>Cơ cắn, chân bướm trong và thái dương trước có hợp lực hướng lên–ra trước. Với điểm tựa ở răng cửa, hợp lực này kéo lồi cầu lên vị trí trước–trên — CR do cơ quyết định (muscle-determined).<sup><a href="#r4">4</a>,<a href="#r10">10</a></sup></p></div>
+    <div class="card"><h4 class="blue">④ Bề mặt phẳng, không dẫn hướng</h4><p>Lá phẳng không có mặt nghiêng như Lucia jig, nên không chủ động đẩy hàm lùi. Răng cửa dưới tự trượt tới vị trí cân bằng. Đây là ưu điểm và cũng là lý do phải giữ thước đúng góc.<sup><a href="#r7">7</a>,<a href="#r11">11</a></sup></p></div>
+  </div>
+
+  <h3 id="p1d">Lực cắn và vị trí lồi cầu — bằng chứng còn tranh luận</h3>
+  <p>Williamson và cộng sự (1980) so sánh vị trí do cơ quyết định (thước lá) với vị trí do bác sĩ dẫn, mở đầu dòng nghiên cứu về ảnh hưởng của lực cắn lên vị trí lồi cầu.<sup><a href="#r10">10</a></sup> Lo ngại kinh điển là cắn quá mạnh trên chặn trước có thể làm lồi cầu lệch ra sau–xuống. Tuy nhiên, Fenlon và Woelfel (1993) ghi ở 40 người sau giải lập trình bằng thước lá với lực răng cửa có kiểm soát bằng cảm biến lực và <b>không thấy</b> lồi cầu bị đẩy xuống–ra sau như các báo cáo trước.<sup><a href="#r12">12</a></sup> McKee (2005) cho thấy vị trí lồi cầu đạt được khi co cơ trên chặn trước khác với vị trí khi nắn hai tay, nhấn mạnh rằng các kỹ thuật không hoàn toàn thay thế được cho nhau.<sup><a href="#r13">13</a></sup></p>
+  <div class="note"><b>Diễn giải lâm sàng:</b> dùng <b>lực cắn nhẹ – trung bình</b>, đều, như "cắn nhẹ trên răng sau". Lực mạnh không giúp lồi cầu ngồi tốt hơn mà tăng nguy cơ lệch hàm, xoay thước và biến dạng vật liệu ghi.</div>
+
+  <h3 id="p1e">Vị trí của CR trong y văn hiện đại</h3>
+  <p>Các tổng quan gần đây (Kandasamy 2018; Zonnenberg 2021; Manfredini 2023) đồng thuận rằng CR <b>không phải công cụ chẩn đoán RLTDH</b> và sự chênh lệch CR–lồng múi tối đa (MIP) đơn thuần không là chỉ định điều trị; CR được giữ như một <b>vị trí tham chiếu điều trị</b> có thể lặp lại — đúng với vai trò của nó khi làm máng ổn định.<sup><a href="#r14">14</a>–<a href="#r16">16</a></sup></p>
+</div></section>
+
+<!-- PHẦN 2 -->
+<section id="p2" class="band"><div class="wrap">
+  <div class="sect">Phần hai</div>
+  <h2>So sánh các kỹ thuật định vị tương quan tâm</h2>
+
+
+  <h3 id="p2b">Bảng so sánh 6 kỹ thuật</h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Kỹ thuật</th><th>Nguyên lý</th><th>Ưu điểm</th><th>Hạn chế</th><th>Dùng tốt khi</th></tr></thead>
+    <tbody>
+      <tr><td><b>Thước lá</b> (Long 1973)</td><td>Chặn trước phẳng + cơ nâng hàm tự định vị</td><td>Đơn giản, nhanh, đo được khe hở theo số lá, ghi ở đúng độ mở của máng</td><td>Phải giữ thước ổn định; dễ đưa hàm ra trước nếu hướng dẫn kém</td><td>Máng nhai, chỉnh máng, load test</td></tr>
+      <tr><td><b>Nắn hai tay</b> (Dawson)</td><td>Bác sĩ dẫn lồi cầu lên trên bằng hai tay</td><td>Độ lặp lại cao, cảm nhận được khớp, kiểm tra tải ngay</td><td>Phụ thuộc kỹ năng, khó thao tác khi vừa ghi</td><td>Phục hình toàn hàm, chỉnh khớp cắn</td></tr>
+      <tr><td><b>Lucia jig / jig nhựa</b></td><td>Chặn trước cá nhân hoá</td><td>Ổn định, tựa nhiều răng, giải lập trình mạnh</td><td>Mất thời gian làm; mặt nghiêng có thể đẩy hàm lùi</td><td>Răng cửa yếu, ghi phục hình lớn</td></tr>
+      <tr><td><b>Dẫn cằm</b> (chin point)</td><td>Đẩy cằm ra sau</td><td>Dễ làm</td><td>Xu hướng lùi lồi cầu ra sau–xuống</td><td>Hạn chế dùng</td></tr>
+      <tr><td><b>Roth power centric</b></td><td>Chặn trước sáp + cắn mạnh có kiểm soát</td><td>Phổ biến trong chỉnh nha</td><td>Lực cắn mạnh – tranh luận</td><td>Lên giá khớp chỉnh nha</td></tr>
+      <tr><td><b>Cung Gothic</b></td><td>Vẽ đường vận động, lấy đỉnh cung</td><td>Khách quan, ít phụ thuộc tay</td><td>Cồng kềnh, chủ yếu cho mất răng toàn bộ</td><td>Hàm giả toàn bộ</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bằng chứng so sánh: Kantor và cs. (1973) thấy nắn hai tay và chặn trước cho độ lặp lại cao hơn dẫn cằm.<sup><a href="#r20">20</a></sup> Một tổng quan hệ thống (2022) kết luận nắn hai tay thường tương đương hoặc tốt hơn dẫn cằm ở người không RLTDH.<sup><a href="#r21">21</a></sup> Nghiên cứu tại Hàn Quốc (1988) so sánh thước lá với nắn hai tay, dẫn cằm + Lucia jig và tự dẫn: thước lá cho dịch chuyển ra sau nhiều hơn nắn hai tay nhưng ít hơn dẫn cằm + Lucia jig.<sup><a href="#r22">22</a></sup> Nhìn chung, <b>không có kỹ thuật "chuẩn vàng" duy nhất</b>; thước lá và nắn hai tay có thể phối hợp: thước lá giải lập trình, nắn hai tay kiểm tra.<sup><a href="#r3">3</a>,<a href="#r13">13</a></sup></p>
+</div></section>
+
+<!-- PHẦN 3 -->
+<section id="p3" class="band"><div class="wrap">
+  <div class="sect">Phần ba</div>
+  <h2>Kỹ thuật ghi tương quan tâm bằng thước lá</h2>
+
+  <div class="card" id="p3a" style="max-width:760px;margin-top:14px"><h4>Chuẩn bị bệnh nhân</h4><ul>
+    <li>Khám và chẩn đoán theo DC/TMD; ghi biên độ há miệng, đau cơ – khớp.<sup><a href="#r19">19</a></sup></li>
+    <li>Tư thế ngồi thẳng hoặc ngả nhẹ, đầu tựa vững, thả lỏng vai.</li>
+    <li>Giải thích: "cắn nhẹ như đang cắn răng sau, không đưa hàm ra trước".</li>
+    <li>Cho tập vài lần trước khi ghi thật.</li>
+    <li><b class="red">Không ghi</b> khi cắn lên thước gây đau/căng khớp (load test dương tính), khoá hàm cấp hoặc viêm khớp cấp.<sup><a href="#r8">8</a>,<a href="#r19">19</a></sup></li>
+  </ul></div>
+
+
+
+  <h3 id="p3c">Kỹ thuật gốc của Long (1973): điều còn đúng và điều đã thay đổi</h3>
+  <p>Long mô tả hai ứng dụng của thước lá trong bài gốc trên <i>J Prosthet Dent</i>.<sup><a href="#r5">5</a></sup> Đây là bài mô tả kỹ thuật, không có số liệu hay nhóm so sánh (mức bằng chứng: ý kiến chuyên gia), nên được dùng để truy nguồn kỹ thuật, không phải bằng chứng hiệu quả.</p>
+  <div class="grid2">
+    <div class="card"><h4 class="blue">Ứng dụng 1 — Ghi tương quan tâm</h4><ol>
+      <li>Đặt thước giữa răng cửa, bớt lá đến khi răng sau vừa chạm.</li>
+      <li>Thêm 1–2 lá để răng sau vừa hở.</li>
+      <li>Đặt sáp ấm hoặc vật liệu ghi khác giữa các răng sau.</li>
+      <li>Đặt lại thước đúng số lá, bệnh nhân đóng hàm và giữ đến khi vật liệu cứng/đông.</li>
+      <li>Dùng bản ghi để lên giá khớp. Vì chỉ mở thêm rất ít, khi tháo bản ghi và đóng mẫu đến chạm, quãng đóng dưới 0,010 inch — sai số do xác định trục bản lề được giảm thiểu.</li>
+    </ol></div>
+    <div class="card"><h4 class="blue">Ứng dụng 2 — Chỉnh khớp cắn ở CR</h4><ol>
+      <li>Đặt đủ 10 lá, bớt dần đến khi có điểm chạm nhẹ đầu tiên ở răng sau.</li>
+      <li>Đặt giấy cắn/sáp/ruy-băng mực giữa răng sau, đặt lại thước, bệnh nhân đóng để đánh dấu.</li>
+      <li>Mài chỉnh điểm chạm vừa đánh dấu.</li>
+      <li>Bớt thêm 1 lá, đánh dấu và mài điểm chạm kế tiếp.</li>
+      <li>Lặp lại đến khi khớp cắn hoàn chỉnh ở tương quan tâm.</li>
+    </ol><p style="font-size:14.5px;color:var(--mute)">Áp dụng tương tự khi chỉnh máng nhai: bớt từng lá để tìm điểm chạm đầu tiên trên máng.</p></div>
+  </div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Trong bài gốc (1973)</th><th>Theo hiểu biết hiện nay</th><th>Áp dụng khi làm máng</th></tr></thead>
+    <tbody>
+      <tr><td>Lồi cầu ở vị trí "lui sau nhất, trên nhất"</td><td>GPT-10 (2023): vị trí <b>trước–trên</b>, tựa sườn sau lồi khớp<sup><a href="#r1">1</a></sup></td><td>Mục tiêu là vị trí do cơ quyết định, không phải vị trí lùi tối đa</td></tr>
+      <tr><td>Yêu cầu bệnh nhân <b>kéo hàm ra sau</b></td><td>Không chủ động lùi hàm; để thước lá và cơ nâng hàm tự định vị<sup><a href="#r3">3</a>,<a href="#r4">4</a></sup></td><td>Chỉ bảo "đóng nhẹ như cắn răng sau"</td></tr>
+      <tr><td>Cắn <b>chặt, mạnh</b> và giữ lực</td><td>Lực nhẹ – trung bình, có kiểm soát<sup><a href="#r12">12</a></sup></td><td>Giảm xoay thước và biến dạng vật liệu ghi</td></tr>
+      <tr><td>"Bệnh nhân tự tạo lực nên không vượt giới hạn sinh lý"</td><td>Khẳng định chưa được kiểm chứng trong bài</td><td>Vẫn làm load test trước khi ghi<sup><a href="#r8">8</a></sup></td></tr>
+      <tr><td>Sai số trục bản lề tối thiểu vì quãng đóng &lt; 0,25 mm</td><td>Đúng cho phục hình ghi sát điểm chạm; máng ghi ở độ mở 1–2 mm nên sai số lớn hơn</td><td><b>Bắt buộc ghi cung mặt</b><sup><a href="#r4">4</a></sup></td></tr>
+      <tr><td>Lá dày 0,010 inch (≈ 0,25 mm), 10 lá</td><td>Thước thương mại: lá ≈ 0,1 mm, đánh số<sup><a href="#r6">6</a></sup></td><td>Ghi rõ loại thước và số lá vào hồ sơ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="p3d">Kỹ thuật của Campbell (2013): ghi vị trí tiếp xúc ở tương quan tâm</h3>
+  <p>Campbell (<i>Dental Update</i>, 2013) đề xuất thước lá như cách đơn giản hơn nắn hai tay để tìm và ghi vị trí tiếp xúc ở tương quan tâm (CRCP), đặc biệt khi khó nắn hàm. Thước gồm khoảng <b>50 lá mylar</b> dẻo, mỗi lá ≈ <b>0,1 mm</b>, đánh số liên tiếp.<sup><a href="#r6">6</a></sup></p>
+  <div class="grid2">
+    <div class="card"><h4 class="blue">Giai đoạn 1 — Tìm điểm chạm đầu tiên</h4><ol>
+      <li>Đặt một số lá giữa răng cửa ở đường giữa, song song mặt trong răng cửa giữa hàm trên.</li>
+      <li>Bệnh nhân đóng như cắn răng sau đến khi răng cửa dưới chạm mặt dưới thước.</li>
+      <li>Thêm/bớt lá đến khi bệnh nhân vừa cảm thấy một răng sau chạm khi cắn chắc.</li>
+      <li>Thêm từng lá đến khi hết chạm; kiểm tra bằng trượt ra trước, ra sau rồi cắn.</li>
+      <li>Sau 15–20 giây răng sau thường chạm lại do cơ/khớp thả lỏng → thêm từng lá đến khi cắn được 2–5 phút không chạm: hàm "tựa ba điểm" (hai lồi cầu + thước).</li>
+      <li>Bớt từng lá đến khi chạm lại; giữ thước trong miệng, đánh dấu điểm chạm bằng giấy cắn (trượt – cắn).</li>
+    </ol></div>
+    <div class="card"><h4 class="blue">Giai đoạn 2 — Ghi bản CRCP</h4><ol>
+      <li>Thêm lại lá để răng sau hở 1–1,5 mm, <b>ghi lại số lá</b>.</li>
+      <li>Tháo thước, dặn bệnh nhân không cắn răng lại.</li>
+      <li>Bơm silicone ghi khớp quanh răng sau hàm trên hai bên, lên đến răng nanh.</li>
+      <li>Đặt lại thước đúng số lá; bệnh nhân trượt ra trước, ra sau rồi cắn chắc — thước ngăn răng đóng xuyên vật liệu.</li>
+      <li>Vật liệu đông → tháo bản ghi, gửi labo.</li>
+      <li>Nếu cần, ghi bản thứ hai và đối chiếu cả hai trên mẫu đã lên giá khớp.</li>
+    </ol></div>
+  </div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Điểm trong bài</th><th>Nhận xét</th><th>Áp dụng khi làm máng</th></tr></thead>
+    <tbody>
+      <tr><td>Tiêu chí "cắn 2–5 phút không chạm răng sau"</td><td>Tiêu chí cụ thể để biết đã giải lập trình đủ — tiến bộ so với Long</td><td>Dùng làm tiêu chí trước khi ghi</td></tr>
+      <tr><td>Không yêu cầu kéo hàm ra sau</td><td>Phù hợp định nghĩa CR trước–trên (GPT-10)<sup><a href="#r1">1</a></sup></td><td>Giữ nguyên</td></tr>
+      <tr><td>Khe hở 1–1,5 mm "loại bỏ cảm thụ nha chu"</td><td>Nói quá: răng cửa vẫn có cảm thụ nha chu; thứ bị loại là tiếp xúc răng sau có mặt nghiêng<sup><a href="#r28">28</a>,<a href="#r29">29</a></sup></td><td>Chỉnh khe hở theo độ dày máng</td></tr>
+      <tr><td>Cắn chặt (squeeze)</td><td>Nên hiểu là cắn chắc, không quá mạnh<sup><a href="#r12">12</a></sup></td><td>Lực nhẹ – trung bình, đều</td></tr>
+      <tr><td>Không đề cập kiểm tra tải khớp, cung mặt</td><td>Bài nhắm bản ghi chẩn đoán/phục hình</td><td><b>Bổ sung load test và cung mặt</b><sup><a href="#r4">4</a>,<a href="#r8">8</a></sup></td></tr>
+      <tr><td>Mức bằng chứng</td><td>Mục "mẹo kỹ thuật" 1 trang, không số liệu — ý kiến chuyên gia</td><td>Trích để mô tả kỹ thuật, không làm bằng chứng hiệu quả</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+
+<!-- TÀI LIỆU -->
+<section id="refs" class="band"><div class="wrap">
+  <h2>Tài liệu tham khảo</h2>
+  <p class="lede" style="font-size:15px">Nhãn mức: <b>GL</b> thuật ngữ/hướng dẫn chuẩn; <b>TB</b> sách giáo khoa; <b>Q1–Q2</b> theo xếp hạng SJR hiện hành của tạp chí (tham khảo, có thể thay đổi theo năm); bài gốc kinh điển giữ để truy nguồn.</p>
+  <ol class="refs">
+    <li id="r1">The Glossary of Prosthodontic Terms 2023: Tenth Edition (GPT-10). <i>J Prosthet Dent</i>. 2023;130(4 Suppl 1):e1–e126. doi:10.1016/j.prosdent.2023.03.003 <span class="lv">GL · Q1</span></li>
+    <li id="r2">Wiens JP, Goldstein GR, Andrawis M, Choi M, Priebe JW. Defining centric relation. <i>J Prosthet Dent</i>. 2018;120:114–122. <span class="lv">Q1</span></li>
+    <li id="r3">Manfredini D, Ercoli C, Poggio CE, Carboncini F, Ferrari M. Centric relation – a biological perspective of a technical concept. <i>J Oral Rehabil</i>. 2023. doi:10.1111/joor.13553 <span class="lv">Q1</span></li>
+    <li id="r4">Okeson JP. <i>Management of Temporomandibular Disorders and Occlusion</i>. 8th ed. St Louis: Elsevier; 2019 (chương vị trí ổn định cơ – xương; liệu pháp máng). <span class="lv">TB</span></li>
+    <li id="r5">Long JH. Locating centric relation with a leaf gauge. <i>J Prosthet Dent</i>. 1973;29(6):608–610. doi:10.1016/0022-3913(73)90267-9 <span class="lv">Bài gốc</span></li>
+    <li id="r6">Campbell S. Technique tips – A simplified method of recording centric relation contact position (CRCP) using the leaf gauge. <i>Dent Update</i>. 2013;40(9):780. <span class="lv">Kỹ thuật</span></li>
+    <li id="r7">Carroll WJ, Woelfel JB, Huffman RW. Simple application of anterior jig or leaf gauge in routine clinical practice. <i>J Prosthet Dent</i>. 1988;59(5):611–617. <span class="lv">Bài gốc</span></li>
+    <li id="r8">Dawson PE. <i>Functional Occlusion: From TMJ to Smile Design</i>. St Louis: Mosby; 2007. <span class="lv">TB</span></li>
+    <li id="r9">Lucia VO. A technique for recording centric relation. <i>J Prosthet Dent</i>. 1964;14:492–505. <span class="lv">Bài gốc</span></li>
+    <li id="r10">Williamson EH, Steinke RM, Morse PK, Swift TR. Centric relation: a comparison of muscle-determined position and operator guidance. <i>Am J Orthod</i>. 1980;77(2):133–145. <span class="lv">Bài gốc</span></li>
+    <li id="r11">Woelfel JB. New device for accurately recording centric relation. <i>J Prosthet Dent</i>. 1986;56:716–727. <span class="lv">Bài gốc</span></li>
+    <li id="r12">Fenlon MR, Woelfel JB. Condylar position recorded using leaf gauges and specific closure forces. <i>Int J Prosthodont</i>. 1993;6(4):402–408. <span class="lv">Q2</span></li>
+    <li id="r13">McKee JR. Comparing condylar positions achieved through bimanual manipulation to condylar positions achieved through masticatory muscle contraction against an anterior deprogrammer: a pilot study. <i>J Prosthet Dent</i>. 2005;94(4):389–393. <span class="lv">Q1</span></li>
+    <li id="r14">Kandasamy S, Greene CS, Obrez A. An evidence-based evaluation of the concept of centric relation in the 21st century. <i>Quintessence Int</i>. 2018;49:755–760. <span class="lv">Q2</span></li>
+    <li id="r15">Zonnenberg AJJ, Türp JC, Greene CS. Centric relation critically revisited – what are the clinical implications? <i>J Oral Rehabil</i>. 2021;48:1050–1055. <span class="lv">Q1</span></li>
+    <li id="r16">Goldstein GR. Centric relation: a needed reference position. <i>J Prosthodont</i>. 2022 (tổng quan). <span class="lv">Q1</span></li>
+    <li id="r17">de Leeuw R, Klasser GD (eds). <i>Orofacial Pain: Guidelines for Assessment, Diagnosis, and Management</i> (AAOP). 7th ed. Quintessence; 2023. <span class="lv">GL</span></li>
+    <li id="r18">Fleigel JD, Sutton AJ. Reliable and repeatable centric relation adjustment of the maxillary occlusal device. <i>J Prosthodont</i>. 2012. <span class="lv">Q1</span></li>
+    <li id="r19">Schiffman E, Ohrbach R, Truelove E, et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD). <i>J Oral Facial Pain Headache</i>. 2014;28:6–27. <span class="lv">GL</span></li>
+    <li id="r20">Kantor ME, Silverman SI, Garfinkel L. Centric-relation recording techniques – a comparative investigation. <i>J Prosthet Dent</i>. 1972/1973. <span class="lv">Bài gốc</span></li>
+    <li id="r21">Comparison of techniques for obtaining centric relation based on the reproducibility of the condylar positions in centric relation – a systematic review. 2022. PMC9339936. <span class="lv">Tổng quan hệ thống</span></li>
+    <li id="r22">A comparative study on the reproducibility and the displacement of centric relation records (between leaf gauges and other methods). <i>J Korean Acad Prosthodont</i>. 1988. <span class="lv">Hỗ trợ</span></li>
+    <li id="r23">Golsen LF, Shaw AF. Use of a leaf gauge in occlusal diagnosis and therapy. <i>Quintessence Int</i>. 1984;15(6):611–621. <span class="lv">Bài gốc</span></li>
+    <li id="r24">Kuzmanovic Pficer J, Dodic S, Lazic V, et al. Occlusal stabilization splint for patients with temporomandibular disorders: meta-analysis of short and long term effects. <i>PLoS One</i>. 2017;12(2):e0171296. <span class="lv">Q1</span></li>
+    <li id="r25">Kelemen K, König J, Czumbel M, et al. Additional splint therapy has no superiority in myogenic temporomandibular disorders: a systematic review and meta-analysis of RCTs. <i>J Prosthodont Res</i>. 2024;68(1):12–19. <span class="lv">Q1</span></li>
+    <li id="r26">Okeson JP. Evolution of occlusion and temporomandibular disorder in orthodontics: past, present, and future. <i>Am J Orthod Dentofacial Orthop</i>. 2015;147(5 Suppl):S216–S223. doi:10.1016/j.ajodo.2015.02.007 <span class="lv">Q1</span></li>
+    <li id="r27">Okeson J, Porto FB, Furquim BD, Feu D, Sato F, Cardinal L. An interview with Jeffrey Okeson. <i>Dental Press J Orthod</i>. 2018;23(6):30–39. PMC6340200 <span class="lv">Phỏng vấn chuyên gia</span></li>
+    <li id="r28">Becker I, Tarantola G, Zambrano J, Spitzer S, Oquendo D. Effect of a prefabricated anterior bite stop on electromyographic activity of masticatory muscles. <i>J Prosthet Dent</i>. 1999;82(1):22–26. <span class="lv">Q1</span></li>
+    <li id="r29">Williamson EH, Lundquist DO. Anterior guidance: its effect on electromyographic activity of the temporal and masseter muscles. <i>J Prosthet Dent</i>. 1983;49(6):816–823. <span class="lv">Bài gốc</span></li>
+  </ol>
+  <footer><p>Tài liệu học tập dành cho nhân viên y tế. Quyết định lâm sàng cần dựa trên khám thực tế và hướng dẫn của cơ sở đào tạo. Chuyên đề biên soạn tháng 11/2026.</p></footer>
+</div></section>
+
+<a class="totop" href="#toc">↑ Mục lục</a>
+</body>
+</html>
