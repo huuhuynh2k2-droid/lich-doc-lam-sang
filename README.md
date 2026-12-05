@@ -17,3 +17,11 @@ Khi sửa nội dung trong `data.js`, giữ nguyên `id` cũ để không mất 
 ## Bật GitHub Pages (một lần)
 
 Settings → Pages → Source: Deploy from a branch → Branch `main`, thư mục `/ (root)` → Save.
+
+## Kế hoạch RHM (thư mục `ke-hoach-rhm/`)
+
+App riêng cho Răng Hàm Mặt: Lịch tuần, Ôn tập, Chuyên đề, **Bài báo**, Nhập — mở tại `/lich-doc-lam-sang/ke-hoach-rhm/`.
+
+- `ke-hoach-rhm/data.js`: nội dung Claude soạn (mục lịch, chuyên đề, thẻ, bài báo kèm tóm tắt tiếng Việt và mã bộ môn).
+- `ke-hoach-rhm/papers/`: PDF bài báo Claude đưa lên (mọi máy đều mở được).
+- PDF tự tải lên trong app lưu ở IndexedDB của máy đó, được xếp bộ môn theo từ khoá.
