@@ -99,6 +99,7 @@ nav.tabs a.on{color:var(--acc)}
 .q{font-size:20px;font-weight:600;line-height:1.35;margin:16px 0 8px;white-space:pre-wrap}
 .fc hr{border:0;border-top:1px dashed var(--line);margin:12px 0;width:100%}
 .a{white-space:pre-wrap;font-size:16px;line-height:1.6}
+.src{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.src>div{flex:1;min-width:0}.src span{display:block;font-size:12px;color:var(--mut)}.src b{display:block;line-height:1.3}.src small{display:block;color:var(--mut);margin-top:2px}.src a.op{flex:none;min-height:42px;display:grid;place-items:center;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ok);white-space:nowrap}
 .qinfo{font-size:13px;color:var(--mut);text-align:center}
 .flip{width:100%;min-height:52px;font-size:17px}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -131,7 +132,7 @@ nav.tabs a.on{color:var(--acc)}
     <div id="rvBox"></div>
     <div class="acts"><button class="btn ghost" id="toggleList">Quản lý thẻ</button><button class="btn ghost" id="newCard">+ Thẻ mới</button></div>
     <div id="cardMgr" hidden><div class="search"><input id="cq" type="search" placeholder="Tìm thẻ…"></div><div id="cardList"></div></div>
-    <div class="lim"><label for="newLim" style="margin:0">Số thẻ mới mỗi ngày</label><input id="newLim" type="number" min="0" max="300"></div>
+    <div class="lim"><label for="newLim" style="margin:0">Số câu mỗi ngày</label><input id="newLim" type="number" min="1" max="300"></div>
   </section>
 
   <section id="v-chuyen-de" hidden>
@@ -229,6 +230,7 @@ nav.tabs a.on{color:var(--acc)}
 </nav>
 <div id="ovHost"></div>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="cards.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -492,7 +494,7 @@ function paperSheet(p){
 /* ---- flashcards (lặp lại ngắt quãng kiểu Anki/SM-2) ---- */
 const CAT={'chan-doan':'Chẩn đoán','ky-thuat':'Kỹ thuật','dieu-tri':'Điều trị'};
 let catF='',topF='',flipped=false,curId=null;
-const newLim=()=>{const n=parseInt(ls.get('rhmNewLim'),10);return isNaN(n)?20:n};
+const newLim=()=>{const n=parseInt(ls.get('rhmDayLim'),10);return isNaN(n)?20:n};
 const fmtIv=d=>d<=0?'<10 phút':d<30?d+' ngày':d<365?Math.round(d/30)+' tháng':(d/365).toFixed(1)+' năm';
 function nextIv(c,g){const r=c.reps||0,iv=c.interval||0,e=c.ease||2.5;
   if(g===0)return 0;
@@ -500,32 +502,45 @@ function nextIv(c,g){const r=c.reps||0,iv=c.interval||0,e=c.ease||2.5;
   if(g===1)return Math.max(iv+1,Math.round(iv*1.2));
   if(g===2)return Math.max(iv+1,Math.round(iv*e));
   return Math.max(iv+2,Math.round(iv*e*1.3));}
+const doneToday=()=>{const t=todayS();return cards.filter(c=>c.revDay===t).length};
+const ordNew=(a,b)=>String(a.createdAt).localeCompare(String(b.createdAt));
 function buildQueue(cf,tf){
   const t=todayS(),pool=cards.filter(c=>(!cf||c.cat===cf)&&(!tf||c.topic===tf));
-  const seenToday=cards.filter(c=>c.firstSeen===t).length;
-  const rev=pool.filter(c=>c.reps>0&&!c.learning&&String(c.due)<=t).sort((a,b)=>String(a.due).localeCompare(String(b.due)));
-  const nw=pool.filter(c=>!c.reps&&!c.learning).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).slice(0,Math.max(0,newLim()-seenToday));
-  const lrn=pool.filter(c=>c.learning&&String(c.due)<=t).sort((a,b)=>String(a.lastReviewed).localeCompare(String(b.lastReviewed)));
+  const slots=Math.max(0,newLim()-doneToday());
+  const rev=pool.filter(c=>c.reps>0&&!c.learning&&String(c.due)<=t&&c.revDay!==t).sort((a,b)=>String(a.due).localeCompare(String(b.due))).slice(0,slots);
+  const nw=pool.filter(c=>!c.reps&&!c.learning).sort(ordNew).slice(0,Math.max(0,slots-rev.length));
+  const lrn=pool.filter(c=>c.learning&&String(c.due)<=t&&(c.revDay===t||rev.length+nw.length<slots)).sort((a,b)=>String(a.lastReviewed).localeCompare(String(b.lastReviewed)));
   return{rev,nw,lrn,q:[...rev,...nw,...lrn]};
 }
+/* nguồn để lật lại xem */
+function srcBox(c){if(!c.src)return'';const[k,id]=String(c.src).split(':');let title='',open='',pos=[];
+  if(c.where)pos.push(c.where);if(c.page)pos.push('trang '+c.page+' (PDF)');
+  if(k==='paper'){const p=papers.find(x=>x.id===id);if(!p)return'';title=p.titleVi||p.title||'';const u=safeUrl(p.url);
+    if(u)open=`<a class="op" href="${esc(u+(c.page?'#page='+c.page:''))}" data-logp="${esc(p.id)}" target="_blank" rel="noopener">Mở bài ↗</a>`;
+    else if(p.local)open=`<a class="op" href="#on-tap" data-openpdf="${esc(p.id)}">Mở bài ↗</a>`;
+    else if(p.doi)open=`<a class="op" href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>`;}
+  else{const tp=topics.find(x=>x.id===id);if(!tp)return'';title=tp.title||'';const u=safeUrl(tp.link);
+    if(u)open=`<a class="op" href="${esc(u+(c.kw?'#:~:text='+encodeURIComponent(c.kw):''))}" target="_blank" rel="noopener">Mở chuyên đề ↗</a>`;
+    else if(tp.local)open=`<a class="op" href="#on-tap" data-openhtml="${esc(tp.id)}">Mở chuyên đề ↗</a>`;}
+  return `<div class="src"><div><span>Lật lại xem</span><b>${esc(title)}</b>${pos.length?`<small>${esc(pos.join(' · '))}${c.kw?` — tìm cụm “${esc(c.kw)}”`:''}</small>`:''}</div>${open}</div>`}
 function renderReview(){
   const t=todayS(),Q=buildQueue(catF,topF),allQ=buildQueue('','').q.length;
   $('#dueBadge').textContent=allQ?' ('+allQ+')':'';
-  $('#rvStats').innerHTML=[['due',Q.q.length,'Cần ôn'],['',Q.nw.length,'Thẻ mới'],['',cards.filter(c=>String(c.lastReviewed||'').startsWith(t)).length,'Đã ôn hôm nay'],['',cards.length,'Tổng thẻ']].map(([k,v,l])=>`<div class="${k}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#rvStats').innerHTML=[['due',doneToday()+'/'+newLim(),'Câu hôm nay'],['',Q.rev.length,'Ôn lại'],['',Q.nw.length,'Câu mới'],['',cards.length,'Ngân hàng câu']].map(([k,v,l])=>`<div class="${k}"><b>${v}</b><span>${l}</span></div>`).join('');
   $('#cChips').innerHTML=[['','Tất cả'],...Object.entries(CAT)].map(([k,l])=>`<button data-cat="${k}" class="${k===catF?'on':''}">${l} (${cards.filter(c=>!k||c.cat===k).length})</button>`).join('');
   const tops=[...new Set(cards.map(c=>c.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
   if(topF&&!tops.includes(topF))topF='';
-  $('#tF').innerHTML=`<option value="">Mọi chuyên đề</option>`+tops.map(x=>`<option ${x===topF?'selected':''}>${esc(x)}</option>`).join('');
+  $('#tF').innerHTML=`<option value="">Mọi bộ môn</option>`+tops.map(x=>`<option ${x===topF?'selected':''}>${esc(x)}</option>`).join('');
   const box=$('#rvBox');
   if(!cards.length){box.innerHTML=`<div class="done-box"><b>Chưa có thẻ nào</b>Gửi danh sách vấn đề cho Claude trong chat để tạo thẻ tự động, hoặc bấm “+ Thẻ mới”.</div>`;curId=null;return}
   let c=Q.q.find(x=>x.id===curId);if(!c){c=Q.q[0];flipped=false}
   if(!c){curId=null;const nx=cards.filter(x=>x.reps>0||x.learning).map(x=>String(x.due)).filter(d=>d>t).sort()[0];
-    box.innerHTML=`<div class="done-box"><b>Đã ôn xong hôm nay</b>${nx?'Lượt ôn tiếp theo: '+esc(nx.split('-').reverse().join('/')):''}${Q.nw.length===0&&cards.some(x=>!x.reps&&!x.learning)?'<br>Còn thẻ mới chưa học — tăng “Số thẻ mới mỗi ngày” nếu muốn học thêm.':''}</div>`;return}
+    box.innerHTML=`<div class="done-box"><b>Xong ${doneToday()} câu hôm nay</b>${nx?'Lượt ôn tiếp theo: '+esc(nx.split('-').reverse().join('/')):''}${Q.nw.length===0&&cards.some(x=>!x.reps&&!x.learning)?'<br>Mai có câu mới. Muốn làm thêm hôm nay thì tăng “Số câu mỗi ngày”.':''}</div>`;return}
   curId=c.id;
   const kind=c.learning?'Đang học lại':!c.reps?'Thẻ mới':'Ôn tập';
   box.innerHTML=`<div class="qinfo">Mới ${Q.nw.length} · Học lại ${Q.lrn.length} · Đến hạn ${Q.rev.length}</div>
   <div class="fc"><div class="fcm">${CAT[c.cat]?`<span class="cat c-${esc(c.cat)}">${CAT[c.cat]}</span>`:''}<span>${esc(c.topic||'')}</span><span style="margin-left:auto">${kind}</span></div>
-  <div class="q">${esc(c.front)}</div>${flipped?`<hr><div class="a">${esc(c.back)}</div>`:''}</div>
+  <div class="q">${esc(c.front)}</div>${flipped?`<hr><div class="a">${esc(c.back)}</div>${srcBox(c)}`:''}</div>
   ${flipped?`<div class="grades">${['Lại','Khó','Tốt','Dễ'].map((l,g)=>`<button class="g${g}" data-g="${g}">${l}<small>${fmtIv(nextIv(c,g))}</small></button>`).join('')}</div>`
   :`<button class="btn flip" data-flip="1">Hiện đáp án</button>`}
   <p class="hint" style="text-align:center"><a href="#on-tap" data-editc="${esc(c.id)}" style="color:var(--mut)">Sửa thẻ này</a></p>`;
@@ -533,7 +548,7 @@ function renderReview(){
 async function grade(g){
   const c=cards.find(x=>x.id===curId);if(!c||!flipped)return;
   const t=todayS(),e=c.ease||2.5,iv=nextIv(c,g),now=new Date().toISOString();
-  const o={lastReviewed:now,firstSeen:c.firstSeen||t,interval:iv,due:ymd(addDays(parse(t),iv))};
+  const o={lastReviewed:now,revDay:t,firstSeen:c.firstSeen||t,interval:iv,due:ymd(addDays(parse(t),iv))};
   if(g===0)Object.assign(o,{ease:Math.max(1.3,e-.2),learning:true,lapses:(c.lapses||0)+(c.reps>0&&!c.learning?1:0)});
   else Object.assign(o,{ease:Math.max(1.3,e+(g===1?-.15:g===3?.15:0)),learning:false,reps:(c.reps||0)+1});
   flipped=false;curId=null;bumpLog(g>=1);
@@ -654,7 +669,7 @@ $('#tF').onchange=e=>{topF=e.target.value;curId=null;flipped=false;renderReview(
 $('#toggleList').onclick=()=>{const m=$('#cardMgr');m.hidden=!m.hidden;$('#toggleList').textContent=m.hidden?'Quản lý thẻ':'Ẩn danh sách';renderCardList()};
 $('#newCard').onclick=()=>cardSheet(null,{cat:catF||'chan-doan',topic:topF});
 $('#cq').oninput=renderCardList;
-$('#newLim').value=newLim();$('#newLim').onchange=e=>{const n=Math.max(0,Math.min(300,parseInt(e.target.value,10)||0));e.target.value=n;ls.set('rhmNewLim',String(n));curId=null;renderReview()};
+$('#newLim').value=newLim();$('#newLim').onchange=e=>{const n=Math.max(1,Math.min(300,parseInt(e.target.value,10)||20));e.target.value=n;ls.set('rhmDayLim',String(n));curId=null;renderReview()};
 document.addEventListener('keydown',e=>{if($('#v-on-tap').hidden||$('#ovHost').firstChild||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   if(!flipped&&(e.key===' '||e.key==='Enter')&&curId){e.preventDefault();flipped=true;renderReview()}
   else if(flipped&&'1234'.includes(e.key)&&e.key.length===1){grade(+e.key-1)}});
