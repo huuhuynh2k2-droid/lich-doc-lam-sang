@@ -110,7 +110,7 @@ nav.tabs a.on{color:var(--acc)}
 .crow .f{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .lim{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}.lim input{width:90px}
 .tc{display:flex;align-items:center;gap:12px;border-left:4px solid var(--c,var(--line));padding:12px 4px 12px 12px}.tc .tt{flex:1}.tc h3{font-size:16px}.tc .meta{margin-top:1px}.card a.op{flex:none;margin:0;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--soft);text-decoration:none}
-#kChips{display:none}.grp{margin:10px 0 4px}.grp summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-bottom:2px solid var(--c);min-height:44px}.grp summary::-webkit-details-marker{display:none}.grp summary i{width:10px;height:22px;border-radius:3px;background:var(--c)}.grp summary b{flex:1;font-size:17px}.grp summary span{font-size:13px;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 9px}.grp summary::after{content:'▾';color:var(--mut);transition:transform .2s}.grp:not([open]) summary::after{transform:rotate(-90deg)}
+#kChips,#shelf{display:none}.drop{display:none}.grp{margin:10px 0 4px}.grp summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;border-bottom:2px solid var(--c);min-height:44px}.grp summary::-webkit-details-marker{display:none}.grp summary i{width:10px;height:22px;border-radius:3px;background:var(--c)}.grp summary b{flex:1;font-size:17px}.grp summary span{font-size:13px;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 9px}.grp summary::after{content:'▾';color:var(--mut);transition:transform .2s}.grp:not([open]) summary::after{transform:rotate(-90deg)}
 @media(max-width:600px){.day{grid-template-columns:52px minmax(0,1fr);gap:8px}.dl span{font-size:24px}nav.tabs a{font-size:11px}}
 </style>
 </head>
@@ -169,7 +169,7 @@ nav.tabs a.on{color:var(--acc)}
       <input id="pf" type="file" accept="application/pdf,.pdf" multiple hidden>
     </div>
     <div class="jobs" id="jobs"></div>
-    <div class="search"><input id="pq" type="search" placeholder="Tìm tiêu đề, tác giả, tạp chí, từ khoá…"><select id="pst" aria-label="Lọc trạng thái" style="width:auto;flex:none"><option value="">Mọi trạng thái</option><option value="chua">Chưa đọc</option><option value="dang">Đang đọc</option><option value="da">Đã đọc</option></select></div>
+    <div class="search"><input id="pq" type="search" placeholder="Tìm tiêu đề, tác giả, từ khoá…"><label class="btn ghost" for="pf" id="pfBtn" style="display:grid;place-items:center;margin:0;color:var(--ink);font-size:16px;cursor:pointer;flex:none">Tải PDF</label><select id="pst" aria-label="Lọc trạng thái" style="width:auto;flex:none"><option value="">Mọi trạng thái</option><option value="chua">Chưa đọc</option><option value="dang">Đang đọc</option><option value="da">Đã đọc</option></select></div>
     <div class="shelf" id="shelf"></div>
     <div id="paperList"></div>
   </section>
@@ -333,18 +333,15 @@ function renderTopics(){
 const PST={chua:'Chưa đọc',dang:'Đang đọc',da:'Đã đọc'};
 function renderPapers(){
   const q=$('#pq').value.trim().toLowerCase(),st=$('#pst').value;
-  const base=papers.filter(p=>(!st||(p.status||'chua')===st)&&(!q||[p.title,p.authors,p.journal,p.year,p.chuDe,p.tomTat,(p.tuKhoa||[]).join(' '),p.fileName,bmName(p.bm)].join(' ').toLowerCase().includes(q)));
-  const cnt={};base.forEach(p=>{const k=p.bm||'khac';cnt[k]=(cnt[k]||0)+1});
-  if(pFilter&&!cnt[pFilter])pFilter='';
-  $('#shelf').innerHTML=papers.length?`<button data-pb="" class="${pFilter?'':'on'}" style="--c:var(--ink)"><i></i><span>Tất cả</span><b>${base.length}</b></button>`+
-    BM.filter(b=>cnt[b[0]]).map(b=>`<button data-pb="${b[0]}" class="${pFilter===b[0]?'on':''}" style="--c:${b[2]}"><i></i><span>${esc(b[1])}</span><b>${cnt[b[0]]}</b></button>`).join(''):'';
-  const list=base.filter(p=>!pFilter||(p.bm||'khac')===pFilter).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
-  $('#paperList').innerHTML=list.length?list.map(p=>{const u=safeUrl(p.url);const s=p.status||'chua';return `<div class="card pc" data-pid="${esc(p.id)}" style="--c:${bmCol(p.bm)}"><h3>${esc(p.title||p.fileName||'Bài báo')}</h3>
-    <div class="meta">${[p.authors&&String(p.authors).split(/[,;]/)[0]+(String(p.authors).match(/[,;]/)?' et al.':''),p.journal,p.year].filter(Boolean).map(esc).join(' · ')}</div>
-    <div class="tags">${bmChip(p.bm||'khac')}${p.bm2?bmChip(p.bm2):''}${p.loai?`<span class="chip">${esc(p.loai)}</span>`:''}<span class="ps ${s}">${PST[s]}</span></div>
-    ${p.chuDe?`<p class="sum"><b>${esc(p.chuDe)}</b></p>`:''}${p.tomTat?`<p class="sum">${esc(p.tomTat)}</p>`:''}
-    ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Mở PDF gốc ↗</a>`:''}${p.local?`<a href="#bai-bao" data-openpdf="${esc(p.id)}">Mở PDF (máy này) ↗</a>`:''}${p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>`:''}</div>`}).join('')
-    :`<div class="empty">${papers.length?'Không có bài khớp bộ lọc.':'Chưa có bài báo nào. Tải PDF lên ở khung phía trên, hoặc gửi PDF cho Claude trong chat.'}</div>`;
+  const list=papers.filter(p=>(!st||(p.status||'chua')===st)&&(!q||[p.title,p.authors,p.journal,p.year,p.chuDe,p.tomTat,(p.tuKhoa||[]).join(' '),p.fileName,bmName(p.bm)].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  if(!list.length){$('#paperList').innerHTML=`<div class="empty">${papers.length?'Không có bài khớp bộ lọc.':'Chưa có bài báo nào. Tải PDF lên ở khung phía trên, hoặc gửi PDF cho Claude trong chat.'}</div>`;return}
+  const au=p=>p.authors?String(p.authors).split(/[,;]/)[0].trim()+(String(p.authors).match(/[,;]/)?' et al.':''):'';
+  const row=p=>{const u=safeUrl(p.url),s=p.status||'chua';
+    const open=u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:p.local?`<a class="op" href="#bai-bao" data-openpdf="${esc(p.id)}">Mở ↗</a>`:p.doi?`<a class="op" href="https://doi.org/${esc(encodeURI(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>`:'';
+    return `<div class="card tc" data-pid="${esc(p.id)}" style="--c:${bmCol(p.bm)}"><div class="tt"><h3>${esc(p.title||p.fileName||'Bài báo')}</h3><div class="meta">${[au(p),p.year].filter(Boolean).map(esc).join(' · ')}${s!=='chua'?` · <span class="ps ${s}">${PST[s]}</span>`:''}</div></div>${open}</div>`};
+  const groups=[...BM.map(b=>b[0]),''].map(k=>[k,list.filter(p=>(BMK[p.bm]?p.bm:'')===k)]).filter(g=>g[1].length);
+  $('#paperList').innerHTML=groups.map(([k,l])=>`<details class="grp" open style="--c:${k?bmCol(k):'var(--mut)'}"><summary><i></i><b>${esc(k?bmName(k):'Chưa xếp mục')}</b><span>${l.length}</span></summary>${l.map(row).join('')}</details>`).join('');
 }
 
 /* ---- PDF reading + classification ---- */
