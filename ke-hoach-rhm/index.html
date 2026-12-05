@@ -99,6 +99,7 @@ nav.tabs a.on{color:var(--acc)}
 .q{font-size:20px;font-weight:600;line-height:1.35;margin:16px 0 8px;white-space:pre-wrap}
 .fc hr{border:0;border-top:1px dashed var(--line);margin:12px 0;width:100%}
 .a{white-space:pre-wrap;font-size:16px;line-height:1.6}
+.daynote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:1px solid #f3c98b;color:inherit;text-decoration:none}.daynote b{font-size:16px}.daynote span{color:var(--mut);font-size:14px;flex:1;min-width:150px}.daynote i{font-style:normal;font-weight:700;color:var(--acc)}.daynote.ok{background:var(--soft);border-color:var(--line)}@media(prefers-color-scheme:dark){.daynote{background:#3a2a12;border-color:#6b4a1c}}
 .src{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.src>div{flex:1;min-width:0}.src span{display:block;font-size:12px;color:var(--mut)}.src b{display:block;line-height:1.3}.src small{display:block;color:var(--mut);margin-top:2px}.src a.op{flex:none;min-height:42px;display:grid;place-items:center;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ok);white-space:nowrap}
 .qinfo{font-size:13px;color:var(--mut);text-align:center}
 .flip{width:100%;min-height:52px;font-size:17px}
@@ -122,6 +123,7 @@ nav.tabs a.on{color:var(--acc)}
   <div class="prog" id="wkProg"><div class="bar"><i id="barFill" style="width:0"></i></div><span id="progTxt">0/0 đã đọc</span></div>
 </header>
 <main>
+  <a id="dayNote" href="#on-tap" data-v="on-tap" hidden></a>
   <div id="status" class="note" hidden></div>
   <section id="v-tuan"></section>
 
@@ -523,7 +525,12 @@ function srcBox(c){if(!c.src)return'';const[k,id]=String(c.src).split(':');let t
     if(u)open=`<a class="op" href="${esc(u+(c.kw?'#:~:text='+encodeURIComponent(c.kw):''))}" target="_blank" rel="noopener">Mở chuyên đề ↗</a>`;
     else if(tp.local)open=`<a class="op" href="#on-tap" data-openhtml="${esc(tp.id)}">Mở chuyên đề ↗</a>`;}
   return `<div class="src"><div><span>Lật lại xem</span><b>${esc(title)}</b>${pos.length?`<small>${esc(pos.join(' · '))}${c.kw?` — tìm cụm “${esc(c.kw)}”`:''}</small>`:''}</div>${open}</div>`}
-function renderReview(){
+function renderNote(){const el=$('#dayNote');if(!el||!cards.length)return;const t=todayS(),lim=newLim(),d=doneToday(),q=buildQueue('','').q.length,left=Math.min(q,Math.max(0,lim-d)),fresh=cards.filter(c=>String(c.createdAt||'').startsWith(t)&&String(c.id).startsWith('qd-')).length;
+  const onRv=location.hash==='#on-tap';el.hidden=onRv&&!fresh;
+  el.className='daynote'+(left?'':' ok');
+  el.innerHTML=left?`<b>Hôm nay có ${left} câu ôn</b><span>${d?`Đã làm ${d}/${lim}`:'Chưa bắt đầu'}${fresh?` · ${fresh} câu mới vừa được thêm`:''}</span><i>Làm ngay ›</i>`:`<b>Đã xong ${d} câu hôm nay</b><span>${fresh?`${fresh} câu mới đã thêm vào ngân hàng · `:''}Mai làm tiếp</span>`;
+  try{if(navigator.setAppBadge){left?navigator.setAppBadge(left):navigator.clearAppBadge()}}catch(e){}}
+function renderReview(){setTimeout(renderNote,0);
   const t=todayS(),Q=buildQueue(catF,topF),allQ=buildQueue('','').q.length;
   $('#dueBadge').textContent=allQ?' ('+allQ+')':'';
   $('#rvStats').innerHTML=[['due',doneToday()+'/'+newLim(),'Câu hôm nay'],['',Q.rev.length,'Ôn lại'],['',Q.nw.length,'Câu mới'],['',cards.length,'Ngân hàng câu']].map(([k,v,l])=>`<div class="${k}"><b>${v}</b><span>${l}</span></div>`).join('');
@@ -701,7 +708,7 @@ const drop=$('#drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(f.length)handleFiles(f)});
 $('#pgH').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>setTimeout(renderNote,0));window.addEventListener('hashchange',route);
 route();render();
 
 /* ---- sao lưu / khôi phục ---- */
@@ -718,6 +725,7 @@ $('#dataInfo').textContent=D().updated?'Nội dung từ Claude cập nhật: '+S
 sync();
 
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderReview()}});setInterval(()=>{if(!document.hidden)renderNote()},60000);
 </script>
 </body>
 </html>
