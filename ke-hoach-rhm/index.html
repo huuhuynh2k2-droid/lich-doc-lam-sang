@@ -109,6 +109,7 @@ nav.tabs a.on{color:var(--acc)}
 .crow{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .crow .f{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .lim{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px}.lim input{width:90px}
+.tc{display:flex;align-items:center;gap:12px;border-left:4px solid var(--c,var(--line));padding:12px 4px 12px 12px}.tc .tt{flex:1}.tc h3{font-size:16px}.tc .meta{margin-top:1px}.card a.op{flex:none;margin:0;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--soft);text-decoration:none}
 @media(max-width:600px){.day{grid-template-columns:52px minmax(0,1fr);gap:8px}.dl span{font-size:24px}nav.tabs a{font-size:11px}}
 </style>
 </head>
@@ -319,11 +320,7 @@ function renderTopics(){
   const q=$('#q').value.trim().toLowerCase();
   const list=topics.filter(t=>(!kFilter||t.bm===kFilter)&&(!q||[t.title,bmName(t.bm),t.summary,(t.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  $('#topicList').innerHTML=list.length?list.map(t=>{const u=safeUrl(t.link);return `<div class="card" data-tid="${esc(t.id)}"><h3>${esc(t.title)}</h3>
-    <div class="meta">${t.bm?esc(bmName(t.bm))+' · ':''}${t.date?esc(t.date.split('-').reverse().join('/'))+' · ':''}<span class="st ${t.status==='xong'?'xong':'dang'}">${t.status==='xong'?'Đã soạn xong':'Đang soạn'}</span></div>
-    ${t.summary?`<p class="sum">${esc(t.summary)}</p>`:''}
-    ${(t.tags||[]).length?`<div class="tags">${t.tags.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div>`:''}
-    ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Mở bài ↗</a>`:''}${t.local?`<a href="#chuyen-de" data-openhtml="${esc(t.id)}">Mở bài (máy này) ↗</a>`:''}</div>`}).join(''):`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới” hoặc tạo từ một mục trong lịch tuần.'}</div>`;
+  $('#topicList').innerHTML=list.length?list.map(t=>{const u=safeUrl(t.link);return `<div class="card tc" data-tid="${esc(t.id)}" style="--c:${bmCol(t.bm)}"><div class="tt"><h3>${esc(t.title)}</h3>${t.bm?`<div class="meta">${esc(bmName(t.bm))}</div>`:''}</div>${u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:t.local?`<a class="op" href="#chuyen-de" data-openhtml="${esc(t.id)}">Mở ↗</a>`:''}</div>`}).join(''):`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới” hoặc tạo từ một mục trong lịch tuần.'}</div>`;
 }
 
 /* ---- papers view ---- */
