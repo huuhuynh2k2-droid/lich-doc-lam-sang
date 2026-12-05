@@ -99,6 +99,11 @@ nav.tabs a.on{color:var(--acc)}
 .q{font-size:20px;font-weight:600;line-height:1.35;margin:16px 0 8px;white-space:pre-wrap}
 .fc hr{border:0;border-top:1px dashed var(--line);margin:12px 0;width:100%}
 .a{white-space:pre-wrap;font-size:16px;line-height:1.6}
+.pgt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.pgt .dday{margin:0}@media(max-width:640px){.pgt{grid-template-columns:1fr}}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.ck:first-of-type{border-top:0}.ck>i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;border:2px solid var(--line);color:var(--mut)}.ck.ok>i{background:var(--ok);border-color:var(--ok);color:#fff}.ck.no>i{border-color:var(--acc)}.ck b{display:block;font-size:15px}.ck span{font-size:13px;color:var(--mut)}.ck .dlist{margin-top:3px}.ck.na b{color:var(--mut);font-weight:600}
+.wkh{display:flex;align-items:center;gap:8px;margin:6px 0}.wkh b{flex:1;text-align:center}.wkh button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px}.wkh button:disabled{opacity:.3}
+.wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wkd button{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:inherit}.wkd span{font-size:12px;color:var(--mut)}.wkd b{font-size:15px}.wkd .g1{background:color-mix(in srgb,var(--ok) 25%,var(--bg))}.wkd .g2{background:var(--ok);border-color:var(--ok);color:#fff}.wkd .g2 span{color:#fff}.wkd .t{outline:2px solid var(--acc);outline-offset:-2px}.wkd .sel{box-shadow:0 0 0 2px var(--band)}.wkd .fut{opacity:.35}.wkd em{position:absolute;top:2px;right:6px;font-style:normal;font-weight:700;color:var(--acc)}
+#pgW .dday{margin-top:10px}.more summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}.wnote{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:8px}.wnote p{margin:4px 0 0;white-space:pre-wrap;line-height:1.55}
 .daynote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:1px solid #f3c98b;color:inherit;text-decoration:none}.daynote b{font-size:16px}.daynote span{color:var(--mut);font-size:14px;flex:1;min-width:150px}.daynote i{font-style:normal;font-weight:700;color:var(--acc)}.daynote.ok{background:var(--soft);border-color:var(--line)}@media(prefers-color-scheme:dark){.daynote{background:#3a2a12;border-color:#6b4a1c}}
 .src{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.src>div{flex:1;min-width:0}.src span{display:block;font-size:12px;color:var(--mut)}.src b{display:block;line-height:1.3}.src small{display:block;color:var(--mut);margin-top:2px}.src a.op{flex:none;min-height:42px;display:grid;place-items:center;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ok);white-space:nowrap}
 .qinfo{font-size:13px;color:var(--mut);text-align:center}
@@ -199,10 +204,11 @@ nav.tabs a.on{color:var(--acc)}
   @media(max-width:600px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.bmt{font-size:13px}}
   </style>
   <section id="v-tien-bo" hidden>
-    <div class="pk" id="pgK"></div>
-    <h3 class="ph">Hoạt động 5 tuần gần nhất</h3><div class="hdn"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="heat" id="pgH"></div>
-    <p class="hint">Bấm vào một ngày để xem hôm đó đã đọc và tải lên gì.</p>
-    <div class="dday" id="pgD"></div>
+    <div id="pgT" class="pgt"></div>
+    <h3 class="ph">Theo tuần</h3>
+    <div id="pgW"></div>
+    <div id="pgS"></div>
+    <p class="hint">Mỗi ngày có 2 việc chính: ôn đủ câu hỏi và đọc ít nhất một bài báo — app tự tích khi bạn làm xong. Tải bài mới và chuyên đề mới là điểm cộng (dấu + trên lịch tuần). Bài báo tính là "đã đọc" khi bạn mở PDF hoặc chuyển trạng thái sang Đã đọc.</p>
   </section>
 
   <section id="v-nhap" hidden>
@@ -484,7 +490,7 @@ function paperSheet(p){
       const bm=ov.querySelector('#pB').value,bm2=ov.querySelector('#pB2').value;
       const o={bm,bm2:bm2===bm?'':bm2,status:ov.querySelector('#pS').value,year:ov.querySelector('#pY').value.trim(),title:ov.querySelector('#pT').value.trim()||p.title,titleVi:ov.querySelector('#pV').value.trim(),note:ov.querySelector('#pN').value.trim()};
       if(bm!==p.bm||o.bm2!==(p.bm2||''))o.classifiedBy='tay';
-      if(o.status==='da'&&p.status!=='da')logEv('paper',p.id,p.titleVi||p.title||p.fileName);
+      if(o.status==='da'&&p.status!=='da')o.readAt=new Date().toISOString();if(o.status==='da'&&p.status!=='da')logEv('paper',p.id,p.titleVi||p.title||p.fileName);
       await upd('papers',p.id,o);closeSheet();toast('Đã lưu');
     };
     ov.querySelector('#pCal').onclick=async()=>{await addDoc('items',{date:todayS(),title:'Đọc bài: '+(p.chuDe||p.title||p.fileName),note:p.title&&p.chuDe?p.title:'',bm:p.bm||'',paperId:p.id,done:false,createdAt:new Date().toISOString()});await upd('papers',p.id,{status:(p.status==='da'?'da':'dang')});closeSheet();toast('Đã thêm vào lịch hôm nay')};
@@ -558,7 +564,7 @@ async function grade(g){
   const o={lastReviewed:now,revDay:t,firstSeen:c.firstSeen||t,interval:iv,due:ymd(addDays(parse(t),iv))};
   if(g===0)Object.assign(o,{ease:Math.max(1.3,e-.2),learning:true,lapses:(c.lapses||0)+(c.reps>0&&!c.learning?1:0)});
   else Object.assign(o,{ease:Math.max(1.3,e+(g===1?-.15:g===3?.15:0)),learning:false,reps:(c.reps||0)+1});
-  flipped=false;curId=null;bumpLog(g>=1);
+  flipped=false;curId=null;bumpLog(g>=1,c.revDay!==t);
   await upd('cards',c.id,o);renderReview();renderProgress();
 }
 function renderCardList(){
@@ -587,58 +593,49 @@ function cardSheet(c,pre){
 }
 
 /* ---- tiến bộ ---- */
-let selDay='';
-function bumpLog(ok){const d=todayS(),c=revLog()[d]||{};putLog(d,Object.assign({},c,{n:(c.n||0)+1,ok:(c.ok||0)+(ok?1:0)}))}
+let selDay='',wkOff=0,weekNotes={};
+function bumpLog(ok,first){const d=todayS(),c=revLog()[d]||{};putLog(d,Object.assign({},c,{n:(c.n||0)+1,ok:(c.ok||0)+(ok?1:0),q:(c.q||0)+(first?1:0),g:newLim()}))}
 function logEv(t,id,title){const d=todayS(),c=revLog()[d]||{},ev=(c.ev||[]).slice();if(ev.some(e=>e.t===t&&e.id===id))return;ev.push({t,id,title:String(title||'').slice(0,200),at:new Date().toISOString()});putLog(d,Object.assign({},c,{ev}));renderProgress()}
 const locDay=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':ymd(d)};
+const pTitle=p=>p?(p.titleVi||p.title||p.fileName||''):'';
 function dayInfo(d){
-  const v=revLog()[d]||{},ev=v.ev||[];
-  return{rev:v.n||0,ok:v.ok||0,
-    done:items.filter(x=>x.done&&locDay(x.doneAt)===d),
-    topicRead:ev.filter(e=>e.t==='topic'),paperRead:ev.filter(e=>e.t==='paper'),
-    paperUp:papers.filter(p=>locDay(p.createdAt)===d),topicUp:topics.filter(x=>locDay(x.createdAt)===d)}}
-const dayScore=i=>i.rev+2*(i.done.length+i.topicRead.length+i.paperRead.length)+3*(i.paperUp.length+i.topicUp.length);
+  const v=revLog()[d]||{},ev=v.ev||[],t=todayS();
+  const q=d===t?Math.max(v.q||0,doneToday()):(v.q||0),goal=d===t?newLim():(v.g||20);
+  const left=d===t?buildQueue('','').q.length:1;
+  const read=new Map();ev.filter(e=>e.t==='paper').forEach(e=>{const p=papers.find(x=>x.id===e.id);read.set(e.id,p?pTitle(p):e.title)});
+  papers.filter(p=>p.status==='da'&&locDay(p.readAt)===d).forEach(p=>read.set(p.id,pTitle(p)));
+  return{q,goal,revOk:q>=goal||(d===t&&q>0&&left===0),rev:v.n||0,ok:v.ok||0,
+    paperRead:[...read.values()],paperUp:papers.filter(p=>locDay(p.createdAt)===d).map(pTitle),
+    topicUp:topics.filter(x=>locDay(x.createdAt)===d).map(x=>x.title),topicRead:ev.filter(e=>e.t==='topic').map(e=>e.title)}}
+const dayDone=i=>(i.revOk?1:0)+(i.paperRead.length?1:0);
+function checklist(d,title){const f=dayInfo(d),li=a=>{if(!a.length)return'';const L=x=>`<ul class="dlist">${x.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`;return a.length<=3?L(a):L(a.slice(0,3))+`<details class="more"><summary>Xem thêm ${a.length-3}</summary>${L(a.slice(3))}</details>`};
+  const row=(ok,core,label,sub,list)=>`<div class="ck ${ok?'ok':core?'no':'na'}"><i>${ok?'✓':core?'':'–'}</i><div><b>${label}</b>${sub?`<span>${sub}</span>`:''}${li(list||[])}</div></div>`;
+  return `<div class="dday"><h4>${title}</h4>
+  ${row(f.revOk,1,'Ôn câu hỏi',`${f.q}/${f.goal} câu${f.rev?` · nhớ ${f.ok}/${f.rev} lượt`:''}`)}
+  ${row(f.paperRead.length,1,'Đọc bài báo',f.paperRead.length?f.paperRead.length+' bài':'Chưa đọc bài nào',f.paperRead)}
+  ${row(f.paperUp.length,0,'Tải bài báo mới',f.paperUp.length?f.paperUp.length+' bài':'Không có',f.paperUp)}
+  ${row(f.topicUp.length,0,'Chuyên đề mới',f.topicUp.length?f.topicUp.length+' chuyên đề':'Không có',f.topicUp)}</div>`}
+function weekStats(ws){const days=[...Array(7)].map((_,i)=>ymd(addDays(ws,i))).filter(d=>d<=todayS());let o={q:0,rev:0,ok:0,read:0,up:0,tp:0,full:0,days:days.length,upList:[],tpList:[]};
+  days.forEach(d=>{const f=dayInfo(d);o.q+=f.q;o.rev+=f.rev;o.ok+=f.ok;o.read+=f.paperRead.length;o.up+=f.paperUp.length;o.tp+=f.topicUp.length;o.upList.push(...f.paperUp);o.tpList.push(...f.topicUp);if(f.revOk)o.full++});return o}
 function renderProgress(){
-  if(!$('#pgK'))return;
-  const t=todayS(),log=revLog(),day=d=>ymd(d);if(!selDay)selDay=t;
-  const info={},sc=d=>{if(!(d in info))info[d]=dayInfo(d);return dayScore(info[d])};
-  let streak=0,d0=parse(t);if(!sc(t))d0=addDays(d0,-1);for(let d=d0;sc(day(d));d=addDays(d,-1))streak++;
-  const ws=monday(new Date()),wd=[...Array(7)].map((_,i)=>day(addDays(ws,i))),wk=items.filter(x=>wd.includes(x.date)),wkd=wk.filter(x=>x.done).length;
-  let r7=0,n30=0,ok30=0,tr7=0,tu7=0,pr7=0,pu7=0;
-  for(let i=0;i<30;i++){const d=day(addDays(parse(t),-i)),v=log[d];if(v){n30+=v.n||0;ok30+=v.ok||0}
-    if(i<7){sc(d);const f=info[d];r7+=f.rev;tr7+=f.topicRead.length;tu7+=f.topicUp.length;pr7+=f.paperRead.length;pu7+=f.paperUp.length}}
-  $('#pgK').innerHTML=[[streak?'hot':'',streak,'Chuỗi ngày học',streak?'ngày liên tiếp':'Hôm nay học để bắt đầu'],
-    ['',wkd+'/'+wk.length,'Đã đọc tuần này',wk.length?Math.round(wkd/wk.length*100)+'% kế hoạch':'chưa lên lịch'],
-    ['',tr7,'Chuyên đề đã mở','7 ngày qua'],
-    ['',pr7,'Bài báo đã đọc','7 ngày qua'+(pu7?' · +'+pu7+' tải lên':'')]]
-    .map(([c,v,l,s])=>`<div class="${c}"><b>${esc(v)}</b><span>${esc(l)}</span>${s?`<small>${esc(s)}</small>`:''}</div>`).join('');
-  ($('#pgW')||{}).innerHTML=[...Array(8)].map((_,k)=>{const m=addDays(ws,-7*(7-k)),dd=[...Array(7)].map((_,i)=>day(addDays(m,i))),l=items.filter(x=>dd.includes(x.date)),dn=l.filter(x=>x.done).length,pc=l.length?Math.round(dn/l.length*100):0;
-    return `<div class="wrow ${k===7?'cur':''}"><span class="wl">T${isoWeek(m)} · ${pad(m.getDate())}/${pad(m.getMonth()+1)}</span><span class="wb"><i style="width:${pc}%"></i></span><span class="wn">${l.length?dn+'/'+l.length:'–'}</span></div>`}).join('');
-  const hs=addDays(ws,-28);$('#pgH').innerHTML=[...Array(35)].map((_,i)=>{const d=day(addDays(hs,i)),fut=d>t,v=fut?0:sc(d),lv=fut?'':v>=20?'l3':v>=8?'l2':v>0?'l1':'';
-    return `<button type="button" class="${lv} ${d===t?'t':''} ${d===selDay?'sel':''}" data-day="${d}" ${fut?'disabled':''} aria-label="${esc(d.split('-').reverse().join('/'))}: ${v} hoạt động"></button>`}).join('');
-  sc(selDay);const f=info[selDay],dl=parse(selDay);
-  const li=(arr,fn)=>arr.length?`<ul class="dlist">${arr.map(x=>`<li>${esc(fn(x))}</li>`).join('')}</ul>`:'';
-  const blocks=[
-    ['Đọc theo lịch',f.done,x=>x.title],['Chuyên đề đã mở',f.topicRead,x=>x.title],['Bài báo đã đọc',f.paperRead,x=>x.title],
-    ['Bài báo tải lên',f.paperUp,x=>x.titleVi||x.title||x.fileName],['Chuyên đề thêm mới',f.topicUp,x=>x.title]].filter(b=>b[1].length);
-  $('#pgD').innerHTML=`<h4>${selDay===t?'Hôm nay':DN[(dl.getDay()+6)%7]} · ${pad(dl.getDate())}/${pad(dl.getMonth()+1)}/${dl.getFullYear()}</h4>`+
-    (f.rev?`<p class="dk">Ôn thẻ: <b>${f.rev}</b> lượt, nhớ ${f.ok}/${f.rev}</p>`:'')+
-    blocks.map(([h,a,fn])=>`<p class="dk">${h} (${a.length})</p>${li(a,fn)}`).join('')+
-    (!f.rev&&!blocks.length?'<p class="empty">Không có hoạt động nào được ghi lại.</p>':'');
-  const cnt={moi:0,hoc:0,nho:0,thuoc:0};cards.forEach(c=>{if(!c.reps&&!c.learning)cnt.moi++;else if(c.learning)cnt.hoc++;else if((c.interval||0)>=21)cnt.thuoc++;else cnt.nho++});
-  const CC=[['moi','Mới','var(--line)'],['hoc','Đang học lại','var(--acc)'],['nho','Đang nhớ (< 21 ngày)','var(--xt)'],['thuoc','Thuộc (≥ 21 ngày)','var(--ok)']],tot=cards.length;
-  ($('#pgC')||{}).innerHTML=tot?`<div class="stk">${CC.map(([k,,c])=>cnt[k]?`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`:'').join('')}</div><div class="lg">${CC.map(([k,l,c])=>`<span style="--c:${c}">${l}: <b>${cnt[k]}</b></span>`).join('')}</div>`:'<div class="empty">Chưa có thẻ nào. Gửi danh sách vấn đề cho Claude để tạo thẻ.</div>';
-  const keys=BM.map(b=>b[0]).filter(k=>topics.some(x=>x.bm===k)||items.some(x=>x.bm===k)||cards.some(x=>x.bm===k)||papers.some(x=>x.bm===k));
-  const opened=new Set(Object.values(log).flatMap(v=>(v&&v.ev||[]).filter(e=>e.t==='topic').map(e=>e.id)));
-  const fr=(a,b)=>b?`${a}/${b}`:'–';
-  ($('#pgB')||{}).innerHTML=keys.length?`<table class="bmt"><thead><tr><th>Bộ môn</th><th>Chuyên đề đã mở</th><th>Bài báo đã đọc</th><th>Lịch đã đọc</th><th>Thẻ thuộc</th></tr></thead><tbody>${keys.map(k=>{const tp=topics.filter(x=>x.bm===k),it=items.filter(x=>x.bm===k),cd=cards.filter(x=>x.bm===k),pp=papers.filter(x=>x.bm===k);
-    return `<tr style="--c:${bmCol(k)}"><td><i></i>${esc(bmName(k))}</td><td>${fr(tp.filter(x=>opened.has(x.id)).length,tp.length)}</td><td>${fr(pp.filter(x=>x.status==='da').length,pp.length)}</td><td>${fr(it.filter(x=>x.done).length,it.length)}</td><td>${fr(cd.filter(x=>x.reps&&!x.learning&&(x.interval||0)>=21).length,cd.length)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa có dữ liệu theo bộ môn.</div>';
-  const first=Object.keys(log).sort()[0];($('#pgNote')||{}).textContent='Việc mở chuyên đề, đọc bài báo và ôn thẻ được ghi nhận từ '+(first?first.split('-').reverse().join('/'):'hôm nay')+'. "Bài báo đã đọc" tính khi bạn mở PDF hoặc chuyển trạng thái sang Đã đọc. "Thuộc" là thẻ có khoảng ôn từ 21 ngày trở lên.';
+  if(!$('#pgT'))return;
+  const t=todayS(),y=ymd(addDays(parse(t),-1)),fmt=d=>{const x=parse(d);return `${DN[(x.getDay()+6)%7]} · ${pad(x.getDate())}/${pad(x.getMonth()+1)}`};
+  $('#pgT').innerHTML=checklist(t,'Hôm nay · '+fmt(t))+checklist(y,'Hôm qua · '+fmt(y));
+  const ws=addDays(monday(new Date()),7*wkOff),we=addDays(ws,6),days=[...Array(7)].map((_,i)=>ymd(addDays(ws,i)));
+  if(!selDay||!days.includes(selDay))selDay=days.includes(t)?t:days[6];
+  $('#pgW').innerHTML=`<div class="wkh"><button type="button" data-wk="-1" aria-label="Tuần trước">‹</button><b>Tuần ${isoWeek(ws)} · ${pad(ws.getDate())}/${pad(ws.getMonth()+1)}–${pad(we.getDate())}/${pad(we.getMonth()+1)}</b><button type="button" data-wk="1" ${wkOff>=0?'disabled':''} aria-label="Tuần sau">›</button></div>
+  <div class="wkd">${days.map((d,i)=>{const fut=d>t,f=fut?null:dayInfo(d),n=f?dayDone(f):0,x=f&&(f.paperUp.length||f.topicUp.length);
+    return `<button type="button" data-day="${d}" class="${fut?'fut':n===2?'g2':n===1?'g1':''} ${d===selDay?'sel':''} ${d===t?'t':''}" ${fut?'disabled':''}><span>${['T2','T3','T4','T5','T6','T7','CN'][i]}</span><b>${fut?'':n===2?'✓':n+'/2'}</b>${x?'<em>+</em>':''}</button>`}).join('')}</div>
+  ${selDay!==t&&selDay!==y?checklist(selDay,fmt(selDay)):''}`;
+  const s=weekStats(ws),k=String(ws.getFullYear())+'-W'+pad(isoWeek(ws)),note=weekNotes[k];
+  $('#pgS').innerHTML=`<div class="pk">${[[s.full+'/'+s.days,'Ngày ôn đủ câu'],[s.q,'Câu đã làm',s.rev?`nhớ ${Math.round(s.ok/s.rev*100)}%`:''],[s.read,'Bài báo đã đọc'],[s.up+s.tp,'Tài liệu mới',`${s.up} bài · ${s.tp} chuyên đề`]].map(([v,l,sm])=>`<div><b>${esc(v)}</b><span>${l}</span>${sm?`<small>${esc(sm)}</small>`:''}</div>`).join('')}</div>
+  ${note&&note.text?`<div class="wnote"><b>Claude tổng kết tuần</b><p>${esc(note.text)}</p></div>`:''}`;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a.op,[data-openpdf],[data-openhtml],[data-logp]');if(!a)return;
   const tr=a.closest('[data-tid]'),pr=a.closest('[data-pid]');
-  if(a.dataset.openhtml||tr){const t=topics.find(x=>x.id===(a.dataset.openhtml||tr.dataset.tid));if(t)logEv('topic',t.id,t.title);return}
-  const id=a.dataset.openpdf||a.dataset.logp||(pr&&pr.dataset.pid),p=papers.find(x=>x.id===id);if(p)logEv('paper',p.id,p.titleVi||p.title||p.fileName)},true);
+  if(a.dataset.openhtml||(tr&&!a.dataset.logp&&!a.dataset.openpdf)){const t=topics.find(x=>x.id===(a.dataset.openhtml||tr.dataset.tid));if(t)logEv('topic',t.id,t.title);return}
+  const id=a.dataset.openpdf||a.dataset.logp||(pr&&pr.dataset.pid),p=papers.find(x=>x.id===id);if(p)logEv('paper',p.id,pTitle(p))},true);
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wk]');if(w){wkOff=Math.min(0,wkOff+(+w.dataset.wk));selDay='';renderProgress()}});
 
 /* ---- routing & events ---- */
 const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo','nhap'];
@@ -707,7 +704,7 @@ const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(f.length)handleFiles(f)});
-$('#pgH').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
+$('#pgW').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;selDay=b.dataset.day;renderProgress()});
 window.addEventListener('hashchange',()=>setTimeout(renderNote,0));window.addEventListener('hashchange',route);
 route();render();
 
