@@ -197,7 +197,7 @@ nav.tabs a.on{color:var(--acc)}
   <a href="#nhap" data-v="nhap"><b>＋</b>Nhập</a>
 </nav>
 <div id="ovHost"></div>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const $=s=>document.querySelector(s);
