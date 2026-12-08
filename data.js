@@ -8,7 +8,7 @@ window.DATA = {
 
   // classes = mục Lớp học (ghi chép theo lớp). count = số file trong lop-hoc/<lớp>/files.js
   classes: [
-    { id: "sinh-ly", title: "Lớp Sinh lý", link: "lop-hoc/sinh-ly/", count: 0, updated: "2026-12-08",
+    { id: "sinh-ly", title: "Lớp Sinh lý", link: "lop-hoc/sinh-ly/?v=2", count: 0, updated: "2026-12-08",
       summary: "Viết ghi chép lớp Sinh lý ngay trong trang, tải về thành file Word (.docx) khi cần." }
   ],
 
