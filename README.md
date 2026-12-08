@@ -25,3 +25,11 @@ App riêng cho Răng Hàm Mặt: Lịch tuần, Ôn tập, Chuyên đề, **Bài
 - `ke-hoach-rhm/data.js`: nội dung Claude soạn (mục lịch, chuyên đề, thẻ, bài báo kèm tóm tắt tiếng Việt và mã bộ môn).
 - `ke-hoach-rhm/papers/`: PDF bài báo Claude đưa lên (mọi máy đều mở được).
 - PDF tự tải lên trong app lưu ở IndexedDB của máy đó, được xếp bộ môn theo từ khoá.
+
+## Lớp học (thư mục `lop-hoc/`)
+
+Tab **Lớp học** trong app liệt kê các lớp khai báo ở `classes` trong `data.js`. Mỗi lớp là một thư mục, ví dụ `lop-hoc/sinh-ly/`:
+
+- `files/`: các file ghi chép `.docx`.
+- `files.js`: danh sách file (tên bài, ngày) — thêm một dòng cho mỗi file mới và tăng `count` của lớp trong `data.js`.
+- `index.html`: trang danh sách, đọc `.docx` ngay trên trình duyệt hoặc tải về.

@@ -4,7 +4,13 @@
 // cards  = flashcard (cat: "chan-doan" | "bien-chung" | "xu-tri"); tiến độ ôn lưu trong trình duyệt, không ghi ở đây
 // Giữ nguyên id cũ khi sửa nội dung để không mất tiến độ ôn.
 window.DATA = {
-  updated: "2026-12-05",
+  updated: "2026-12-08",
+
+  // classes = mục Lớp học (ghi chép theo lớp). count = số file trong lop-hoc/<lớp>/files.js
+  classes: [
+    { id: "sinh-ly", title: "Lớp Sinh lý", link: "lop-hoc/sinh-ly/", count: 0, updated: "2026-12-08",
+      summary: "Ghi chép lớp Sinh lý — các file Word (.docx), đọc ngay trên điện thoại hoặc tải về." }
+  ],
 
   items: [
     { id: "2026-11-26-co-giat", date: "2026-11-26", title: "Co giật – cơn động kinh: xử trí", khoa: "Thần kinh", topicId: "co-giat-dong-kinh", createdAt: "2026-11-26T03:30:00Z",

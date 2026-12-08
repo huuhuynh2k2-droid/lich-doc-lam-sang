@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4f57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<title>Lớp Sinh lý – Ghi chép</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--ink:light-dark(#13212a,#e4ecef);--mut:light-dark(#5d6c75,#93a3ab);--line:light-dark(#e3e9ec,#22313a);--soft:light-dark(#f3f6f7,#152028);--band:light-dark(#0f4f57,#0b3a40);--bandink:#eaf5f6;--acc:#d9412f;--ok:light-dark(#0f6b5f,#4fc2ad)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:var(--bandink);padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+.back{color:inherit;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px;display:inline-flex;align-items:center;flex:none;background:none}
+h1{font-size:20px;line-height:1.2;margin:0;font-weight:700;flex:1}
+main{max-width:900px;margin:0 auto;padding:8px max(4vw,12px) 40px}
+input[type=search]{font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;margin:14px 0 4px}
+.cnt{font-size:13px;color:var(--mut);margin:6px 2px}
+.f{border-bottom:1px solid var(--line);padding:14px 4px}
+.f h2{margin:0;font-size:17px;line-height:1.3}
+.meta{font-size:13px;color:var(--mut);margin-top:3px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.btn{min-height:44px;border-radius:10px;border:0;padding:0 16px;background:var(--band);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.empty{color:var(--mut);font-size:15px;padding:24px 4px}
+#doc{font-size:16.5px;line-height:1.7;padding-top:8px;overflow-wrap:anywhere}
+#doc h1,#doc h2,#doc h3{line-height:1.3;margin:1.3em 0 .4em}
+#doc h1{font-size:22px}#doc h2{font-size:19px}#doc h3{font-size:17px}
+#doc img{max-width:100%;height:auto}
+#doc table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto}
+#doc td,#doc th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.note{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="hrow"><a class="back" id="back" href="../../#lop-hoc">‹ Lớp học</a><h1 id="ttl">Lớp Sinh lý</h1></div></header>
+<main>
+  <div id="listView">
+    <input id="q" type="search" placeholder="Tìm bài ghi chép…" aria-label="Tìm bài ghi chép">
+    <div class="cnt" id="cnt"></div>
+    <div id="list"></div>
+  </div>
+  <div id="readView" hidden>
+    <div class="acts"><a class="btn ghost" id="dl" download>Tải file .docx</a></div>
+    <div id="msg" class="note" hidden></div>
+    <article id="doc"></article>
+  </div>
+</main>
+<script src="files.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FILES=(window.FILES||[]).filter(f=>f&&/^[^\/\\]+\.docx$/i.test(f.file||''));
+const url=f=>'files/'+encodeURIComponent(f.file);
+const dmy=d=>d?String(d).split('-').reverse().join('/'):'';
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase();
+  const l=FILES.filter(f=>!q||[f.title,f.file,f.note].join(' ').toLowerCase().includes(q));
+  $('#cnt').textContent=FILES.length?l.length+' / '+FILES.length+' file':'';
+  $('#list').innerHTML=l.length?l.map(f=>`<div class="f"><h2>${esc(f.title||f.file)}</h2>
+    <div class="meta">${[dmy(f.date),f.note].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="acts"><a class="btn" href="#doc=${encodeURIComponent(f.file)}">Đọc</a><a class="btn ghost" href="${esc(url(f))}" download>Tải .docx</a></div></div>`).join('')
+    :`<div class="empty">${FILES.length?'Không có bài khớp.':'Chưa có file ghi chép nào. Gửi file .docx cho Claude trong khung chat để đưa lên đây.'}</div>`;
+}
+let mammothP=null;
+const loadMammoth=()=>mammothP||(mammothP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';s.onload=ok;s.onerror=()=>{mammothP=null;no(new Error('cdn'))};document.head.appendChild(s)}));
+function clean(html){const d=new DOMParser().parseFromString(html,'text/html');
+  d.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(n=>n.remove());
+  d.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{const v=a.value.trim().toLowerCase();
+    if(/^on/i.test(a.name)||((a.name==='href'||a.name==='src')&&!/^(https?:|mailto:|#|data:image\/)/.test(v)))n.removeAttribute(a.name)}));
+  return d.body.innerHTML}
+async function openDoc(name){
+  const f=FILES.find(x=>x.file===name);if(!f){location.hash='';return}
+  $('#listView').hidden=true;$('#readView').hidden=false;$('#ttl').textContent=f.title||f.file;
+  $('#back').textContent='‹ Danh sách';$('#back').href='#';$('#dl').href=url(f);
+  $('#doc').innerHTML='';const m=$('#msg');m.hidden=false;m.textContent='Đang mở file…';scrollTo(0,0);
+  try{await loadMammoth();const r=await fetch(url(f));if(!r.ok)throw new Error('http');
+    const out=await mammoth.convertToHtml({arrayBuffer:await r.arrayBuffer()});
+    if(location.hash!=='#doc='+encodeURIComponent(name))return;
+    $('#doc').innerHTML=clean(out.value);m.hidden=true}
+  catch(e){m.textContent='Không mở được trên trình duyệt — hãy bấm “Tải file .docx” để mở bằng Word.'}
+}
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('doc=')){openDoc(h.slice(4));return}
+  $('#listView').hidden=false;$('#readView').hidden=true;$('#ttl').textContent='Lớp Sinh lý';
+  $('#back').textContent='‹ Lớp học';$('#back').href='../../#lop-hoc';renderList()}
+$('#q').addEventListener('input',renderList);addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
