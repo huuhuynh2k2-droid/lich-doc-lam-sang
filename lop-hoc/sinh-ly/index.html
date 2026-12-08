@@ -35,6 +35,16 @@ input[type=search]{font-size:16px;border:1px solid var(--line);background:var(--
 #doc img{max-width:100%;height:auto}
 #doc table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto}
 #doc td,#doc th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.top{display:flex;gap:8px;align-items:center;margin:14px 0 4px}.top input{margin:0}.top .btn{flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ok);background:var(--soft);border-radius:6px;padding:1px 7px;margin-right:6px}
+#nT{font-size:20px;font-weight:700;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;width:100%;padding:12px 2px;min-height:48px}
+.tb{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:64px;background:var(--bg);z-index:4;border-bottom:1px solid var(--line)}
+.tb button{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:0 10px;font-weight:600}
+#ed{min-height:50vh;padding:12px 2px 30vh;font-size:16.5px;line-height:1.7;outline:none;overflow-wrap:anywhere}
+#ed:empty::before{content:"Viết ghi chép ở đây…";color:var(--mut)}
+#ed h2{font-size:19px;line-height:1.3;margin:1.2em 0 .3em}#ed h3{font-size:17px;margin:1em 0 .3em}#ed p{margin:.4em 0}
+.sv{font-size:13px;color:var(--mut);margin-left:auto;align-self:center;flex:none}
+.btn.red{background:none;color:var(--acc);border:1px solid var(--acc)}
 .note{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mut);font-size:14px}
 </style>
 </head>
@@ -42,9 +52,15 @@ input[type=search]{font-size:16px;border:1px solid var(--line);background:var(--
 <header><div class="hrow"><a class="back" id="back" href="../../#lop-hoc">‹ Lớp học</a><h1 id="ttl">Lớp Sinh lý</h1></div></header>
 <main>
   <div id="listView">
-    <input id="q" type="search" placeholder="Tìm bài ghi chép…" aria-label="Tìm bài ghi chép">
+    <div class="top"><input id="q" type="search" placeholder="Tìm bài ghi chép…" aria-label="Tìm bài ghi chép"><button class="btn" id="newNote">+ Ghi chép mới</button></div>
     <div class="cnt" id="cnt"></div>
     <div id="list"></div>
+  </div>
+  <div id="editView" hidden>
+    <input id="nT" placeholder="Tên bài ghi chép" aria-label="Tên bài ghi chép">
+    <div class="tb" id="tb"><button data-c="bold" aria-label="Đậm"><b>B</b></button><button data-c="italic" aria-label="Nghiêng"><i>I</i></button><button data-c="underline" aria-label="Gạch chân"><u>U</u></button><button data-b="h2">Mục lớn</button><button data-b="h3">Mục nhỏ</button><button data-b="p">Chữ thường</button><button data-c="insertUnorderedList">• Gạch đầu dòng</button><button data-c="insertOrderedList">1. Đánh số</button><span class="sv" id="sv"></span></div>
+    <div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung ghi chép"></div>
+    <div class="acts"><button class="btn" id="nDl">Tải file .docx</button><button class="btn red" id="nDel">Xoá ghi chép</button></div>
   </div>
   <div id="readView" hidden>
     <div class="acts"><a class="btn ghost" id="dl" download>Tải file .docx</a></div>
@@ -59,14 +75,72 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const FILES=(window.FILES||[]).filter(f=>f&&/^[^\/\\]+\.docx$/i.test(f.file||''));
 const url=f=>'files/'+encodeURIComponent(f.file);
 const dmy=d=>d?String(d).split('-').reverse().join('/'):'';
+/* ghi chép tạo ngay trên trang: lưu trong trình duyệt của máy này */
+const NK='lop-hoc-sinh-ly-notes-v1';
+let notes=[];try{notes=JSON.parse(localStorage.getItem(NK)||'[]')||[]}catch(e){}
+function saveNotes(){try{localStorage.setItem(NK,JSON.stringify(notes));return true}catch(e){return false}}
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent||''};
 function renderList(){
   const q=$('#q').value.trim().toLowerCase();
+  const ns=notes.filter(n=>!q||(n.title+' '+txt(n.html)).toLowerCase().includes(q)).sort((x,y)=>String(y.updated).localeCompare(String(x.updated)));
   const l=FILES.filter(f=>!q||[f.title,f.file,f.note].join(' ').toLowerCase().includes(q));
-  $('#cnt').textContent=FILES.length?l.length+' / '+FILES.length+' file':'';
-  $('#list').innerHTML=l.length?l.map(f=>`<div class="f"><h2>${esc(f.title||f.file)}</h2>
+  const tot=notes.length+FILES.length;
+  $('#cnt').textContent=tot?(ns.length+l.length)+' / '+tot+' bài':'';
+  const a=ns.map(n=>`<div class="f"><h2>${esc(n.title||'Chưa đặt tên')}</h2>
+    <div class="meta"><span class="tag">Tự viết</span>${esc(dmy(String(n.updated).slice(0,10)))}</div>
+    <div class="acts"><a class="btn" href="#note=${esc(n.id)}">Mở / sửa</a><button class="btn ghost" data-dl="${esc(n.id)}">Tải .docx</button></div></div>`);
+  const b=l.map(f=>`<div class="f"><h2>${esc(f.title||f.file)}</h2>
     <div class="meta">${[dmy(f.date),f.note].filter(Boolean).map(esc).join(' · ')}</div>
-    <div class="acts"><a class="btn" href="#doc=${encodeURIComponent(f.file)}">Đọc</a><a class="btn ghost" href="${esc(url(f))}" download>Tải .docx</a></div></div>`).join('')
-    :`<div class="empty">${FILES.length?'Không có bài khớp.':'Chưa có file ghi chép nào. Gửi file .docx cho Claude trong khung chat để đưa lên đây.'}</div>`;
+    <div class="acts"><a class="btn" href="#doc=${encodeURIComponent(f.file)}">Đọc</a><a class="btn ghost" href="${esc(url(f))}" download>Tải .docx</a></div></div>`);
+  $('#list').innerHTML=a.concat(b).join('')||`<div class="empty">${tot?'Không có bài khớp.':'Chưa có ghi chép nào. Bấm “+ Ghi chép mới” để viết bài đầu tiên.'}</div>`;
+}
+/* ---- soạn ghi chép ---- */
+let cur=null,tmr=null;
+function flush(){if(!cur)return;clearTimeout(tmr);cur.title=$('#nT').value.trim();cur.html=clean($('#ed').innerHTML);cur.updated=new Date().toISOString();
+  $('#sv').textContent=saveNotes()?'Đã lưu':'Không lưu được — tắt chế độ ẩn danh'}
+function dirty(){$('#sv').textContent='Đang lưu…';clearTimeout(tmr);tmr=setTimeout(flush,500)}
+function openNote(id){const n=notes.find(x=>x.id===id);if(!n){location.hash='';return}
+  cur=n;$('#listView').hidden=true;$('#readView').hidden=true;$('#editView').hidden=false;
+  $('#ttl').textContent='Ghi chép';$('#back').textContent='‹ Danh sách';$('#back').href='#';
+  $('#nT').value=n.title||'';$('#ed').innerHTML=clean(n.html||'');$('#sv').textContent='';scrollTo(0,0);if(!n.title)$('#nT').focus()}
+$('#newNote').onclick=()=>{const id='n'+Date.now().toString(36);notes.push({id,title:'',html:'',updated:new Date().toISOString()});saveNotes();location.hash='note='+id};
+$('#nT').addEventListener('input',dirty);$('#ed').addEventListener('input',dirty);
+$('#tb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#ed').focus();
+  if(b.dataset.c)document.execCommand(b.dataset.c);else document.execCommand('formatBlock',false,b.dataset.b);dirty()});
+$('#nDel').onclick=()=>{if(!cur||!confirm('Xoá ghi chép này? Không khôi phục được.'))return;clearTimeout(tmr);notes=notes.filter(x=>x!==cur);cur=null;saveNotes();location.hash=''};
+$('#nDl').onclick=()=>{flush();if(cur)exportDocx(cur)};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b){const n=notes.find(x=>x.id===b.dataset.dl);if(n)exportDocx(n)}});
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+/* ---- xuất .docx ---- */
+let docxP=null;
+const loadDocx=()=>docxP||(docxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='../lib/docx.js';s.onload=ok;s.onerror=()=>{docxP=null;no(new Error('lib'))};document.head.appendChild(s)}));
+function runs(node,f,out){node.childNodes.forEach(c=>{
+  if(c.nodeType===3){if(c.nodeValue)out.push(new docx.TextRun({text:c.nodeValue.replace(/ /g,' '),bold:f.b,italics:f.i,underline:f.u?{}:undefined}))}
+  else if(c.nodeType===1){const t=c.tagName;if(t==='BR'){out.push(new docx.TextRun({break:1}));return}
+    runs(c,{b:f.b||t==='B'||t==='STRONG',i:f.i||t==='I'||t==='EM',u:f.u||t==='U'},out)}});return out}
+const BLOCK=/^(P|DIV|H1|H2|H3|H4|UL|OL|LI|BLOCKQUOTE|TABLE|TR)$/;
+function blocks(node,out,ctx){let inl=[];
+  const push=()=>{if(inl.length){const w=document.createElement('span');inl.forEach(n=>w.appendChild(n.cloneNode(true)));if(w.textContent.trim())out.push(para(w,ctx));inl=[]}};
+  node.childNodes.forEach(c=>{
+    if(c.nodeType===1&&BLOCK.test(c.tagName)){push();const t=c.tagName;
+      if(t==='UL'||t==='OL'){let i=0;[...c.children].forEach(li=>{i++;blocks(li,out,{list:t,n:i})})}
+      else if([...c.children].some(x=>BLOCK.test(x.tagName)))blocks(c,out,t==='LI'?ctx:{});
+      else if(c.textContent.trim())out.push(para(c,t==='LI'?ctx:{h:t}))}
+    else inl.push(c)});push();return out}
+function para(el,ctx){const ch=runs(el,{},[]);const o={children:ch,spacing:{after:120}};
+  if(ctx.h==='H1'||ctx.h==='H2')o.heading=docx.HeadingLevel.HEADING_1;else if(ctx.h==='H3'||ctx.h==='H4')o.heading=docx.HeadingLevel.HEADING_2;
+  if(ctx.list==='UL')o.bullet={level:0};else if(ctx.list==='OL'){ch.unshift(new docx.TextRun(ctx.n+'. '));o.indent={left:360}}
+  return new docx.Paragraph(o)}
+async function exportDocx(n){
+  try{await loadDocx();const body=document.createElement('div');body.innerHTML=clean(n.html||'');
+    const title=n.title||'Ghi chép';
+    const kids=[new docx.Paragraph({text:title,heading:docx.HeadingLevel.TITLE,spacing:{after:240}})].concat(blocks(body,[],{}));
+    const F='Times New Roman',hs=(id,size)=>({id,name:id,basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size,bold:true,color:'000000'},paragraph:{spacing:{before:240,after:120}}});
+    const d=new docx.Document({title,styles:{default:{document:{run:{font:F,size:26}}},paragraphStyles:[hs('Title',36),hs('Heading1',30),hs('Heading2',26)]},sections:[{children:kids}]});
+    const blob=await docx.Packer.toBlob(d);const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=title.replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,80)+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  catch(e){alert('Không tạo được file .docx — thử tải lại trang.')}
 }
 let mammothP=null;
 const loadMammoth=()=>mammothP||(mammothP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';s.onload=ok;s.onerror=()=>{mammothP=null;no(new Error('cdn'))};document.head.appendChild(s)}));
@@ -77,7 +151,7 @@ function clean(html){const d=new DOMParser().parseFromString(html,'text/html');
   return d.body.innerHTML}
 async function openDoc(name){
   const f=FILES.find(x=>x.file===name);if(!f){location.hash='';return}
-  $('#listView').hidden=true;$('#readView').hidden=false;$('#ttl').textContent=f.title||f.file;
+  $('#listView').hidden=true;$('#editView').hidden=true;$('#readView').hidden=false;$('#ttl').textContent=f.title||f.file;
   $('#back').textContent='‹ Danh sách';$('#back').href='#';$('#dl').href=url(f);
   $('#doc').innerHTML='';const m=$('#msg');m.hidden=false;m.textContent='Đang mở file…';scrollTo(0,0);
   try{await loadMammoth();const r=await fetch(url(f));if(!r.ok)throw new Error('http');
@@ -87,8 +161,10 @@ async function openDoc(name){
   catch(e){m.textContent='Không mở được trên trình duyệt — hãy bấm “Tải file .docx” để mở bằng Word.'}
 }
 function route(){const h=decodeURIComponent(location.hash.slice(1));
+  flush();cur=null;
+  if(h.startsWith('note=')){openNote(h.slice(5));return}
   if(h.startsWith('doc=')){openDoc(h.slice(4));return}
-  $('#listView').hidden=false;$('#readView').hidden=true;$('#ttl').textContent='Lớp Sinh lý';
+  $('#listView').hidden=false;$('#readView').hidden=true;$('#editView').hidden=true;$('#ttl').textContent='Lớp Sinh lý';
   $('#back').textContent='‹ Lớp học';$('#back').href='../../#lop-hoc';renderList()}
 $('#q').addEventListener('input',renderList);addEventListener('hashchange',route);route();
 </script>

@@ -9,7 +9,7 @@ window.DATA = {
   // classes = mục Lớp học (ghi chép theo lớp). count = số file trong lop-hoc/<lớp>/files.js
   classes: [
     { id: "sinh-ly", title: "Lớp Sinh lý", link: "lop-hoc/sinh-ly/", count: 0, updated: "2026-12-08",
-      summary: "Ghi chép lớp Sinh lý — các file Word (.docx), đọc ngay trên điện thoại hoặc tải về." }
+      summary: "Viết ghi chép lớp Sinh lý ngay trong trang, tải về thành file Word (.docx) khi cần." }
   ],
 
   items: [

@@ -33,3 +33,4 @@ Tab **Lớp học** trong app liệt kê các lớp khai báo ở `classes` tron
 - `files/`: các file ghi chép `.docx`.
 - `files.js`: danh sách file (tên bài, ngày) — thêm một dòng cho mỗi file mới và tăng `count` của lớp trong `data.js`.
 - `index.html`: trang danh sách, đọc `.docx` ngay trên trình duyệt hoặc tải về.
+- Nút **+ Ghi chép mới** trên trang lớp: viết ghi chép ngay trong trang, lưu trong trình duyệt của máy đó (localStorage), tải về thành `.docx` (thư viện `lop-hoc/lib/docx.js`).

@@ -484,7 +484,6 @@ const views=['tuan','on-tap','tien-do','chuyen-de','lop-hoc','nhap'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tuan';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';document.querySelector('.prog').hidden=v!=='tuan';}
 function renderClasses(){const cl=D().classes||[];
   $('#classList').innerHTML=cl.length?cl.map(c=>`<div class="card"><h3>${esc(c.title)}</h3>
-    <div class="meta">${esc(String(c.count||0))} file${c.updated?' · cập nhật '+esc(c.updated.split('-').reverse().join('/')):''}</div>
     ${c.summary?`<p class="sum">${esc(c.summary)}</p>`:''}
     <a href="${esc(c.link)}">Mở lớp ›</a></div>`).join(''):'<div class="empty">Chưa có lớp nào.</div>';}
 function render(){renderWeek();renderTopics();renderReview();renderCardList();renderStats();renderClasses()}
