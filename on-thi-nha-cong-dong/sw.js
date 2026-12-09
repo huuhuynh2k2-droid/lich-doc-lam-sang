@@ -1,5 +1,5 @@
 // Lưu sẵn app để mở được khi không có mạng; có mạng thì tự cập nhật bản mới. Ảnh slide được lưu dần khi đã xem.
-const C="on-nha-cd-v1";
+const C="on-nha-cd-v2";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","cards.js","img.js","manifest.webmanifest","icon-180.png"])).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
