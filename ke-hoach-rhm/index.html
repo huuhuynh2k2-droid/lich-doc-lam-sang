@@ -134,7 +134,7 @@ nav.tabs a.on{color:var(--acc)}
 </head>
 <body>
 <header>
-  <div class="hrow"><h1>Kế hoạch RHM</h1><button class="today-btn" id="goToday">Tuần này</button></div>
+  <div class="hrow"><h1>Kế hoạch RHM</h1><button class="today-btn" id="goToday" hidden>Tuần này</button></div>
   <div class="wk" id="wkNav"><button id="prev" aria-label="Tuần trước">‹</button><div class="lbl"><b id="wkTitle">Tuần</b><span id="wkRange"></span></div><button id="next" aria-label="Tuần sau">›</button></div>
   <div class="prog" id="wkProg"><div class="bar"><i id="barFill" style="width:0"></i></div><span id="progTxt">0/0 đã đọc</span></div>
 </header>
@@ -240,7 +240,7 @@ nav.tabs a.on{color:var(--acc)}
   </section>
 </main>
 <nav class="tabs" id="tabs">
-  <a href="#tuan" data-v="tuan"><b>▦</b>Lịch tuần</a>
+  
   <a href="#on-tap" data-v="on-tap"><b>↻</b>Ôn tập<span id="dueBadge"></span></a>
   <a href="#chuyen-de" data-v="chuyen-de"><b>❏</b>Chuyên đề</a>
   <a href="#bai-bao" data-v="bai-bao"><b>▤</b>Bài báo</a>
@@ -375,7 +375,7 @@ function renderTopics(){
   const list=topics.filter(t=>(!kFilter||t.bm===kFilter)&&(!q||[t.title,bmName(t.bm),t.summary,(t.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   const card=t=>{const u=safeUrl(t.link);return `<div class="card tc" data-tid="${esc(t.id)}" style="--c:${bmCol(t.bm)}"><div class="tt"><h3>${esc(t.title)}</h3></div>${u?`<a class="op" href="${esc(u)}" target="_blank" rel="noopener">Mở ↗</a>`:t.local?`<a class="op" href="#chuyen-de" data-openhtml="${esc(t.id)}">Mở ↗</a>`:''}</div>`};
-  if(!list.length){$('#topicList').innerHTML=`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới” hoặc tạo từ một mục trong lịch tuần.'}</div>`;return}
+  if(!list.length){$('#topicList').innerHTML=`<div class="empty">${topics.length?'Không có chuyên đề khớp.':'Chưa có chuyên đề nào. Bấm “+ Mới”.'}</div>`;return}
   const groups=[...BM.map(b=>b[0]),''].map(k=>[k,list.filter(t=>(BMK[t.bm]?t.bm:'')===k)]).filter(g=>g[1].length);
   $('#topicList').innerHTML=groups.map(([k,l])=>`<details class="grp" open style="--c:${k?bmCol(k):'var(--mut)'}"><summary><i></i><b>${esc(k?bmName(k):'Chưa xếp mục')}</b><span>${l.length}</span></summary>${l.map(card).join('')}</details>`).join('')
 }
@@ -494,7 +494,7 @@ function paperSheet(p){
   <label for="pV">Tên tiếng Việt</label><input id="pV" value="${esc(p.titleVi||'')}">
   <label for="pT">Tên gốc (tiếng Anh)</label><input id="pT" value="${esc(p.title||'')}">
   <label for="pN">Ghi chú của bạn</label><textarea id="pN" style="min-height:90px" placeholder="Ý áp dụng lâm sàng, câu hỏi cần tra thêm…">${esc(p.note||'')}</textarea>
-  <div class="acts"><button class="btn" id="pSave">Lưu</button><button class="btn ghost" id="pCal">→ Thêm vào lịch hôm nay</button>${!p.local&&!safeUrl(p.url)?'<label class="btn ghost" style="display:grid;place-items:center;flex:1 1 140px;margin:0;color:var(--ink);font-size:16px;cursor:pointer">Gắn PDF từ máy<input id="pAtt" type="file" accept="application/pdf,.pdf" hidden></label>':''}<button class="btn red" id="pDel">Xoá bài</button></div>`,ov=>{
+  <div class="acts"><button class="btn" id="pSave">Lưu</button>${!p.local&&!safeUrl(p.url)?'<label class="btn ghost" style="display:grid;place-items:center;flex:1 1 140px;margin:0;color:var(--ink);font-size:16px;cursor:pointer">Gắn PDF từ máy<input id="pAtt" type="file" accept="application/pdf,.pdf" hidden></label>':''}<button class="btn red" id="pDel">Xoá bài</button></div>`,ov=>{
     const att=ov.querySelector('#pAtt');if(att)att.onchange=async()=>{const f=att.files[0];if(!f)return;try{await pdfPut(p.id,f);await upd('papers',p.id,{local:true});closeSheet();toast('Đã gắn PDF vào bài')}catch(e){toast('Máy không cho lưu tệp')}};
     ov.querySelector('#pSave').onclick=async()=>{
       const bm=ov.querySelector('#pB').value,bm2=ov.querySelector('#pB2').value;
@@ -503,7 +503,7 @@ function paperSheet(p){
       if(o.status==='da'&&p.status!=='da')o.readAt=new Date().toISOString();if(o.status==='da'&&p.status!=='da')logEv('paper',p.id,p.titleVi||p.title||p.fileName);
       await upd('papers',p.id,o);closeSheet();toast('Đã lưu');
     };
-    ov.querySelector('#pCal').onclick=async()=>{await addDoc('items',{date:todayS(),title:'Đọc bài: '+(p.chuDe||p.title||p.fileName),note:p.title&&p.chuDe?p.title:'',bm:p.bm||'',paperId:p.id,done:false,createdAt:new Date().toISOString()});await upd('papers',p.id,{status:(p.status==='da'?'da':'dang')});closeSheet();toast('Đã thêm vào lịch hôm nay')};
+    (ov.querySelector('#pCal')||{}).onclick=async()=>{await addDoc('items',{date:todayS(),title:'Đọc bài: '+(p.chuDe||p.title||p.fileName),note:p.title&&p.chuDe?p.title:'',bm:p.bm||'',paperId:p.id,done:false,createdAt:new Date().toISOString()});await upd('papers',p.id,{status:(p.status==='da'?'da':'dang')});closeSheet();toast('Đã thêm vào lịch hôm nay')};
     ov.querySelectorAll('[data-openpdf]').forEach(x=>x.onclick=e=>{e.preventDefault();openLocal(x.dataset.openpdf)});
     delBtn(ov.querySelector('#pDel'),async()=>{if(p.local)await pdfDel(p.id);await del('papers',p.id)});
   });
@@ -543,7 +543,7 @@ function srcBox(c){if(!c.src)return'';const[k,id]=String(c.src).split(':');let t
     else if(tp.local)open=`<a class="op" href="#on-tap" data-openhtml="${esc(tp.id)}">Mở chuyên đề ↗</a>`;}
   return `<div class="src"><div><span>Lật lại xem</span><b>${esc(title)}</b>${pos.length?`<small>${esc(pos.join(' · '))}${c.kw?` — tìm cụm “${esc(c.kw)}”`:''}</small>`:''}</div>${open}</div>`}
 function renderNote(){const el=$('#dayNote');if(!el||!cards.length)return;const t=todayS(),lim=newLim(),d=doneToday(),q=buildQueue('','').q.length,left=Math.min(q,Math.max(0,lim-d)),fresh=cards.filter(c=>String(c.createdAt||'').startsWith(t)&&String(c.id).startsWith('qd-')).length;
-  const onRv=location.hash==='#on-tap';el.hidden=onRv&&!fresh;
+  const onRv=['','#tuan','#on-tap'].includes(location.hash);el.hidden=onRv&&!fresh;
   el.className='daynote'+(left?'':' ok');
   el.innerHTML=left?`<b>Hôm nay có ${left} câu ôn</b><span>${d?`Đã làm ${d}/${lim}`:'Chưa bắt đầu'}${fresh?` · ${fresh} câu mới vừa được thêm`:''}</span><i>Làm ngay ›</i>`:`<b>Đã xong ${d} câu hôm nay</b><span>${fresh?`${fresh} câu mới đã thêm vào ngân hàng · `:''}Mai làm tiếp</span>`;
   try{if(navigator.setAppBadge){left?navigator.setAppBadge(left):navigator.clearAppBadge()}}catch(e){}}
@@ -671,7 +671,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wk]');if(w
 
 /* ---- routing & events ---- */
 const views=['tuan','on-tap','chuyen-de','bai-bao','tien-bo'];
-function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tuan';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';$('#wkProg').hidden=v!=='tuan';}
+function route(){const h=location.hash.slice(1);const v=views.includes(h)&&h!=='tuan'?h:'on-tap';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#wkNav').hidden=v!=='tuan';$('#wkProg').hidden=v!=='tuan';}
 function render(){renderWeek();renderTopics();renderReview();renderCardList();renderPapers();renderProgress()}
 
 document.addEventListener('click',async e=>{
