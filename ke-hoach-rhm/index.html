@@ -531,7 +531,7 @@ function buildQueue(cf,tf){
   return{rev,nw,lrn,q:[...rev,...nw,...lrn]};
 }
 /* nguồn để lật lại xem */
-function quoteImg(c){if(!c.img||!/^q\/[\w-]+\.jpg$/.test(c.img))return'';return `<figure class="qt"><figcaption>Trích từ bài báo${c.imgPage?' · trang '+esc(c.imgPage):''} — đoạn tô vàng là căn cứ của đáp án</figcaption><img src="${esc(c.img)}" alt="Đoạn trích được tô sáng trong bài báo" loading="lazy"></figure>`}
+function quoteImg(c){if(!c.img||!/^q\/[\w-]+\.jpg$/.test(c.img))return'';return `<figure class="qt"><figcaption>${String(c.src||'').startsWith('topic:')?'Trích từ chuyên đề':'Trích từ bài báo'+(c.imgPage?' · trang '+esc(c.imgPage):'')} — đoạn tô vàng là căn cứ của đáp án</figcaption><img src="${esc(c.img)}" alt="Đoạn trích được tô sáng trong bài báo" loading="lazy"></figure>`}
 function srcBox(c){if(!c.src)return'';const[k,id]=String(c.src).split(':');let title='',open='',pos=[];
   if(c.where)pos.push(c.where);if(c.page)pos.push('trang '+c.page+' (PDF)');
   if(k==='paper'){const p=papers.find(x=>x.id===id);if(!p)return'';title=p.titleVi||p.title||'';const u=safeUrl(p.url);
