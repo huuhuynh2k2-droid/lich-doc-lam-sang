@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi Nha cộng đồng</title>
+<meta name="claude:search" content="Ứng dụng thẻ ghi nhớ ôn thi cuối kì môn Nha cộng đồng, lặp lại ngắt quãng kiểu Anki. Người học lật thẻ, tự chấm Lại, Khó, Tốt, Dễ và xem phần trăm hoàn thành của từng bài. Gồm bốn bài: dự phòng sâu răng, bệnh nha chu, fluor, hôi miệng. Flashcard, spaced repetition, tiến độ học.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ôn Nha CĐ">
+<meta name="theme-color" content="#0b7d70">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Ý tưởng: chồng thẻ ghi nhớ trên bàn học. Một cột 680px, điện thoại là chính; thanh tiến độ là hình duy nhất. */
+:root{color-scheme:light;--bg:#f3f6f5;--card:#ffffff;--ink:#16252a;--mute:#5a6d73;--line:#d9e2e1;--acc:#0b7d70;--acc-ink:#ffffff;--soft:#dcf1ed;--warn:#9a5b00;--warn-soft:#fdf0d6;--bad:#b93a27;--bad-soft:#fbe6e1;
+--f-d:"Lexend","Be Vietnam Pro",system-ui,sans-serif;--f-b:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1416;--card:#152024;--ink:#e5eef0;--mute:#9cb0b6;--line:#26363b;--acc:#4ccdbb;--acc-ink:#06201c;--soft:#143630;--warn:#f0bf63;--warn-soft:#33280e;--bad:#ff8d78;--bad-soft:#3a1c16}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1416;--card:#152024;--ink:#e5eef0;--mute:#9cb0b6;--line:#26363b;--acc:#4ccdbb;--acc-ink:#06201c;--soft:#143630;--warn:#f0bf63;--warn-soft:#33280e;--bad:#ff8d78;--bad-soft:#3a1c16}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.btn:disabled{opacity:.55;cursor:default}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top h1{font:700 clamp(24px,6vw,30px)/1.15 var(--f-d);margin:0;text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.today{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.today .row{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.big{font:700 34px/1 var(--f-d);color:var(--acc)}
+.facts{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.facts b{color:var(--ink)}
+.bar{height:10px;border-radius:6px;background:var(--line);display:flex;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.l{background:var(--warn);opacity:.55}
+.today .btn{width:100%;font-size:17px}
+</style>
+<main class="wrap" id="home">
+  <header class="top">
+    <h1>Ôn thi Nha cộng đồng</h1>
+    <p><span id="total">0</span> thẻ từ 4 bài giảng · <span id="sync">Tiến độ lưu trên máy này</span></p>
+  </header>
+
+  <section class="today" aria-label="Hôm nay">
+    <div class="row">
+      <div><span class="big num" id="pct">0%</span> <span style="color:var(--mute)">hoàn thành cả môn</span></div>
+    </div>
+    <div class="bar" id="allbar" role="img" aria-label="Tiến độ cả môn"><i style="width:0"></i><i class="l" style="width:0"></i></div>
+    <div class="facts">
+      <span><b class="num" id="fDone">0</b> đã hoàn thành</span>
+      <span><b class="num" id="fLearn">0</b> đang học</span>
+      <span><b class="num" id="fNew">0</b> chưa học</span>
+      <span><b class="num" id="fDue">0</b> đến hạn ôn lại</span>
+    </div>
+    <button class="btn pri" id="go">Ôn hôm nay</button>
+  </section>
+
+<style>
+h2.sec{font:700 18px/1.2 var(--f-d);margin:28px 0 10px}
+.lessons{display:grid;gap:10px}
+details.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.lesson>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:8px;border-radius:14px}
+details.lesson>summary::-webkit-details-marker{display:none}
+.lh{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.lh .t{font-weight:700;font-size:16.5px;line-height:1.3}
+.lh .tag{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+.lh .p{font:700 20px/1 var(--f-d);color:var(--acc);flex:none}
+.lm{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.pill{background:var(--warn-soft);color:var(--warn);border-radius:20px;padding:0 8px;font-weight:600}
+.lb{padding:0 16px 14px;display:grid;gap:10px}
+.lb .acts{display:flex;gap:8px;flex-wrap:wrap}
+.lb .acts .btn{flex:1 1 150px}
+details.s{border-top:1px solid var(--line)}
+details.s>summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;min-height:44px;align-items:center}
+details.s>summary span:last-child{color:var(--mute);font-weight:500;flex:none}
+.cl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.cl button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 6px;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.cl button:hover{background:var(--soft)}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--mute);margin-top:5px}
+.dot.l{border-color:var(--warn);background:var(--warn)}
+.dot.d{border-color:var(--acc);background:var(--acc)}
+.cl .ans{margin:0 6px 6px 27px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:14.5px;white-space:pre-line}
+.reset{justify-self:start;font-size:13.5px;color:var(--mute);background:none;border:0;text-decoration:underline;padding:8px 0;min-height:44px}
+.reset.arm{color:var(--bad);font-weight:600}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend .dot{margin:0}
+.set{margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14.5px;color:var(--mute)}
+.set select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+.how{font-size:13.5px;color:var(--mute);margin-top:10px;max-width:62ch}
+</style>
+  <h2 class="sec">Tiến độ từng bài</h2>
+  <div class="lessons" id="lessons"></div>
+  <div class="legend"><span><i class="dot"></i>Chưa học</span><span><i class="dot l"></i>Đang học</span><span><i class="dot d"></i>Hoàn thành</span></div>
+
+  <p class="how">Một thẻ được tính hoàn thành khi anh đã chấm Tốt hoặc Dễ ít nhất một lần. Không giới hạn số thẻ mỗi ngày: phiên ôn gồm mọi thẻ đến hạn và mọi thẻ chưa học, thoát lúc nào cũng được. Thẻ chấm Lại sẽ được hỏi lại ngay trong phiên; các thẻ khác quay lại sau 1, 3 ngày rồi giãn dần. Nút Nghe đọc câu hỏi và đáp án bằng giọng của máy. Tiến độ lưu trên máy này.</p>
+</main>
+
+<style>
+#study{max-width:680px;margin:0 auto;padding:12px 16px 20px;min-height:100%;display:flex;flex-direction:column;gap:12px}
+#study[hidden]{display:none}
+.sb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sb .btn{padding:8px 12px}
+.sb span{color:var(--mute);font-size:14px}
+.fc{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.fc[hidden],.act[hidden]{display:none}
+figure.src{margin:0;display:grid;gap:6px}
+figure.src[hidden]{display:none}
+figure.src figcaption{font-size:12.5px;font-weight:600;color:var(--mute)}
+figure.src img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in}
+.nosrc{font-size:12.5px;color:var(--mute);margin:0}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);overflow:auto;cursor:zoom-out;padding:12px}
+#zoom[hidden]{display:none}
+#zoom img{display:block;width:max(100%,900px);max-width:none;height:auto;margin:0 auto;background:#fff;border-radius:6px}
+#zoom button{position:fixed;top:10px;right:10px;z-index:21}
+.fc .where{margin:0;font-size:13px;font-weight:600;color:var(--acc)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#say{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:40px}
+#say[hidden]{display:none}
+#say.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+#say svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc h2{margin:0;font:600 clamp(18px,4.6vw,21px)/1.4 var(--f-b);text-wrap:pretty}
+.fc .a{border-top:1px dashed var(--line);padding-top:14px;white-space:pre-line;font-size:16px;line-height:1.6}
+.fc .a[hidden]{display:none}
+.act{display:grid;gap:8px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grades[hidden],#show[hidden]{display:none}
+.grades .btn{display:grid;gap:2px;padding:8px 4px;text-align:center}
+.grades small{font-weight:500;font-size:12px;color:var(--mute)}
+.g1{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.g2{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.g3{background:var(--soft);color:var(--acc);border-color:transparent}
+.g4{border-color:var(--acc);color:var(--acc)}
+#show{font-size:17px}
+.hint{font-size:12.5px;color:var(--mute);text-align:center;margin:0}
+@media (hover:none){.hint{display:none}}
+.end{flex:1;display:grid;place-content:center;text-align:center;gap:10px}
+.end[hidden]{display:none}
+.end h2{font:700 26px/1.2 var(--f-d);margin:0}
+.end p{margin:0;color:var(--mute)}
+</style>
+<section id="study" hidden aria-label="Phiên ôn tập">
+  <div class="sb"><button class="btn" id="quit">← Thoát</button><span class="num" id="left"></span></div>
+  <div class="bar"><i id="sprog" style="width:0"></i></div>
+  <article class="fc" id="fc">
+    <div class="fh"><p class="where" id="where"></p><button id="say" hidden aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sayt">Nghe</span></button></div>
+    <h2 id="q"></h2>
+    <div class="a" id="a" hidden></div>
+    <figure class="src" id="src" hidden><figcaption>Slide gốc, phần tô vàng là đáp án · chạm để phóng to</figcaption><img id="simg" alt="Ảnh slide gốc chứa đáp án"></figure>
+    <p class="nosrc" id="nosrc" hidden>Ảnh slide gốc xem ở bản trên Claude.</p>
+  </article>
+  <div class="end" id="end" hidden>
+    <h2>Xong phiên này</h2>
+    <p id="endp"></p>
+    <button class="btn pri" id="back">Về trang chính</button>
+  </div>
+  <div class="act" id="act">
+    <button class="btn pri" id="show">Xem đáp án</button>
+    <div class="grades" id="grades" hidden>
+      <button class="btn g1" data-g="1">Lại<small id="i1"></small></button>
+      <button class="btn g2" data-g="2">Khó<small id="i2"></small></button>
+      <button class="btn g3" data-g="3">Tốt<small id="i3"></small></button>
+      <button class="btn g4" data-g="4">Dễ<small id="i4"></small></button>
+    </div>
+    <p class="hint">Phím cách: xem đáp án · 1 2 3 4: chấm · Esc: thoát</p>
+  </div>
+</section>
+
+<div id="zoom" hidden><button class="btn" id="zclose">Đóng</button><img id="zimg" alt="Ảnh slide gốc phóng to"></div>
+<script src="cards.js"></script>
+<script src="img.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DECK=window.DECK||[];
+const KEY='ncd-on-thi-v1';
+const IMG=window.IMG||{};
+const zoom=src=>{$('zimg').src=src;$('zoom').hidden=false;$('zoom').scrollTo(0,0)};
+const ALL=[];const BY={};
+for(const L of DECK)for(const s of L.secs)for(const c of s.c){const o={id:c[0],q:c[1],a:c[2],L,s};ALL.push(o);BY[o.id]=o}
+
+/* ---------- trạng thái: c[id]=[due,ivl,ease,reps,lapses,done,t] ---------- */
+let S={v:1,c:{},cfg:{n:20},day:{d:0,n:0},rs:{},t:0};
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function clean(){
+  for(const id in S.c){const c=S.c[id];if(!BY[id]&&!/^[a-z]\d+$/.test(id)){delete S.c[id];continue}
+    if(!Array.isArray(c)||c[6]<=(S.rs[id[0]]||0))delete S.c[id]}
+  const T=today();if(S.day.d!==T)S.day={d:T,n:0};
+}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.c){S=Object.assign(S,r);S.cfg=Object.assign({n:20},r.cfg);S.rs=r.rs||{};S.day=r.day||{d:0,n:0}}}catch(e){}clean()}
+let timer=0;
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,1500)}
+
+/* ---------- đồng bộ theo tài khoản (nếu trang được cấp db) ---------- */
+let ref=null,remoteOK=false,pushing=false,again=false;
+const setSync=t=>{$('sync').textContent=t};
+function merge(R){
+  if(!R||!R.c)return;
+  for(const k in (R.rs||{}))if((R.rs[k]||0)>(S.rs[k]||0))S.rs[k]=R.rs[k];
+  for(const id in R.c){const r=R.c[id],l=S.c[id];if(Array.isArray(r)&&(!l||r[6]>l[6]))S.c[id]=r}
+  if((R.t||0)>(S.t||0)&&R.cfg)S.cfg=Object.assign({n:20},R.cfg);
+  if(R.day&&R.day.d===S.day.d)S.day.n=Math.max(S.day.n,R.day.n||0);
+  clean();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+async function pull(){
+  if(!ref)return;
+  try{
+    const snap=await Promise.race([ref.get(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),10000))]);
+    if(snap.exists){const d=snap.data();merge(JSON.parse(d.json));remoteOK=true}
+    else if(!(snap.metadata&&snap.metadata.fromCache))remoteOK=true;
+    if(remoteOK){setSync('Tiến độ đồng bộ theo tài khoản');if(!sess)render();push()}
+  }catch(e){if(!remoteOK)setSync('Tiến độ lưu trên máy này')}
+}
+async function push(){
+  if(!ref||!remoteOK)return;
+  if(pushing){again=true;return}
+  pushing=true;again=false;
+  try{await ref.set({v:1,json:JSON.stringify(S),t:Date.now()});setSync('Tiến độ đồng bộ theo tài khoản')}
+  catch(e){setSync('Chưa đồng bộ được, vẫn lưu trên máy này')}
+  pushing=false;if(again)push();
+}
+async function initSync(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    ref=db.collection('data/users/'+id).doc('ncd-on-thi');
+    await pull();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(timer);push()}else{clean();pull();if(!sess)render()}});
+
+/* ---------- lịch ôn ---------- */
+function nextIvl(c,g){
+  const ivl=c?c[1]:0,ease=(c?c[2]:250)/100;
+  let n;
+  if(g===1)n=0;
+  else if(g===2)n=ivl<1?1:Math.max(ivl+1,Math.round(ivl*1.2));
+  else if(g===3)n=ivl<1?1:ivl===1?3:Math.round(ivl*ease);
+  else n=ivl<1?3:Math.max(ivl+2,Math.round(ivl*ease*1.3));
+  return Math.min(n,60);
+}
+const fmt=n=>n<1?'hỏi lại ngay':n+' ngày';
+function grade(id,g){
+  const T=today(),old=S.c[id],c=old?old.slice():[T,0,250,0,0,0,0];
+  if(!old)S.day.n++;
+  const n=nextIvl(old,g);
+  if(g===1){if(c[1]>0)c[4]++;c[2]=Math.max(130,c[2]-20)}
+  if(g===2)c[2]=Math.max(130,c[2]-15);
+  if(g===4)c[2]=Math.min(300,c[2]+15);
+  if(g>=3)c[5]=1;
+  c[1]=n;c[0]=T+n;c[3]++;c[6]=Date.now();
+  S.c[id]=c;save();
+}
+function quota(){return 9999}
+function pick(lid,ahead){
+  const T=today(),cs=ALL.filter(o=>!lid||o.L.id===lid);
+  const due=cs.filter(o=>S.c[o.id]&&S.c[o.id][0]<=T).sort((a,b)=>S.c[a.id][0]-S.c[b.id][0]);
+  const nw=cs.filter(o=>!S.c[o.id]);
+  if(!ahead)return due.concat(nw.slice(0,quota()));
+  const later=cs.filter(o=>S.c[o.id]&&S.c[o.id][0]>T).sort((a,b)=>S.c[a.id][0]-S.c[b.id][0]);
+  return due.concat(nw,later);
+}
+function stat(cs){
+  const T=today();let d=0,l=0,due=0;
+  for(const o of cs){const c=S.c[o.id];if(!c)continue;if(c[5])d++;else l++;if(c[0]<=T)due++}
+  return {n:cs.length,d,l,nw:cs.length-d-l,due};
+}
+
+/* ---------- trang chính ---------- */
+const open=new Set();
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function bar(st){const b=el('div','bar');const a=el('i'),c=el('i','l');a.style.width=(st.n?st.d/st.n*100:0)+'%';c.style.width=(st.n?st.l/st.n*100:0)+'%';b.append(a,c);return b}
+function render(){
+  const st=stat(ALL),p=st.n?Math.round(st.d/st.n*100):0;
+  $('total').textContent=st.n;$('pct').textContent=p+'%';
+  const ab=$('allbar').children;ab[0].style.width=(st.n?st.d/st.n*100:0)+'%';ab[1].style.width=(st.n?st.l/st.n*100:0)+'%';
+  $('fDone').textContent=st.d;$('fLearn').textContent=st.l;$('fNew').textContent=st.nw;$('fDue').textContent=st.due;
+  const n=pick(null,false).length,go=$('go');
+  go.disabled=!n;go.textContent=n?'Ôn hôm nay · '+n+' thẻ':(st.d===st.n&&st.n?'Đã hoàn thành tất cả thẻ':'Hôm nay đã ôn xong');
+  const box=$('lessons');box.textContent='';
+  for(const L of DECK){
+    const cs=ALL.filter(o=>o.L===L),s=stat(cs);
+    const d=el('details','lesson');d.open=open.has(L.id);
+    d.addEventListener('toggle',()=>{d.open?open.add(L.id):open.delete(L.id)});
+    const sm=el('summary');
+    const lh=el('div','lh'),t=el('div','t');t.append(el('span','tag',L.tag),document.createTextNode(L.title));
+    lh.append(t,el('div','p num',(s.n?Math.round(s.d/s.n*100):0)+'%'));
+    const lm=el('div','lm');lm.append(el('span','num',s.d+'/'+s.n+' thẻ hoàn thành'));
+    if(s.l)lm.append(el('span','num',s.l+' đang học'));
+    if(s.due)lm.append(el('span','pill num',s.due+' đến hạn'));
+    sm.append(lh,bar(s),lm);d.append(sm);
+    const lb=el('div','lb'),acts=el('div','acts');
+    const k=pick(L.id,false).length;
+    const b1=el('button','btn pri',k?'Ôn bài này · '+k+' thẻ':'Hôm nay đã xong bài này');b1.disabled=!k;b1.onclick=()=>start(L.id,false);
+    const b2=el('button','btn','Học trước cả bài');b2.onclick=()=>start(L.id,true);
+    acts.append(b1,b2);lb.append(acts);
+    L.secs.forEach((sec,i)=>{
+      const sid=L.id+'/'+i,ss=stat(sec.c.map(c=>BY[c[0]]));
+      const sd=el('details','s');sd.open=open.has(sid);
+      sd.addEventListener('toggle',()=>{sd.open?open.add(sid):open.delete(sid)});
+      const ssm=el('summary');ssm.append(el('span','',sec.t),el('span','num',ss.d+'/'+ss.n));sd.append(ssm);
+      const ul=el('ul','cl');
+      for(const c of sec.c){
+        const li=el('li'),b=el('button'),st2=S.c[c[0]];
+        b.append(el('i','dot'+(st2?(st2[5]?' d':' l'):'')),el('span','',c[1]));
+        b.setAttribute('aria-expanded','false');
+        b.onclick=()=>{const a=li.querySelector('.ans');if(a){a.remove();b.setAttribute('aria-expanded','false')}else{const an=el('div','ans',c[2]);if(IMG[c[0]]){const f=el('figure','src'),im=el('img');im.src='i/'+c[0]+'.jpg';im.alt='Ảnh slide gốc chứa đáp án';im.loading='lazy';im.onclick=()=>zoom(im.src);f.style.marginTop='10px';f.append(im);an.append(f)}li.append(an);b.setAttribute('aria-expanded','true')}};
+        li.append(b);ul.append(li);
+      }
+      sd.append(ul);lb.append(sd);
+    });
+    const rb=el('button','reset','Học lại bài này từ đầu');
+    rb.onclick=()=>{
+      if(!rb.classList.contains('arm')){rb.classList.add('arm');rb.textContent='Bấm lần nữa để xóa tiến độ bài này';setTimeout(()=>{rb.classList.remove('arm');rb.textContent='Học lại bài này từ đầu'},4000);return}
+      S.rs[L.id]=Date.now();clean();save();render();
+    };
+    lb.append(rb);d.append(lb);box.append(d);
+  }
+}
+
+/* ---------- loa đọc: Claude soạn lời nói rồi đọc bằng giọng Claude ---------- */
+const VKEY='ncd-loi-noi-v1';
+let tts=null,ask=null,sayTok=0,sayBusy=false,sayOn=false,sayCtl=null,voice={};
+try{voice=JSON.parse(localStorage.getItem(VKEY)||'{}')||{}}catch(e){}
+const sayLabel=t=>{$('sayt').textContent=t||(sayOn?'Dừng':sayBusy?'Đang soạn lời…':'Nghe');$('say').classList.toggle('on',sayOn||sayBusy)};
+function plain(o){
+  const a=o.a.replace(/[•–]\s*/g,'').replace(/→/g,' thì ').replace(/≥/g,' từ ').replace(/≤/g,' tối đa ').replace(/</g,' dưới ').replace(/>/g,' trên ').replace(/\n+/g,'. ');
+  return 'Câu này hỏi là: '+o.q+'\nEm nghe đáp án nhé. '+a;
+}
+async function script(o){
+  if(voice[o.id])return voice[o.id];
+  if(!ask)return plain(o);
+  sayCtl=new AbortController();
+  const p='Bạn là một anh chị khóa trên đang ngồi ôn thi môn Nha cộng đồng cùng đàn em, gọi người nghe là "em". Hãy chuyển thẻ ghi nhớ dưới đây thành LỜI NÓI tiếng Việt tự nhiên, ấm áp, như đang trò chuyện giảng lại cho em nghe, để máy đọc thành tiếng.\n\nQuy tắc:\n- Nhắc lại ngắn gọn câu hỏi, rồi giảng đáp án theo mạch nói chuyện, có từ nối tự nhiên (nè, nha, tức là, em nhớ là...). Không đọc kiểu liệt kê gạch đầu dòng.\n- Giữ ĐÚNG và ĐỦ mọi ý, con số, tên riêng trong đáp án. Không thêm kiến thức mới, không bỏ ý.\n- Viết ra chữ các ký hiệu và đơn vị để đọc được: ≥ thành "từ ... trở lên", < thành "dưới", → thành "thì" hoặc "dẫn tới", % thành "phần trăm", ppm thành "pi pi em", mg/kg thành "miligam trên kilôgam", mm thành "milimét"; công thức hóa học đọc thành tên chất.\n- Chỉ văn bản thuần, không markdown, không dấu đầu dòng, không ngoặc chú thích. Chia 2 đến 5 đoạn ngắn, mỗi đoạn một dòng. Tối đa khoảng 1500 ký tự.\n- Chỉ trả về lời nói, không thêm gì khác.\n\nCÂU HỎI: '+o.q+'\n\nĐÁP ÁN:\n'+o.a;
+  try{
+    const r=await ask(p,{modelTier:'quick',signal:sayCtl.signal});
+    const t=(r&&r.text||'').replace(/[*#_`]/g,'').trim();
+    if(t.length>40){voice[o.id]=t;try{localStorage.setItem(VKEY,JSON.stringify(voice))}catch(e){}return t}
+  }catch(e){if(e&&e.name==='AbortError')throw e;if(e&&e.code==='not_granted')ask=null}
+  return plain(o);
+}
+function sayStop(){sayTok++;sayBusy=false;if(sayCtl){try{sayCtl.abort()}catch(e){}sayCtl=null}if(tts&&sayOn){try{tts.stop()}catch(e){}}sayOn=false;sayLabel()}
+async function say(){
+  if(!tts||!sess||!sess.q[sess.i])return;
+  if(sayBusy||sayOn){sayStop();return}
+  const o=sess.q[sess.i],tok=++sayTok;
+  try{
+    let text=o.q;
+    if(sess.shown){sayBusy=true;sayLabel();text=await script(o);if(tok!==sayTok)return;sayBusy=false}
+    const lines=text.split(/\n+/).map(t=>t.trim()).filter(Boolean).map(t=>({text:t.slice(0,1900),language:'vi'}));
+    sayOn=true;sayLabel();
+    await tts.speak(lines);
+  }catch(e){
+    if(tok!==sayTok)return;
+    sayBusy=false;sayOn=false;
+    if(e&&e.code==='not_granted'){$('say').hidden=true;return}
+    if(!(e&&e.name==='AbortError')){sayLabel(e&&e.code==='rate_limited'?'Đợi chút rồi bấm lại':'Chưa đọc được, bấm lại');return}
+  }
+  if(tok===sayTok){sayOn=false;sayBusy=false;sayLabel()}
+}
+async function initVoice(){
+  try{
+    if(window.claude&&window.claude.use)tts=await window.claude.use('tts');
+    if(!tts&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
+      const ss=window.speechSynthesis;try{ss.getVoices()}catch(e){}
+      tts={stop(){ss.cancel()},speak(lines){ss.cancel();return new Promise((ok,no)=>{let i=0;const next=()=>{if(i>=lines.length)return ok();const u=new SpeechSynthesisUtterance(lines[i++].text);u.lang='vi-VN';const v=ss.getVoices().find(v=>/^vi/i.test(v.lang));if(v)u.voice=v;u.onend=next;u.onerror=()=>no({code:'tts_error'});ss.speak(u)};next()})}};
+    }
+    if(!tts)return;
+    $('say').hidden=false;
+    if(!window.claude||!window.claude.use)return;
+    if(tts.onState)tts.onState(({state})=>{if(state==='idle'&&sayOn){sayOn=false;sayLabel()}});
+    ask=await window.claude.use('sample');
+  }catch(e){}
+}
+
+/* ---------- phiên ôn ---------- */
+let sess=null;
+function start(lid,ahead){
+  const q=pick(lid,ahead);if(!q.length)return;
+  sess={q,i:0,n:q.length,done:0,again:0,shown:false};
+  $('home').hidden=true;$('study').hidden=false;$('end').hidden=true;$('fc').hidden=false;$('act').hidden=false;
+  scrollTo(0,0);card();
+}
+function card(){
+  sayStop();
+  const o=sess.q[sess.i];
+  if(!o){$('fc').hidden=true;$('act').hidden=true;$('end').hidden=false;
+    $('endp').textContent='Đã ôn '+sess.done+' thẻ'+(sess.again?', trong đó '+sess.again+' lần phải hỏi lại.':'.');
+    $('sprog').style.width='100%';$('left').textContent='';$('back').focus();return}
+  sess.shown=false;
+  $('where').textContent=o.L.tag+' · '+o.s.t;$('q').textContent=o.q;
+  const a=$('a');a.textContent=o.a;a.hidden=true;$('src').hidden=true;$('nosrc').hidden=true;
+  if(IMG[o.id])$('simg').src='i/'+o.id+'.jpg';else $('simg').removeAttribute('src');
+  $('show').hidden=false;$('grades').hidden=true;
+  $('left').textContent='Còn '+(sess.q.length-sess.i)+' thẻ';
+  $('sprog').style.width=(sess.done/sess.n*100)+'%';
+  $('fc').scrollTop=0;
+}
+function reveal(){
+  if(!sess||sess.shown||!sess.q[sess.i])return;
+  sayStop();sess.shown=true;$('a').hidden=false;{const has=!!IMG[sess.q[sess.i].id];$('src').hidden=!has;$('nosrc').hidden=has}
+ $('show').hidden=true;$('grades').hidden=false;
+  const c=S.c[sess.q[sess.i].id];
+  for(let g=1;g<=4;g++)$('i'+g).textContent=fmt(nextIvl(c,g));
+}
+function answer(g){
+  if(!sess||!sess.shown)return;
+  const o=sess.q[sess.i];grade(o.id,g);
+  if(g===1){sess.again++;sess.q.splice(Math.min(sess.q.length,sess.i+5),0,o)}else sess.done++;
+  sess.i++;card();
+}
+function quit(){sayStop();sess=null;$('study').hidden=true;$('home').hidden=false;render();scrollTo(0,0)}
+
+$('go').onclick=()=>start(null,false);
+$('simg').onclick=()=>zoom($('simg').src);$('zoom').onclick=()=>{$('zoom').hidden=true};
+$('say').onclick=say;
+$('show').onclick=reveal;$('quit').onclick=quit;$('back').onclick=quit;
+$('grades').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)answer(+b.dataset.g)});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('zoom').hidden){$('zoom').hidden=true;return}
+  if(!sess||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'){quit();return}
+  if(!sess.q[sess.i])return;
+  if(e.key===' '||e.key==='Enter'){if(!sess.shown){e.preventDefault();reveal()}}
+  else if(sess.shown&&'1234'.includes(e.key)){e.preventDefault();answer(+e.key)}
+});
+
+load();render();initSync();initVoice();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>

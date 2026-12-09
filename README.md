@@ -34,3 +34,10 @@ Tab **Lớp học** trong app liệt kê các lớp khai báo ở `classes` tron
 - `files.js`: danh sách file (tên bài, ngày) — thêm một dòng cho mỗi file mới và tăng `count` của lớp trong `data.js`.
 - `index.html`: trang danh sách, đọc `.docx` ngay trên trình duyệt hoặc tải về.
 - Nút **+ Ghi chép mới** trên trang lớp: viết ghi chép ngay trong trang, lưu trong trình duyệt của máy đó (localStorage), tải về thành `.docx` (thư viện `lop-hoc/lib/docx.js`).
+
+## Ôn thi Nha cộng đồng (thư mục `on-thi-nha-cong-dong/`)
+
+App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (196 thẻ, 4 bài), lặp lại ngắt quãng, có % hoàn thành từng bài — mở tại `/lich-doc-lam-sang/on-thi-nha-cong-dong/`.
+
+- `on-thi-nha-cong-dong/cards.js`: nội dung thẻ Claude soạn. Không đổi mã thẻ đã có vì tiến độ lưu theo mã.
+- Tiến độ lưu ở localStorage của từng máy.
