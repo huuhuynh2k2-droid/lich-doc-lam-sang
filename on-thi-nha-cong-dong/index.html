@@ -179,8 +179,8 @@ figure.src img{display:block;width:100%;height:auto;border:1px solid var(--line)
 </section>
 
 <div id="zoom" hidden><button class="btn" id="zclose">Đóng</button><img id="zimg" alt="Ảnh slide gốc phóng to"></div>
-<script src="cards.js"></script>
-<script src="img.js"></script>
+<script src="cards.js?v=3"></script>
+<script src="img.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -440,6 +440,19 @@ addEventListener('keydown',e=>{
 });
 
 load();render();initSync();initVoice();
+/* tự cập nhật: nếu trên GitHub đã có bản mới hơn bản đang mở thì tải lại (không làm gián đoạn khi đang ôn) */
+const VER='3';
+function checkVer(){
+  if(sess)return;
+  fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    t=t.trim();if(!t||t===VER||sess)return;
+    let tried='';try{tried=sessionStorage.getItem('ncd-ver')||''}catch(e){}
+    if(tried===t)return;
+    try{sessionStorage.setItem('ncd-ver',t)}catch(e){}
+    location.replace(location.pathname+'?v='+encodeURIComponent(t));
+  }).catch(()=>{});
+}
+checkVer();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
