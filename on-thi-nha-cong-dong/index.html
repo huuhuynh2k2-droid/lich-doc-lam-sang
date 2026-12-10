@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main class="wrap" id="home">
   <header class="top">
     <h1>Ôn thi Nha cộng đồng</h1>
-    <p><span id="total">0</span> thẻ từ 4 bài giảng · <span id="sync">Tiến độ lưu trên máy này</span></p>
+    <p><span id="total">0</span> thẻ từ 5 bài giảng · <span id="sync">Tiến độ lưu trên máy này</span></p>
   </header>
 
   <section class="today" aria-label="Hôm nay">
@@ -179,8 +179,8 @@ figure.src img{display:block;width:100%;height:auto;border:1px solid var(--line)
 </section>
 
 <div id="zoom" hidden><button class="btn" id="zclose">Đóng</button><img id="zimg" alt="Ảnh slide gốc phóng to"></div>
-<script src="cards.js?v=3"></script>
-<script src="img.js?v=3"></script>
+<script src="cards.js?v=4"></script>
+<script src="img.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -307,7 +307,7 @@ function render(){
     const k=pick(L.id,false).length;
     const b1=el('button','btn pri',k?'Ôn bài này · '+k+' thẻ':'Hôm nay đã xong bài này');b1.disabled=!k;b1.onclick=()=>start(L.id,false);
     const b2=el('button','btn','Học trước cả bài');b2.onclick=()=>start(L.id,true);
-    acts.append(b1,b2);lb.append(acts);
+    acts.append(b1,b2);if(L.doc){const a=el('a','btn','Mở trang học bài');a.href=L.doc;a.target='_blank';a.rel='noopener';a.style.cssText='text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center';acts.append(a)}lb.append(acts);
     L.secs.forEach((sec,i)=>{
       const sid=L.id+'/'+i,ss=stat(sec.c.map(c=>BY[c[0]]));
       const sd=el('details','s');sd.open=open.has(sid);
@@ -441,7 +441,7 @@ addEventListener('keydown',e=>{
 
 load();render();initSync();initVoice();
 /* tự cập nhật: nếu trên GitHub đã có bản mới hơn bản đang mở thì tải lại (không làm gián đoạn khi đang ôn) */
-const VER='3';
+const VER='4';
 function checkVer(){
   if(sess)return;
   fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{

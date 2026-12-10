@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương trình Nha học đường</title>
+<meta name="claude:search" content="Trang học tập dạng nhập vai: người học làm người phụ trách nha học đường suốt một năm học tại một trường tiểu học, đi qua từng giai đoạn từ họp ban giám hiệu, khảo sát, chọn gói can thiệp, phân công, triển khai, kết nối điều trị đến đánh giá. Mỗi giai đoạn có câu hỏi quyết định với phản hồi, bảng chẩn đoán vấn đề và câu hỏi ôn thi tình huống. Giống một trò chơi mô phỏng hoặc sổ tay thực địa nha cộng đồng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: người phụ trách chương trình kể lại một năm học thật, nói chuyện với đồng nghiệp trẻ
+   IDEA: nhật ký thực địa một năm học — mỗi chương là một tháng, mỗi tháng có một quyết định phải đưa ra
+   PICTURE: dải thời gian năm học ở đầu trang + các thẻ quyết định bấm chọn có phản hồi
+   COLOUR+TYPE: xanh ngọc trường học, xanh mực chữ, vàng nghệ cho lúc phải quyết định, đỏ cho sai lầm; Be Vietnam Pro
+   LAYOUT: chương nối tiếp theo thời gian; mỗi chương: chuyện xảy ra → bạn chọn gì → vì sao (kèm nhãn slide) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b1f);--ink:light-dark(#12324a,#e4eef0);--mute:light-dark(#4b6476,#9fb6bd);--teal:light-dark(#0f766e,#3cc2b3);--tealbg:light-dark(#e3f4f1,#132e30);--ochre:light-dark(#a85d06,#f0a640);--ochrebg:light-dark(#fdf1de,#2e2412);--red:light-dark(#b3261e,#f08a80);--redbg:light-dark(#fdeceb,#3a1a18);--line:light-dark(#d5e4e6,#244045);--card:light-dark(#f6fafa,#11262a);--hero:light-dark(#0f766e,#0f3d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(25px,3.3vw,34px);font-weight:800}h3{font-size:18.5px;font-weight:700}
+p{margin:0 0 .8em;max-width:72ch}ul,ol{padding-left:1.2em;margin:.3em 0 .8em}li{margin-bottom:5px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.s{display:inline-block;font-size:12.5px;font-weight:600;color:var(--teal);border:1px solid var(--teal);border-radius:20px;padding:0 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--tealbg)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--teal)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-bottom:.25em}
+.hero .lead{font-size:18px;opacity:.95;max-width:62ch}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.brief>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:16px 18px}
+.brief h3{color:#ffd58a}.brief ul{margin:0}
+.year{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:22px}
+.year a{display:block;background:#fff;color:#12324a;text-decoration:none;border-radius:10px;padding:8px 8px 10px;font-size:13.5px;line-height:1.25;font-weight:600;min-height:44px}
+.year a b{display:block;color:#0f766e;font-size:15px}
+.year a:hover,.year a:focus-visible{outline:3px solid #ffd58a}
+@media(max-width:820px){.brief{grid-template-columns:1fr}.year{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<header class="band hero"><div class="wrap">
+ <h1>Một năm học làm Nha học đường</h1>
+ <p class="lead">Bạn vừa được giao phụ trách chương trình nha học đường cho một trường tiểu học. Trang này đi cùng bạn qua cả năm học: mỗi tháng có một chuyện xảy ra, một quyết định phải đưa ra, và kiến thức trong bài giảng là công cụ để quyết định đúng.</p>
+ <div class="brief">
+  <div><h3>Hồ sơ ngôi trường <span class="s" style="color:#ffd58a;border-color:#ffd58a">S36</span></h3><ul>
+   <li>600 học sinh, <b>một</b> nhân viên y tế.</li><li>Kinh phí dự phòng hạn chế.</li><li>Có khu rửa tay nhưng chưa tổ chức chải răng.</li><li>Nhiều phụ huynh không đưa trẻ đi điều trị sau khi nhận phiếu báo.</li></ul></div>
+  <div><h3>Những gì trường vẫn làm lâu nay <span class="s" style="color:#ffd58a;border-color:#ffd58a">S3</span></h3><ul>
+   <li>Khám răng hằng năm, gửi kết quả về phụ huynh.</li><li>Không theo dõi điều trị.</li><li>Không tổ chức chải răng thường xuyên.</li><li>Không quản lý thực phẩm bán tại căn tin.</li></ul></div>
+ </div>
+ <p style="margin-top:14px;font-size:14.5px;opacity:.9">Lưu ý khi học: ngôi trường là <b>giả định ghép</b> — trường ở bài tập S36 được coi như đang làm giống trường ở tình huống S3. Các mốc tháng, tên em “Na” cũng là giả định để kể chuyện. Mọi kiến thức đều lấy từ slide (nhãn S…); chỗ nào là suy luận của người soạn thì có ghi rõ.</p>
+ <nav class="year" aria-label="Các chương">
+  <a href="#c1"><b>Tháng 8</b>Họp ban giám hiệu</a><a href="#c2"><b>Tháng 8</b>Khảo sát, chọn ưu tiên</a><a href="#c3"><b>Tháng 9</b>Học từ thế giới</a><a href="#c4"><b>Tháng 9</b>Chọn gói can thiệp</a><a href="#c5"><b>Tháng 9</b>Phân công</a><a href="#c6"><b>Tháng 10–3</b>Triển khai hằng ngày</a><a href="#c7"><b>Tháng 11</b>Khám và theo dấu</a><a href="#c8"><b>Tháng 5</b>Đánh giá và báo cáo</a>
+ </nav>
+</div></header>
+
+<style>
+.dec{background:var(--ochrebg);border:2px solid var(--ochre);border-radius:16px;padding:16px 18px;margin:18px 0}
+.dec .q{font-weight:700;margin-bottom:10px}.dec .q::before{content:"Bạn chọn gì? ";color:var(--ochre)}
+.dec button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;min-height:44px;cursor:pointer;line-height:1.4}
+.dec button:hover{border-color:var(--ochre)}.dec button:focus-visible{outline:3px solid var(--ochre);outline-offset:1px}
+.dec button.ok{border-color:var(--teal);background:var(--tealbg)}.dec button.no{border-color:var(--red);background:var(--redbg)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:8px;background:var(--bg);border-left:5px solid var(--teal)}
+.fb.bad{border-left-color:var(--red)}.fb[hidden]{display:none}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.why h3{color:var(--teal)}
+.trap{background:var(--redbg);border-radius:12px;padding:12px 16px;margin:12px 0}.trap b:first-child{color:var(--red)}
+.ch{border-top:1px solid var(--line)}.ch .when{font-weight:700;color:var(--ochre);font-size:15px;margin-bottom:4px}
+.story{font-size:17.5px;border-left:4px solid var(--teal);padding-left:14px;font-style:italic}
+</style>
+
+<section class="band ch" id="c1"><div class="wrap">
+ <div class="when">Tháng 8 · Chương 1</div>
+ <h2>Cuộc họp đầu tiên: “Trường mình có nha học đường rồi mà”</h2>
+ <p class="story">Thầy hiệu trưởng nói: “Năm nào trường cũng mời bác sĩ về khám răng, có gửi phiếu về nhà đầy đủ. Vậy là có nha học đường rồi, em cần làm thêm gì nữa?”</p>
+ <div class="dec">
+  <p class="q">Bạn trả lời thầy thế nào?</p>
+  <button>A. Dạ đúng rồi, em chỉ cần tăng khám lên hai lần mỗi năm.</button>
+  <div class="fb bad" hidden>Khám nhiều hơn vẫn là <b>khám theo đợt</b>. Bài giảng nói rõ: không được đồng nhất nha học đường với khám răng định kỳ hay truyền thông một lần <span class="s">S4</span>. Tăng số lượt khám chỉ là tăng “số lượng hoạt động” — đặc điểm của tiếp cận đơn lẻ <span class="s">S10</span>.</div>
+  <button data-ok>B. Khám mới là một phần. Nha học đường là cả một hệ thống: dạy trẻ, tạo điều kiện cho trẻ thực hành, dự phòng, phát hiện vấn đề và đưa được trẻ đến điều trị.</button>
+  <div class="fb" hidden>Chính xác. Định nghĩa: nha học đường là <b>hệ thống hoạt động</b> nâng cao sức khỏe, dự phòng và chăm sóc sức khỏe răng miệng, tổ chức trong hoặc liên kết với nhà trường; gồm <b>giáo dục, môi trường hỗ trợ, dự phòng, phát hiện vấn đề, kết nối điều trị</b>, với sự phối hợp của học sinh, gia đình, nhà trường và ngành y tế <span class="s">S4</span>.</div>
+  <button>C. Trường nên thôi khám, tập trung truyền thông cho phụ huynh.</button>
+  <div class="fb bad" hidden>Bỏ khám là bỏ luôn khâu phát hiện nhu cầu và kết nối điều trị. Một buổi truyền thông cũng chỉ là hoạt động đơn lẻ <span class="s">S4, S10</span>.</div>
+ </div>
+
+ <div class="why"><h3>Cách giải thích để thầy hiệu trưởng hiểu: chiếc ghế ba chân <span class="s">S7</span></h3>
+  <p>Đặt học sinh ngồi trên một chiếc ghế. Muốn ghế đứng được cần đủ ba chân — mỗi chân trả lời một câu hỏi:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Chân ghế</th><th>Trả lời câu hỏi</th><th>Trường mình hiện nay</th></tr></thead><tbody>
+   <tr><td><b>Giáo dục sức khỏe</b></td><td>Trẻ có <b>biết cách</b> chăm sóc không? (kiến thức, thái độ, kỹ năng)</td><td>Tình huống không nhắc tới → <b>chưa rõ</b>, cần khảo sát</td></tr>
+   <tr><td><b>Dịch vụ sức khỏe</b></td><td>Trẻ có <b>được chăm sóc khi cần</b> không? (dự phòng, phát hiện nhu cầu, kết nối điều trị)</td><td>Có phát hiện (khám), nhưng <b>không theo dõi điều trị</b> và chưa có dự phòng thường xuyên → <b>gãy giữa chừng</b></td></tr>
+   <tr><td><b>Môi trường học đường lành mạnh</b></td><td>Trẻ có <b>điều kiện thực hành</b> không? (vật chất và tâm lý)</td><td>Không quản lý căn tin, chưa tổ chức chải răng dù có khu rửa tay → <b>gãy</b></td></tr>
+  </tbody></table></div>
+  <p style="margin-top:10px">Câu chốt của slide: <b>trẻ cần biết cách chăm sóc, có điều kiện thực hành và được chăm sóc khi cần.</b> <span style="font-size:14.5px;color:var(--mute)">(Cột “trường mình hiện nay” là phân tích của người soạn dựa trên dữ kiện S3, S36. Chải răng có giám sát vừa là hoạt động dự phòng — S9, S24 — vừa cần môi trường tạo điều kiện thực hành — S7.)</span></p>
+ </div>
+
+ <div class="why"><h3>Nếu thầy hỏi tiếp: “Sao lại bắt trường gánh, không để bệnh viện làm?” <span class="s">S5</span></h3>
+  <p>Bốn lý do khiến trường học là nơi “đáng đầu tư” nhất:</p>
+  <ul><li><b>Tiếp cận tập trung:</b> gặp trẻ theo nhóm tuổi và duy trì được hoạt động lặp lại.</li><li><b>Vai trò giáo viên:</b> giáo viên hỗ trợ hình thành kỹ năng và thói quen chăm sóc răng miệng.</li><li><b>Môi trường hỗ trợ:</b> trường tác động đến lựa chọn thực phẩm, đồ uống và thực hành vệ sinh — liên quan trực tiếp chuyện căn tin.</li><li><b>Công bằng tiếp cận:</b> dịch vụ tại hoặc liên kết với trường giúp tiếp cận trẻ ít có cơ hội dùng dịch vụ nha khoa.</li></ul>
+ </div>
+
+ <div class="why"><h3>Từ “hoạt động đơn lẻ” đến “trường học nâng cao sức khỏe” <span class="s">S10</span></h3>
+  <p>Đây là bảng giúp nhận ra trường đang ở cột nào:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tiếp cận đơn lẻ</th><th>Tiếp cận toàn diện</th></tr></thead><tbody>
+   <tr><td>Truyền đạt kiến thức</td><td>Kết hợp kiến thức, kỹ năng và điều kiện thực hành</td></tr>
+   <tr><td>Khám hoặc truyền thông theo đợt</td><td>Duy trì hoạt động thường xuyên</td></tr>
+   <tr><td>Tập trung vào từng học sinh</td><td>Tác động thêm đến gia đình và môi trường</td></tr>
+   <tr><td>Số lượng hoạt động</td><td>Theo dõi độ bao phủ, chất lượng và kết quả</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:10px">Trường trong tình huống nằm trọn cột trái: khám theo đợt, gửi phiếu cho từng em, không tác động môi trường (căn tin), không theo dõi kết quả. WHO nhấn mạnh sự kết hợp <b>giáo dục, môi trường, chính sách, dịch vụ và quan hệ cộng đồng</b> <span class="s">S10</span>.</p>
+ </div>
+</div></section>
+
+<section class="band ch" id="c2" style="background:var(--card)"><div class="wrap">
+ <div class="when">Tháng 8 · Chương 2</div>
+ <h2>Khảo sát và chọn hai vấn đề ưu tiên</h2>
+ <p>Không lao vào làm ngay. Quy trình lập kế hoạch có 6 bước <span class="s">S30</span> — và cả phần còn lại của trang chính là đi lần lượt 6 bước này:</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nội dung (S30)</th><th>Làm ở đâu trên trang</th></tr></thead><tbody>
+  <tr><td>1</td><td>Khảo sát nhu cầu và nguồn lực</td><td>Chương 2 (bảng dưới)</td></tr>
+  <tr><td>2</td><td>Xác định vấn đề ưu tiên</td><td>Chương 2</td></tr>
+  <tr><td>3</td><td>Xây dựng mục tiêu đo lường được</td><td>Chương 2 (bảng 5 mục tiêu) + cách đo ở chương 8</td></tr>
+  <tr><td>4</td><td>Lựa chọn gói can thiệp</td><td>Chương 3 (tham khảo thế giới) → chương 4</td></tr>
+  <tr><td>5</td><td>Phân công và tổ chức thực hiện</td><td>Chương 5, 6, 7</td></tr>
+  <tr><td>6</td><td>Theo dõi, đánh giá và điều chỉnh</td><td>Chương 8</td></tr>
+ </tbody></table></div>
+ <p style="margin-top:14px">Bước 1 — phân loại hồ sơ trường <span style="font-size:14.5px;color:var(--mute)">(cột 2–3 là phân tích của người soạn)</span>:</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Dữ kiện</th><th>Là gì với kế hoạch</th><th>Hệ quả khi lập kế hoạch</th></tr></thead><tbody>
+  <tr><td>Có khu rửa tay</td><td>Nguồn lực sẵn có</td><td>Đã có chỗ để chải răng — không cần xây mới</td></tr>
+  <tr><td>Một nhân viên y tế cho 600 em</td><td>Giới hạn nhân lực</td><td>Một người không tự làm hết → phải dựa vào giáo viên</td></tr>
+  <tr><td>Kinh phí dự phòng hạn chế</td><td>Giới hạn tài chính</td><td>Không phổ cập mọi biện pháp cho mọi em → phải chia tầng</td></tr>
+  <tr><td>Phụ huynh không đưa trẻ đi điều trị</td><td>Rào cản tiếp cận</td><td>Phiếu báo là chưa đủ → cần con đường tiếp nối</td></tr>
+  <tr><td>Căn tin không quản lý (dữ kiện S3)</td><td>Khoảng trống môi trường</td><td>Thành phần “dịch vụ dinh dưỡng” còn trống <span class="s">S8</span></td></tr>
+ </tbody></table></div>
+ <div class="dec">
+  <p class="q">Năm đầu, hai vấn đề nào nên ưu tiên?</p>
+  <button>A. Thiếu bác sĩ và thiếu ghế nha khoa tại trường.</button>
+  <div class="fb bad" hidden>Đây là mong muốn về nguồn lực, không phải vấn đề sức khỏe của trẻ. Hơn nữa phạm vi dịch vụ phải tùy nguồn lực, nhu cầu và quy định chuyên môn <span class="s">S12</span> — trường không nhất thiết phải có ghế nha khoa riêng.</div>
+  <button data-ok>B. (1) Có cơ sở vật chất nhưng chưa có thực hành dự phòng hằng ngày; (2) phát hiện được bệnh nhưng trẻ không đến được điều trị.</button>
+  <div class="fb" hidden>Hợp lý: một vấn đề ở chân “môi trường – thực hành”, một ở chân “dịch vụ – kết nối điều trị”. Cả hai đều bám vào mục tiêu chương trình: <b>hình thành hành vi chăm sóc phù hợp</b> và <b>giảm nhu cầu điều trị chưa được đáp ứng</b> <span class="s">S6</span>.</div>
+  <button>C. Học sinh thiếu kiến thức, cần thêm thật nhiều buổi nói chuyện.</button>
+  <div class="fb bad" hidden>Chỉ “truyền đạt kiến thức” là tiếp cận đơn lẻ <span class="s">S10</span>. Trẻ cần kiến thức <b>cộng</b> kỹ năng <b>cộng</b> điều kiện thực hành.</div>
+ </div>
+ <div class="why"><h3>Bước 3: biến ưu tiên thành mục tiêu — soi vào 5 mục tiêu của chương trình <span class="s">S6</span></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mục tiêu chương trình</th><th>Ở trường mình, nó thành…</th></tr></thead><tbody>
+   <tr><td>Giảm gánh nặng bệnh và nhu cầu điều trị chưa đáp ứng</td><td>Trẻ phát hiện có vấn đề phải được điều trị, không dừng ở phiếu báo</td></tr>
+   <tr><td>Hình thành hành vi chăm sóc phù hợp</td><td>Trẻ chải răng đều đặn tại trường và ở nhà</td></tr>
+   <tr><td>Tăng tiếp cận dự phòng và điều trị cần thiết</td><td>Trẻ nguy cơ cao được fluoride chuyên biệt / trám bít khi có chỉ định</td></tr>
+   <tr><td>Xây dựng môi trường hỗ trợ</td><td>Lịch chải răng, khu rửa tay, căn tin</td></tr>
+   <tr><td>Giảm bất bình đẳng</td><td>Trẻ có gia đình khó khăn không bị bỏ lại</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:10px">Quy trình yêu cầu mục tiêu <b>đo lường được</b> <span class="s">S30</span> — cách đo nằm ở chương 8.</p>
+ </div>
+</div></section>
+
+<style>
+.borrow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.borrow article{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.borrow header{color:#fff;padding:10px 14px;font-weight:800}.borrow header small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.borrow .pb{padding:10px 14px 0;font-size:15px}.borrow .pb b{color:var(--teal)}
+.borrow .take{margin:auto 10px 10px;background:var(--ochrebg);border-radius:10px;padding:10px 12px;font-size:15px}
+</style>
+<section class="band ch" id="c3"><div class="wrap">
+ <div class="when">Tháng 9 · Chương 3</div>
+ <h2>Đi “học lỏm” thế giới — mỗi nước đã giải đúng một bài toán của trường mình</h2>
+ <p>Đọc mô hình nước ngoài với một câu hỏi: <i>vấn đề nào của trường mình họ đã gặp, họ làm gì, mình mượn được ý gì?</i> Bài học là <b>gợi ý vận dụng, không phải bắt chước công thức</b> <span class="s">S19</span>.</p>
+ <p style="font-size:14.5px;color:var(--mute)">Dòng “Vấn đề: …” trên mỗi thẻ là người soạn gắn vào để liên hệ với trường mình; nội dung mô hình và dòng “Mượn” bám theo slide (dòng “Mượn” lấy từ bảng so sánh S19).</p>
+ <div class="borrow">
+  <article><header style="background:#b4660a">Vấn đề: có khu rửa tay, chưa chải răng<small>→ Fit for School, Philippines <span class="s" style="color:#fff;border-color:#fff">S15</span></small></header>
+   <p class="pb">Họ ghép chăm sóc răng miệng với <b>nước sạch, vệ sinh và sức khỏe học đường</b>: rửa tay bằng xà phòng, chải răng với kem fluoride hằng ngày, tẩy giun định kỳ theo chương trình y tế; làm <b>theo nhóm</b>, <b>lồng vào sinh hoạt thường ngày</b>.</p>
+   <p class="take"><b>Mượn:</b> gắn giờ chải răng vào giờ rửa tay sẵn có, làm theo nhóm lớp.</p></article>
+  <article><header style="background:#1d4f91">Vấn đề: tiền ít, trẻ thì nhiều<small>→ Childsmile, Scotland <span class="s" style="color:#fff;border-color:#fff">S13–S14</span></small></header>
+   <p class="pb">Kết hợp dự phòng ở <b>cộng đồng, trường và cơ sở nha khoa</b>; chải răng hằng ngày có giám sát ở mầm non và một số trường tiểu học; véc-ni fluoride <b>2 lần/năm</b> ở cơ sở mầm non và trường ưu tiên; cấp bàn chải, kem, hỗ trợ gia đình. Can thiệp <b>phổ cập</b> + <b>tăng cường cho nhóm nhu cầu cao</b>; chọn trường ưu tiên theo <b>mức bất lợi kinh tế – xã hội</b>; có <b>tiêu chuẩn quốc gia</b> về chải răng có giám sát, kiểm tra tuân thủ <b>ít nhất 2 lần mỗi năm học</b>.</p>
+   <p class="take"><b>Mượn:</b> ai cũng có phần cơ bản, nhóm cần nhiều hơn thì được thêm. Và kiểm tra quá trình ngay trong năm, không đợi cuối kỳ.</p></article>
+  <article><header style="background:#0f766e">Vấn đề: phát hiện xong trẻ “mất hút”<small>→ Dịch vụ gắn với trường, Hoa Kỳ <span class="s" style="color:#fff;border-color:#fff">S17</span></small></header>
+   <p class="pb">Sàng lọc và đánh giá nguy cơ, trám bít hố rãnh, véc-ni fluoride, giáo dục – tư vấn – <b>quản lý trường hợp</b>, kết nối hoặc cung cấp điều trị. Trường giúp trẻ <b>thu nhập thấp hoặc thiếu dịch vụ</b> tiếp cận chăm sóc.</p>
+   <p class="take"><b>Mượn:</b> thiết kế sẵn con đường từ phát hiện đến điều trị, có người theo dõi từng ca.</p></article>
+  <article><header style="background:#5b4a9e">Vấn đề: ở trường chải, về nhà bỏ<small>→ Healthy Tooth School, Vanuatu <span class="s" style="color:#fff;border-color:#fff">S18</span></small></header>
+   <p class="pb">Gudfala Tut Skul cho trẻ <b>5–7 tuổi</b>: bộ dụng cụ chải răng dùng <b>ở trường và ở nhà</b>, kèm giáo dục ăn uống lành mạnh. Báo cáo WHO 2021: hơn <b>3.000 trẻ ở 30 trường</b> mầm non và tiểu học.</p>
+   <p class="take"><b>Mượn:</b> nối trường với gia đình qua một bộ dụng cụ chung.</p></article>
+ </div>
+ <div class="dec">
+  <p class="q">Đồng nghiệp đề xuất: “Cứ làm y như Fit for School — cho cả trường chải răng là đủ.” Bạn nghĩ sao?</p>
+  <button>A. Đồng ý, mô hình nước ngoài đã được chứng minh hiệu quả.</button>
+  <div class="fb bad" hidden>Bằng chứng của chính Fit for School không ủng hộ điều đó: sau 1 năm chỉ có <b>xu hướng</b> giảm sâu răng, <b>chưa có ý nghĩa thống kê</b>; thử nghiệm theo cụm <b>không</b> thấy lợi ích dự phòng sâu răng rõ ở nhóm <b>chỉ chải răng học đường</b> <span class="s">S16</span>.</div>
+  <button data-ok>B. Chải răng là nền, nhưng phải làm đủ – đúng – liên tục, theo dõi việc thực hiện, và thêm fluoride chuyên biệt / điều trị cho nhóm cần.</button>
+  <div class="fb" hidden>Đúng tinh thần bài: kết quả thuận lợi hơn ở nhóm <b>bổ sung fluoride chuyên biệt hoặc điều trị cấp thiết</b>; khó khăn triển khai có thể giải thích kết quả kém. <b>Có chương trình trên kế hoạch không đồng nghĩa can thiệp được thực hiện đủ, đúng và liên tục</b> <span class="s">S16</span>.</div>
+ </div>
+</div></section>
+
+<style>
+#c4{background:var(--tealbg)}
+.pyr{display:grid;gap:6px;justify-items:center;margin:14px 0}
+.pyr div{background:var(--bg);border:2px solid var(--teal);border-radius:12px;padding:10px 14px;text-align:center;font-size:15px}
+.pyr div b{display:block;color:var(--teal)}
+.pyr div:nth-child(1){width:min(100%,360px);border-color:var(--red)}.pyr div:nth-child(1) b{color:var(--red)}
+.pyr div:nth-child(2){width:min(100%,520px);border-color:var(--ochre)}.pyr div:nth-child(2) b{color:var(--ochre)}
+.pyr div:nth-child(3){width:min(100%,700px)}.pyr div:nth-child(4){width:100%}
+.tools{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tools div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.tools b{color:var(--teal)}
+</style>
+<section class="band ch" id="c4"><div class="wrap">
+ <div class="when">Tháng 9 · Chương 4</div>
+ <h2>Chọn gói can thiệp: không phải ai cũng nhận như nhau</h2>
+ <p>Hộp đồ nghề có 4 nhóm hoạt động chuyên môn — và <b>không nhất thiết trường nào cũng phải làm đủ cả bốn</b> <span class="s">S22</span>:</p>
+ <div class="tools">
+  <div><b>Nhóm 1 · Giáo dục và hướng dẫn vệ sinh</b> <span class="s">S23</span><br>Dạy về sâu răng, nha chu, tác dụng fluoride, dinh dưỡng tốt, khám định kỳ; rèn chải đúng cách, đủ thời gian, sạch các mặt răng; lồng vào sinh hoạt lớp, thực hành trực quan, nhắc lại định kỳ.</div>
+  <div><b>Nhóm 2 · Fluoride phù hợp</b> <span class="s">S24</span><br>Chải răng có giám sát với kem fluoride; nhai viên Fluor tại trường; súc miệng Fluor tại trường 1 tuần 1 lần; cân nhắc véc-ni fluoride cho nhóm nguy cơ cao. Biện pháp, tần suất, đối tượng chọn theo nhu cầu, nguồn lực, hướng dẫn hiện hành.</div>
+  <div><b>Nhóm 3 · Khám, phát hiện, kết nối điều trị</b> <span class="s">S26</span><br>Sàng lọc tìm dấu hiệu cần đánh giá chuyên môn; ghi kết quả, báo phụ huynh, hướng dẫn bước tiếp; kết nối cơ sở nha khoa rồi theo dõi việc tiếp cận.</div>
+  <div><b>Nhóm 4 · Trám bít hố rãnh khi có chỉ định</b> <span class="s">S27</span><br>Đánh giá răng có hố rãnh sâu; giải thích cho phụ huynh và xin đồng thuận trước; làm theo quy trình, bảo đảm an toàn, ghi nhận kết quả.</div>
+ </div>
+ <h3 style="margin-top:24px">Xếp thành tầng theo nhu cầu <span class="s">S31</span></h3>
+ <div class="pyr">
+  <div><b>Trẻ cần điều trị</b>Kết nối điều trị và theo dõi đến khi hoàn thành</div>
+  <div><b>Nhóm cần dự phòng cao</b>Cân nhắc fluoride chuyên biệt hoặc trám bít hố rãnh theo chỉ định</div>
+  <div><b>Nhóm hoặc lớp phù hợp</b>Chải răng có giám sát, cung cấp dụng cụ</div>
+  <div><b>Toàn trường</b>Giáo dục kỹ năng · môi trường ăn uống hỗ trợ sức khỏe · phối hợp gia đình</div>
+ </div>
+ <p>Càng lên cao càng ít trẻ nhưng can thiệp càng chuyên sâu. Căn cứ chọn: <b>nhu cầu, nguồn lực, đồng thuận và hướng dẫn chuyên môn</b> <span class="s">S31</span>.</p>
+ <div class="dec">
+  <p class="q">Với kinh phí hạn chế, phương án nào hợp lý?</p>
+  <button>A. Bôi véc-ni fluoride và trám bít hố rãnh cho cả 600 em cho chắc.</button>
+  <div class="fb bad" hidden>Véc-ni là để <b>cân nhắc cho nhóm nguy cơ cao theo chỉ định</b> <span class="s">S24</span>, trám bít là <b>khi có chỉ định</b> <span class="s">S27</span>. Dàn đều cho tất cả vừa sai chỉ định vừa vượt nguồn lực.</div>
+  <button data-ok>B. Toàn trường: giáo dục + căn tin + phối hợp gia đình; chải răng có giám sát theo lớp; biện pháp chuyên sâu chỉ cho nhóm nguy cơ cao; trẻ có bệnh thì kết nối điều trị.</button>
+  <div class="fb" hidden>Đúng logic “phổ cập + tăng cường” của Childsmile <span class="s">S14</span> và bảng chọn gói theo nhu cầu <span class="s">S31</span>. Nguồn lực được dồn vào chỗ cần nhất.</div>
+  <button>C. Dồn hết tiền cho khám thêm, vì khám mới phát hiện được bệnh.</button>
+  <div class="fb bad" hidden>Trường đã khám mà trẻ vẫn không được điều trị. Thêm lượt khám không sửa được chỗ đứt gãy ở khâu kết nối <span class="s">S33</span>.</div>
+ </div>
+ <div class="why"><h3>Chọn hình thức đưa dịch vụ đến trẻ <span class="s">S12</span></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Hình thức</th><th>Cách làm</th><th>Hợp với trường mình?</th></tr></thead><tbody>
+   <tr><td><b>Tại trường</b></td><td>Nhân viên nha khoa làm tại trường bằng cơ sở cố định hoặc thiết bị lưu động</td><td>Giúp trẻ có gia đình không đưa đi được</td></tr>
+   <tr><td><b>Liên kết với trường</b></td><td>Trường phát hiện nhu cầu, kết nối học sinh đến cơ sở nha khoa</td><td>Cần người theo dõi, nếu không sẽ lặp lại chuyện phiếu báo</td></tr>
+   <tr><td><b>Kết hợp</b></td><td>Dự phòng tại trường, điều trị tại cơ sở liên kết</td><td>Phù hợp: chải răng/fluoride ở trường, điều trị ở cơ sở liên kết</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:10px">Phạm vi tùy nguồn lực, nhu cầu thực tế và quy định chuyên môn.</p>
+ </div>
+</div></section>
+
+<section class="band ch" id="c5"><div class="wrap">
+ <div class="when">Tháng 9 · Chương 5</div>
+ <h2>Họp liên ngành: một nhân viên y tế không thể ôm 600 em</h2>
+ <div class="dec">
+  <p class="q">Ai nên trực tiếp đứng lớp giám sát chải răng mỗi ngày?</p>
+  <button>A. Nhân viên y tế trường, vì đó là việc chuyên môn.</button>
+  <div class="fb bad" hidden>Một người cho 600 em mỗi ngày là không bền. Đây đúng là chỗ Fit for School cho thấy: kế hoạch có nhưng thực hiện không đủ, không liên tục thì không hiệu quả <span class="s">S16</span>.</div>
+  <button data-ok>B. Giáo viên chủ nhiệm, sau khi được tập huấn; nhân viên y tế hướng dẫn, kiểm tra và hỗ trợ.</button>
+  <div class="fb" hidden>Giáo viên là người hình thành thói quen cho trẻ <span class="s">S5</span>, là tấm gương <span class="s">S8</span>; bước đầu của tổ chức chải răng có giám sát chính là <b>tập huấn người phụ trách</b> <span class="s">S32</span>.</div>
+ </div>
+ <h3>Bảng phân công <span class="s">S29</span></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Bên</th><th>Vai trò chung</th><th>Việc cụ thể ở trường mình</th></tr></thead><tbody>
+  <tr><td><b>Ngành giáo dục, nhà trường</b></td><td>Bố trí thời gian, nhân sự, điều kiện tổ chức</td><td>Xếp giờ chải răng vào lịch sinh hoạt; cử giáo viên phụ trách; quản lý căn tin</td></tr>
+  <tr><td><b>Ngành y tế, đơn vị nha khoa</b></td><td>Hướng dẫn chuyên môn, đào tạo, hỗ trợ dịch vụ</td><td>Tập huấn giáo viên; sàng lọc; fluoride chuyên biệt, trám bít theo chỉ định</td></tr>
+  <tr><td><b>Y tế cơ sở</b></td><td>Phối hợp theo dõi, kết nối chăm sóc</td><td>Nhận trẻ được chuyển đến, báo lại kết quả xử trí</td></tr>
+  <tr><td><b>Phụ huynh</b></td><td>Đồng thuận, chăm sóc tại nhà, đưa trẻ đi điều trị</td><td>Ký đồng thuận; chải răng cho con ở nhà; đưa con đi khám</td></tr>
+  <tr><td><b>Học sinh</b></td><td>Tham gia thực hành và phản hồi</td><td>Chải răng hằng ngày, góp ý về hoạt động</td></tr>
+ </tbody></table></div>
+ <p style="margin-top:10px">Phân công cụ thể theo cơ cấu tổ chức và quy định hiện hành của địa phương.</p>
+ <div class="why"><h3>Nhìn rộng hơn: 8 thành phần của trường học nâng cao sức khỏe <span class="s">S8</span></h3>
+  <p>Do <b>Allensworth và Kolbe giới thiệu năm 1987</b> — tám thành phần phối hợp <b>trong một chương trình chung</b>, không phải tám chương trình riêng bắt buộc. Phối hợp nhà trường, y tế, gia đình và cộng đồng giúp kết nối giáo dục, dự phòng, hỗ trợ và chăm sóc. Kiểm tra xem kế hoạch của bạn đã chạm tới thành phần nào <span style="font-size:14.5px;color:var(--mute)">(slide đặt 8 ví dụ quanh 8 vòng tròn; cột 2 ghép ví dụ với thành phần theo nghĩa, cột 3 là của người soạn)</span>:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Thành phần</th><th>Việc nha học đường</th><th>Kế hoạch trường mình</th></tr></thead><tbody>
+   <tr><td>Giáo dục sức khỏe</td><td>Tích hợp giáo dục răng miệng vào bài học</td><td>Có (nhóm 1)</td></tr>
+   <tr><td>Giáo dục thể chất</td><td>Phòng ngừa chấn thương miệng khi chơi thể thao</td><td>Chưa — có thể bổ sung</td></tr>
+   <tr><td>Dịch vụ sức khỏe</td><td>Khám và kết nối điều trị</td><td>Có (nhóm 3)</td></tr>
+   <tr><td>Dịch vụ dinh dưỡng</td><td>Phối hợp bếp ăn, căn-tin, giáo dục dinh dưỡng</td><td>Có — vá lỗ hổng căn tin</td></tr>
+   <tr><td>Tư vấn, tâm lý, xã hội</td><td>Hỗ trợ trẻ lo âu khi khám, trở ngại tâm lý – xã hội khi tiếp cận chăm sóc</td><td>Liên quan nhóm trẻ không đi điều trị</td></tr>
+   <tr><td>Môi trường lành mạnh, an toàn</td><td>Tạo nơi vệ sinh, tránh kỳ thị</td><td>Có — khu rửa tay</td></tr>
+   <tr><td>Sức khỏe cán bộ, nhân viên</td><td>Giáo viên làm gương</td><td>Có — giáo viên phụ trách</td></tr>
+   <tr><td>Gia đình và cộng đồng</td><td>Hỗ trợ chăm sóc tại nhà, đưa trẻ đi điều trị</td><td>Có — trọng tâm năm nay</td></tr>
+  </tbody></table></div>
+ </div>
+</div></section>
+
+<style>
+#c6{background:var(--card)}
+.trouble{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.trouble div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.trouble .p{color:var(--red);font-weight:700;display:block}.trouble .f{color:var(--teal);font-weight:700}
+.proto{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:10px}
+.proto div{background:var(--bg);border:2px solid var(--teal);border-radius:12px;padding:12px}
+.proto .n{font-size:28px;font-weight:800;color:var(--teal);line-height:1.1;white-space:nowrap}
+.proto .w{border-color:var(--red)}.proto .w .n{color:var(--red)}
+</style>
+<section class="band ch" id="c6"><div class="wrap">
+ <div class="when">Tháng 10 → tháng 3 · Chương 6</div>
+ <h2>Triển khai hằng ngày: những sự cố bạn sẽ gặp</h2>
+ <p>Tổ chức chải răng có giám sát có 5 việc <span class="s">S32</span>. Thay vì học thuộc, hãy hình dung mỗi việc để chặn một sự cố <span style="font-size:14.5px;color:var(--mute)">(dòng “sự cố” là ví dụ minh họa của người soạn; dòng “chặn bằng” là nguyên văn ý slide)</span>:</p>
+ <div class="trouble">
+  <div><span class="p">Sự cố: giáo viên hướng dẫn sai, mỗi lớp một kiểu</span><span class="f">Chặn bằng:</span> tập huấn người phụ trách.</div>
+  <div><span class="p">Sự cố: trẻ cầm nhầm bàn chải của bạn</span><span class="f">Chặn bằng:</span> bàn chải cá nhân, nhận diện rõ từng trẻ.</div>
+  <div><span class="p">Sự cố: lớp bóp nhiều kem, lớp bóp ít</span><span class="f">Chặn bằng:</span> chọn kem và lượng kem theo hướng dẫn phù hợp. Ví dụ Scotland 2026 dùng kem 1.450 ppm fluoride — cần đối chiếu hướng dẫn áp dụng tại Việt Nam.</div>
+  <div><span class="p">Sự cố: bàn chải để ẩm, chạm vào nhau</span><span class="f">Chặn bằng:</span> cấp kem, bảo quản, vệ sinh dụng cụ để hạn chế lây nhiễm chéo.</div>
+  <div><span class="p">Sự cố: tuần đầu hăng hái, tháng sau bỏ dở</span><span class="f">Chặn bằng:</span> duy trì lịch, kiểm tra và hỗ trợ định kỳ — giống Childsmile kiểm tra tuân thủ ít nhất 2 lần mỗi năm học <span class="s">S14</span>.</div>
+ </div>
+ <h3 style="margin-top:26px">Nếu trường chọn thêm súc miệng Fluor tại trường, 1 tuần 1 lần (một lựa chọn của nhóm 2) <span class="s">S24–S25</span></h3>
+ <div class="proto">
+  <div><div class="n">2 g / 1 L</div>Pha 2 g NaF trong 1 lít nước.</div>
+  <div><div class="n">7–10 ml · 2 phút</div>Mỗi học sinh súc 7–10 ml trong 2 phút.</div>
+  <div><div class="n">Súc kỹ</div>Để dung dịch tiếp xúc với các mặt răng.</div>
+  <div class="w"><div class="n">Không nuốt · 30 phút</div>Tuyệt đối không nuốt; không ăn uống hay súc lại trong 30 phút.</div>
+ </div>
+ <div class="dec">
+  <p class="q">Giáo viên hỏi: “Súc xong cho các em ra chơi uống nước luôn được không?”</p>
+  <button>A. Được, súc xong là fluoride đã bám rồi.</button>
+  <div class="fb bad" hidden>Sai quy trình: <b>không ăn uống hoặc súc lại trong vòng 30 phút</b> <span class="s">S25</span>.</div>
+  <button data-ok>B. Chưa được — trong 30 phút sau súc miệng không ăn uống hoặc súc lại.</button>
+  <div class="fb" hidden>Đúng quy trình <span class="s">S25</span>. Gợi ý của người soạn: xếp giờ súc miệng sao cho 30 phút sau đó không rơi vào giờ ăn uống — để quy trình được thực hiện đúng chứ không chỉ có trên giấy <span class="s">S16</span>.</div>
+ </div>
+</div></section>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+.path div{background:var(--card);border:2px solid var(--teal);border-radius:12px;padding:10px;font-size:14.5px;font-weight:600;position:relative}
+.path div b{display:block;font-size:22px;color:var(--teal)}
+.path div.broke{border-color:var(--red);border-style:dashed;background:var(--redbg)}.path div.broke b{color:var(--red)}
+@media(max-width:760px){.path{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band ch" id="c7"><div class="wrap">
+ <div class="when">Tháng 11 · Chương 7</div>
+ <h2>Đợt khám: theo dấu một em học sinh</h2>
+ <p class="story">Em Na, lớp 3, được phát hiện có răng cần điều trị. Năm ngoái, chuyện của Na kết thúc ở chỗ phiếu báo được bỏ vào cặp. Năm nay bạn vẽ lại con đường của em <span class="s">S33</span>:</p>
+ <div class="path">
+  <div><b>1</b>Khám và ghi nhận vấn đề</div><div><b>2</b>Thông báo cho phụ huynh</div><div class="broke"><b>3</b>Hướng dẫn địa điểm và nhu cầu chăm sóc</div><div class="broke"><b>4</b>Theo dõi việc tiếp cận dịch vụ</div><div class="broke"><b>5</b>Ghi nhận kết quả xử trí</div>
+ </div>
+ <p>Ô đỏ là chỗ trường cũ bỏ trống. Ba nguyên tắc để nối lại:</p>
+ <ul>
+  <li><b>Sàng lọc tại trường không phải là khám chẩn đoán và lập kế hoạch điều trị đầy đủ</b> — phiếu báo phải nói rõ Na cần đi đâu để được khám tiếp.</li>
+  <li><b>Hỗ trợ gia đình khó tiếp cận dịch vụ</b> — nếu bố mẹ Na không đưa đi được, cần tìm cách khác.</li>
+  <li><b>Đưa quản lý trường hợp vào chương trình</b> — có danh sách, có người hỏi lại xem Na đã đi chưa.</li>
+ </ul>
+ <div class="dec">
+  <p class="q">Hai tuần sau, bố mẹ Na vẫn chưa đưa em đi. Bước tiếp theo đúng tinh thần bài là gì?</p>
+  <button>A. Gửi lại phiếu báo lần hai rồi đóng hồ sơ.</button>
+  <div class="fb bad" hidden>Lặp lại đúng lỗi cũ. Bước 4 là <b>theo dõi việc tiếp cận dịch vụ</b>, không phải gửi giấy <span class="s">S33</span>.</div>
+  <button data-ok>B. Liên hệ gia đình, tìm hiểu rào cản, phối hợp y tế cơ sở hoặc dịch vụ tại trường để Na được điều trị, rồi ghi nhận kết quả.</button>
+  <div class="fb" hidden>Đúng: y tế cơ sở có vai trò <b>theo dõi và kết nối chăm sóc</b> <span class="s">S29</span>; dịch vụ có thể đến tận trường hoặc qua cơ sở liên kết <span class="s">S12</span>; nếu trẻ lo âu, cần hỗ trợ tâm lý – xã hội <span class="s">S8</span>. Nối trường với trạm y tế cũng là hướng của mô hình <b>Trường – Trạm</b> triển khai tại Đồng Nai năm 2026 <span class="s">S28</span>.</div>
+ </div>
+ <div class="dec">
+  <p class="q">Na có răng hàm hố rãnh sâu, đủ chỉ định trám bít. Nên làm gì trước?</p>
+  <button>A. Trám ngay trong đợt khám cho kịp.</button>
+  <div class="fb bad" hidden>Thiếu bước bắt buộc: <b>giải thích mục đích, lợi ích, quy trình cho phụ huynh và xin đồng thuận trước khi thực hiện</b> <span class="s">S27</span>.</div>
+  <button data-ok>B. Giải thích cho phụ huynh, xin đồng thuận, rồi làm theo quy trình, bảo đảm an toàn và ghi nhận kết quả.</button>
+  <div class="fb" hidden>Đúng trình tự của nhóm 4 <span class="s">S27</span>.</div>
+ </div>
+</div></section>
+
+<style>
+#c8{background:var(--tealbg)}
+.ipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.ipo div{background:var(--bg);border-radius:12px;padding:12px;border-top:5px solid var(--teal);font-size:15px}
+.ipo h3{font-size:16px;margin-bottom:.3em}
+.ipo div:nth-child(2){border-top-color:#1d4f91}.ipo div:nth-child(3){border-top-color:var(--ochre)}.ipo div:nth-child(4){border-top-color:#5b4a9e}
+@media(max-width:820px){.ipo{grid-template-columns:1fr 1fr}}@media(max-width:480px){.ipo{grid-template-columns:1fr}}
+</style>
+<section class="band ch" id="c8"><div class="wrap">
+ <div class="when">Tháng 5 · Chương 8</div>
+ <h2>Cuối năm: báo cáo thế nào cho đúng?</h2>
+ <p class="story">Ban giám hiệu muốn báo cáo lên trên: “Năm nay 100% học sinh được khám răng — chương trình thành công.”</p>
+ <div class="dec">
+  <p class="q">Bạn góp ý thế nào?</p>
+  <button>A. Đồng ý, 100% là con số rất đẹp.</button>
+  <div class="fb bad" hidden>Bài giảng nhắc: <b>không chỉ đánh giá bằng kiến thức hoặc số lượt khám</b> <span class="s">S35</span>. Trường cũ cũng khám đủ mà trẻ vẫn không được điều trị.</div>
+  <button data-ok>B. Báo cáo cả quá trình (chải răng có diễn ra đủ ngày không, trẻ cần điều trị đã được điều trị chưa) và kết quả sức khỏe (hành vi, vệ sinh răng miệng, viêm lợi, sâu răng mới).</button>
+  <div class="fb" hidden>Đúng. Theo dõi <b>cả sự tham gia lẫn mức tuân thủ tiêu chuẩn</b> <span class="s">S34</span>, và đánh giá quá trình là một phần chương trình chứ không chỉ việc cuối kỳ <span class="s">S14</span>.</div>
+ </div>
+ <h3>Hai nhóm chỉ số — đúng như slide phân loại</h3>
+ <div class="ipo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+  <div><h3>Chỉ số quá trình (5) <span class="s">S34</span></h3><b>Nguồn lực</b>: số nhân sự được tập huấn và mức sẵn có của vật tư.<br><b>Độ bao phủ</b>: tỷ lệ học sinh đủ điều kiện được tham gia.<br><b>Mức thực hiện</b>: số ngày chải răng thực tế so với số ngày dự kiến.<br><b>Chất lượng</b>: tỷ lệ lớp đạt tiêu chuẩn tổ chức.<br><b>Chăm sóc tiếp nối</b>: tỷ lệ trẻ cần điều trị đã tiếp cận dịch vụ.</div>
+  <div><h3>Chỉ số kết quả (4) <span class="s">S35</span></h3>Thay đổi hành vi chăm sóc răng miệng.<br>Tình trạng vệ sinh răng miệng và viêm lợi.<br>Sâu răng mới xuất hiện hoặc mức gia tăng sâu răng.<br>Nhu cầu điều trị chưa được đáp ứng và chênh lệch giữa các nhóm.</div>
+ </div>
+ <p class="trap"><b>Bẫy thi:</b> “chăm sóc tiếp nối” và “nguồn lực” là <b>chỉ số quá trình</b>, không phải chỉ số kết quả. Mẹo nhớ: quá trình đo <i>chương trình làm được gì</i>; kết quả đo <i>răng miệng trẻ thay đổi ra sao</i>.</p>
+ <div class="why"><h3>Ba lưu ý để không tự lừa mình <span class="s">S35</span></h3>
+  <ul><li>Không chỉ đếm kiến thức hay lượt khám.</li><li>Phân biệt <b>kết quả ngắn hạn</b> với <b>thay đổi bệnh sau thời gian theo dõi</b> (ví dụ của người soạn: hành vi có thể đổi sau vài tháng, còn sâu răng mới cần theo dõi lâu hơn).</li><li>Xem xét nhóm so sánh, thời gian theo dõi và chất lượng triển khai — kết quả kém có thể do làm chưa đủ, như Fit for School <span class="s">S16</span>.</li></ul>
+ </div>
+ <div class="why"><h3>Nhìn lại cả năm: kế hoạch đã “toàn diện” chưa? <span class="s">S9</span></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>6 yếu tố chương trình toàn diện</th><th>Đã làm ở</th></tr></thead><tbody>
+   <tr><td><b>Chính sách &amp; môi trường</b> — hỗ trợ sức khỏe trong trường học</td><td>Lịch chải răng, khu rửa tay, căn tin (chương 4, 5)</td></tr>
+   <tr><td><b>Giáo dục &amp; kỹ năng</b> — giáo dục sức khỏe và rèn kỹ năng</td><td>Nhóm 1, giáo viên tập huấn (chương 4, 5)</td></tr>
+   <tr><td><b>Hoạt động dự phòng</b> — chải răng, fluoride, trám bít hố rãnh phù hợp</td><td>Chương 4, 6, 7</td></tr>
+   <tr><td><b>Khám &amp; kết nối điều trị</b> — đánh giá nhu cầu và kết nối</td><td>Chương 7</td></tr>
+   <tr><td><b>Gia đình &amp; cộng đồng</b> — khuyến khích tham gia</td><td>Phân công phụ huynh (chương 5), theo dõi em Na (chương 7)</td></tr>
+   <tr><td><b>Theo dõi &amp; cải tiến</b> — đánh giá và cải tiến chương trình</td><td>Chương 8</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="why"><h3>Đáp án gợi ý cho bài thảo luận nhóm <span class="s">S36</span></h3>
+  <p style="font-size:14.5px;color:var(--mute)">Chỉ dùng dữ kiện của S36 (600 học sinh, 1 nhân viên y tế, kinh phí hạn chế, có khu rửa tay, phụ huynh không đưa trẻ đi điều trị). Đây là một lời giải hợp lý ghép từ slide, không phải đáp án duy nhất.</p>
+  <ul><li><b>2 vấn đề ưu tiên:</b> chưa có thực hành dự phòng dù có khu rửa tay; trẻ không đến được điều trị sau phiếu báo (chương 2).</li>
+  <li><b>3 hoạt động năm đầu:</b> chải răng có giám sát với kem fluoride gắn giờ rửa tay; giáo dục lồng ghép sinh hoạt lớp do giáo viên đã tập huấn; khám sàng lọc + con đường chăm sóc tiếp nối 5 bước (chương 4, 6, 7).</li>
+  <li><b>Phân công:</b> nhà trường – y tế – phụ huynh như bảng ở chương 5.</li>
+  <li><b>2 chỉ số quá trình:</b> mức thực hiện; tỷ lệ trẻ cần điều trị đã tiếp cận dịch vụ. <b>2 chỉ số kết quả:</b> vệ sinh răng miệng và viêm lợi; nhu cầu điều trị chưa đáp ứng.</li>
+  <li><b>1 giải pháp cho trẻ khó khăn:</b> hỗ trợ gia đình khó tiếp cận và đưa dịch vụ đến trường (tại trường hoặc kết hợp), kèm bộ dụng cụ dùng ở trường và ở nhà (S12, S18, S33).</li></ul>
+ </div>
+</div></section>
+
+<style>
+.law{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.law div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.law b.y{font-size:24px;color:var(--ochre);display:block;line-height:1.1}
+.tl{border-left:3px solid var(--teal);margin:10px 0 0 6px}
+.tl div{position:relative;padding:4px 0 10px 20px;font-size:15.5px}
+.tl div::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl time{font-weight:800;color:var(--teal);display:inline-block;min-width:6.4em;white-space:nowrap}
+</style>
+<section class="band ch" id="vn"><div class="wrap">
+ <div class="when">Ngoài lề · khi phải trình đề xuất lên Phòng/Sở</div>
+ <h2>Bạn dựa vào đâu để đề xuất? Bối cảnh Việt Nam</h2>
+ <div class="law">
+  <div><b class="y">1987</b><b>Thông tư liên bộ 23/TT-LB</b> quy định nhiệm vụ và tổ chức công tác nha học đường. <span style="color:var(--red);font-weight:700">Văn bản đã hết hiệu lực</span> — chỉ là mốc lịch sử, đừng trích làm căn cứ <span class="s">S21</span>.</div>
+  <div><b class="y">2021</b><b>QĐ 5628/QĐ-BYT</b>: đề án nâng cao năng lực Răng Hàm Mặt và dự phòng cộng đồng giai đoạn 2021–2030 <span class="s">S21</span>.</div>
+  <div><b class="y">2024</b><b>QĐ 2616/QĐ-BYT</b>: kế hoạch sức khỏe học đường gắn với y tế cơ sở đến năm 2026, gồm chăm sóc răng miệng học sinh <span class="s">S21</span>. Văn bản phù hợp nhất để viện dẫn khi đề xuất nối trường với y tế cơ sở (nhận xét của người soạn).</div>
+ </div>
+ <div class="grid" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:20px">
+  <div><h3>Ta đã đi một chặng dài <span class="s">S20</span></h3>
+   <div class="tl">
+    <div><time>1967</time>Sài Gòn: 8 phòng nha ở 4 trường tiểu học và 4 trường trung học.</div>
+    <div><time>1971</time>Thành lập trường đào tạo nữ cán sự nha khoa.</div>
+    <div><time>1973</time>Phòng Nha học đường lập ở 2 trường tiểu học.</div>
+    <div><time>1975</time>Thành lập ngành Nha học đường.</div>
+    <div><time>1979–1980</time>Phòng Nha học đường chuyên giáo dục nha khoa, súc miệng với fluor, khám và điều trị sớm.</div>
+    <div><time>1981</time>Mở ngành Nha học đường tại THKTYTW 1 Hải Dương.</div>
+    <div><time>1983</time>Mở ngành Nha học đường tại THKTYTW 2 Đà Nẵng.</div>
+    <div><time>3/1984</time>Sơ kết; điều chỉnh đối tượng, nội dung, hoạt động.</div>
+    <div><time>10/1987</time>Thông tư liên bộ quy định nhiệm vụ, tổ chức và thực hiện nha học đường (S21 gọi tên: Thông tư liên bộ 23/TT-LB, nay đã hết hiệu lực).</div>
+    <div><time>14/12/2012</time>Đưa Nha học đường vào Chương trình mục tiêu y tế quốc gia.</div>
+   </div>
+   <p style="margin-top:8px">Từ những phòng nha ban đầu → tổ chức, đào tạo → chính sách quốc gia.</p></div>
+  <div><h3>Gần đây <span class="s">S28</span></h3>
+   <ul><li><b>2024:</b> nghiệm thu tài liệu hướng dẫn chăm sóc sức khỏe răng miệng cho chương trình nha học đường.</li><li><b>2025:</b> tập huấn kiến thức RHM cơ bản và nghiệp vụ nha học đường cho nhân viên y tế trường học, giáo viên.</li><li><b>2026:</b> triển khai mô hình <b>Trường – Trạm</b> tại Đồng Nai.</li></ul>
+   <p class="trap"><b>Nhưng:</b> các hoạt động này còn đơn lẻ, chưa bao phủ toàn quốc. Trường của bạn chính là một mảnh ghép.</p>
+   <h3>WHO định hướng — kế hoạch của bạn đã đạt chưa? <span class="s">S10–S11</span></h3>
+   <ul><li>Lồng sức khỏe răng miệng vào hoạt động nâng cao sức khỏe trường học → <b>chương 5</b></li><li>Giáo dục + thực hành kỹ năng + môi trường hỗ trợ → <b>chương 4, 6</b></li><li>Nối trường – gia đình – dịch vụ y tế → <b>chương 5, 7</b></li><li>Chú ý nhóm nhu cầu cao → <b>tầng trên của gói can thiệp</b></li><li>Cơ chế theo dõi, các bên cùng tham gia → <b>chương 8</b></li></ul>
+   <p style="font-size:15px">WHO nhấn mạnh kết hợp giáo dục, môi trường, chính sách, dịch vụ và quan hệ cộng đồng.</p></div>
+ </div>
+</div></section>
+
+<style>
+#on{background:var(--hero);color:#fff}
+#on .dec{background:#fff;color:#12324a;border-color:#ffd58a}
+#on .dec button{background:#fff;color:#12324a;border-color:#d5e4e6}
+#on .dec .fb{background:#f6fafa;color:#12324a}
+#on .dec button.ok{background:#e3f4f1;border-color:#0f766e}#on .dec button.no{background:#fdeceb;border-color:#b3261e}
+#on .s{color:#0f766e;border-color:#0f766e}
+.check{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.check div{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+#score{font-weight:800;color:#ffd58a}
+</style>
+<section class="band" id="on"><div class="wrap">
+ <h2>Ôn thi: câu hỏi kiểu tình huống</h2>
+ <p>Đã chọn <span id="score">0</span> câu đúng ở lần chọn đầu tiên trong cả trang.</p>
+ <div class="dec"><p class="q">Một chương trình có đủ giáo dục, khám, fluoride nhưng không ai theo dõi xem hoạt động có diễn ra đều không. Theo bảng 6 dấu hiệu toàn diện, chương trình thiếu yếu tố nào?</p>
+  <button>A. Chính sách và môi trường</button><div class="fb bad" hidden>Không — thiếu ở khâu đánh giá.</div>
+  <button data-ok>B. Theo dõi và cải tiến</button><div class="fb" hidden>Đúng. Sáu yếu tố: chính sách &amp; môi trường · giáo dục &amp; kỹ năng · hoạt động dự phòng · khám &amp; kết nối điều trị · gia đình &amp; cộng đồng · theo dõi &amp; cải tiến <span class="s">S9</span>.</div>
+  <button>C. Gia đình và cộng đồng</button><div class="fb bad" hidden>Không — tình huống không nói về gia đình.</div></div>
+ <div class="dec"><p class="q">Mô hình nào minh họa rõ nhất “phân bổ nguồn lực theo nhu cầu”?</p>
+  <button>A. Vanuatu</button><div class="fb bad" hidden>Vanuatu nổi bật ở liên kết trường – gia đình.</div>
+  <button data-ok>B. Childsmile – Scotland</button><div class="fb" hidden>Đúng: phổ cập kết hợp ưu tiên nhóm bất lợi → phân bổ nguồn lực theo nhu cầu <span class="s">S19</span>.</div>
+  <button>C. Hoa Kỳ</button><div class="fb bad" hidden>Hoa Kỳ nổi bật ở con đường từ phát hiện đến điều trị.</div></div>
+ <div class="dec"><p class="q">Chỉ số “số ngày chải răng thực tế so với số ngày dự kiến” là chỉ số gì?</p>
+  <button>A. Độ bao phủ</button><div class="fb bad" hidden>Độ bao phủ là tỷ lệ học sinh đủ điều kiện được tham gia.</div>
+  <button>B. Chất lượng</button><div class="fb bad" hidden>Chất lượng là tỷ lệ lớp đạt tiêu chuẩn tổ chức.</div>
+  <button data-ok>C. Mức thực hiện</button><div class="fb" hidden>Đúng <span class="s">S34</span>.</div></div>
+ <div class="dec"><p class="q">Văn bản nào hiện đã hết hiệu lực?</p>
+  <button data-ok>A. Thông tư liên bộ 23/TT-LB (1987)</button><div class="fb" hidden>Đúng — chỉ còn là mốc lịch sử <span class="s">S21</span>.</div>
+  <button>B. QĐ 5628/QĐ-BYT (2021)</button><div class="fb bad" hidden>Đề án giai đoạn 2021–2030.</div>
+  <button>C. QĐ 2616/QĐ-BYT (2024)</button><div class="fb bad" hidden>Kế hoạch đến năm 2026.</div></div>
+ <div class="dec"><p class="q">Mô hình 8 thành phần được hiểu đúng là:</p>
+  <button>A. Tám chương trình độc lập, trường phải làm đủ cả tám</button><div class="fb bad" hidden>Bài nhấn mạnh: không phải tám chương trình độc lập bắt buộc.</div>
+  <button data-ok>B. Tám thành phần phối hợp trong một chương trình chung (Allensworth và Kolbe, 1987)</button><div class="fb" hidden>Đúng <span class="s">S8</span>.</div></div>
+ <div class="dec"><p class="q">Trong súc miệng Fluor ở trường, chi tiết nào SAI?</p>
+  <button>A. Pha 2 g NaF trong 1 lít nước</button><div class="fb bad" hidden>Chi tiết này đúng.</div>
+  <button data-ok>B. Mỗi em súc 15 ml trong 1 phút</button><div class="fb" hidden>Đúng là sai: phải là 7–10 ml trong 2 phút <span class="s">S25</span>.</div>
+  <button>C. Không ăn uống hoặc súc lại trong 30 phút</button><div class="fb bad" hidden>Chi tiết này đúng.</div></div>
+ <div class="dec"><p class="q">Bằng chứng từ Fit for School cho thấy điều gì?</p>
+  <button>A. Chỉ chải răng học đường đã đủ giảm rõ sâu răng</button><div class="fb bad" hidden>Ngược lại: nhóm chỉ chải răng không có lợi ích dự phòng sâu răng rõ.</div>
+  <button data-ok>B. Hiệu quả phụ thuộc triển khai; kết quả tốt hơn khi bổ sung fluoride chuyên biệt hoặc điều trị cấp thiết</button><div class="fb" hidden>Đúng <span class="s">S16</span>.</div></div>
+ <div class="dec"><p class="q">“Tỷ lệ trẻ cần điều trị đã tiếp cận dịch vụ” thuộc nhóm chỉ số nào?</p>
+  <button>A. Chỉ số kết quả</button><div class="fb bad" hidden>Bẫy hay gặp. Chỉ số kết quả là hành vi, vệ sinh răng miệng – viêm lợi, sâu răng mới, nhu cầu điều trị chưa đáp ứng <span class="s">S35</span>.</div>
+  <button data-ok>B. Chỉ số quá trình (chăm sóc tiếp nối)</button><div class="fb" hidden>Đúng <span class="s">S34</span>.</div></div>
+ <div class="dec"><p class="q">Đặc điểm nào thuộc “tiếp cận toàn diện” chứ không phải “tiếp cận đơn lẻ”?</p>
+  <button>A. Khám hoặc truyền thông theo đợt</button><div class="fb bad" hidden>Đó là tiếp cận đơn lẻ <span class="s">S10</span>.</div>
+  <button>B. Đếm số lượng hoạt động</button><div class="fb bad" hidden>Đó là tiếp cận đơn lẻ <span class="s">S10</span>.</div>
+  <button data-ok>C. Tác động thêm đến gia đình và môi trường</button><div class="fb" hidden>Đúng <span class="s">S10</span>.</div></div>
+ <div class="dec"><p class="q">Ba hình thức tổ chức dịch vụ nha học đường là?</p>
+  <button data-ok>A. Tại trường · liên kết với trường · kết hợp</button><div class="fb" hidden>Đúng; phạm vi tùy nguồn lực, nhu cầu thực tế và quy định chuyên môn <span class="s">S12</span>.</div>
+  <button>B. Tại trường · tại nhà · tại bệnh viện</button><div class="fb bad" hidden>Không có trong bài <span class="s">S12</span>.</div></div>
+ <details style="margin-top:18px;background:rgba(255,255,255,.12);border:0;color:#fff"><summary>5 mục tiêu học tập của bài <span class="s" style="color:#ffd58a;border-color:#ffd58a">S2</span> nằm ở đâu trên trang?</summary>
+  <ul><li>Khái niệm, mục tiêu, thành phần → chương 1, 2, 5</li><li>So sánh mô hình thế giới → chương 3</li><li>Mốc chính và định hướng tại Việt Nam → phần “Bạn dựa vào đâu để đề xuất?”</li><li>Đề xuất can thiệp phù hợp điều kiện một trường → chương 2, 4, 5, 6, 7</li><li>Chọn chỉ số theo dõi, đánh giá → chương 8</li></ul></details>
+ <h3 style="margin-top:26px;color:#ffd58a">Bốn điều khép lại bài <span class="s" style="color:#ffd58a;border-color:#ffd58a">S37</span></h3>
+ <div class="check"><div>Kết hợp giáo dục, môi trường hỗ trợ, dự phòng và kết nối điều trị.</div><div>Vận dụng bài học quốc tế theo điều kiện thực tế Việt Nam.</div><div>Phối hợp nhà trường, ngành y tế và y tế cơ sở.</div><div>Đánh giá độ bao phủ, chất lượng thực hiện, kết quả sức khỏe và công bằng.</div></div>
+</div></section>
+
+<script>
+{
+ let score=0;const sc=document.getElementById('score');
+ document.querySelectorAll('.dec').forEach(d=>{
+  const btns=[...d.querySelectorAll('button')];let done=false;
+  btns.forEach(b=>b.addEventListener('click',()=>{
+   d.querySelectorAll('.fb').forEach(f=>f.hidden=true);
+   btns.forEach(x=>x.classList.remove('ok','no'));
+   b.classList.add(b.hasAttribute('data-ok')?'ok':'no');
+   const fb=b.nextElementSibling;if(fb&&fb.classList.contains('fb'))fb.hidden=false;
+   if(!done){done=true;if(b.hasAttribute('data-ok')){score++;sc.textContent=score;}}
+  }));
+ });
+}
+</script>
+</body>
+</html>

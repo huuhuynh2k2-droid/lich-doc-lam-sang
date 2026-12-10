@@ -37,7 +37,7 @@ Tab **Lớp học** trong app liệt kê các lớp khai báo ở `classes` tron
 
 ## Ôn thi Nha cộng đồng (thư mục `on-thi-nha-cong-dong/`)
 
-App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (196 thẻ, 4 bài), lặp lại ngắt quãng, có % hoàn thành từng bài — mở tại `/lich-doc-lam-sang/on-thi-nha-cong-dong/`.
+App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (244 thẻ, 5 bài; Bài 17 có trang học `bai-17-nha-hoc-duong.html`), lặp lại ngắt quãng, có % hoàn thành từng bài — mở tại `/lich-doc-lam-sang/on-thi-nha-cong-dong/`.
 
 - `on-thi-nha-cong-dong/cards.js`: nội dung thẻ Claude soạn. Không đổi mã thẻ đã có vì tiến độ lưu theo mã.
 - Tiến độ lưu ở localStorage của từng máy.
