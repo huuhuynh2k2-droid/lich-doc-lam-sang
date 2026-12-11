@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xử lý bề mặt gốc răng</title>
+<meta name="claude:search" content="Chuyên đề nha chu tiếng Việt về kỹ thuật xử lý bề mặt gốc răng (lấy cao răng dưới nướu, scaling and root planing, root surface debridement, subgingival instrumentation). Trang đọc có mục lục, bảng số liệu và trích dẫn DOI từ guideline EFP S3, tổng quan hệ thống và các nghiên cứu kinh điển, có đánh dấu bài chưa đọc toàn văn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: một cột đọc ~70 ký tự, mục lục gọn ở đầu, bảng cuộn ngang riêng */
+:root{--bg:#f4f7f7;--surface:#fff;--ink:#16262b;--muted:#53666c;--accent:#0b6b63;--line:#d5dfe0;--warn:#8a5200;--warnbg:#fff1d2;--tint:#e6f2f0;
+--display:"Lora",Georgia,serif;--body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f181b;--surface:#162327;--ink:#e3ebec;--muted:#9db0b5;--accent:#62d1c5;--line:#2a3c41;--warn:#f1c466;--warnbg:#3a2e10;--tint:#17302f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f181b;--surface:#162327;--ink:#e3ebec;--muted:#9db0b5;--accent:#62d1c5;--line:#2a3c41;--warn:#f1c466;--warnbg:#3a2e10;--tint:#17302f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body)}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.25}
+h1{font-size:2rem;margin:.2rem 0 .6rem}
+h2{font-size:1.45rem;margin:3rem 0 .8rem;padding-top:1rem;border-top:2px solid var(--accent)}
+h3{font-size:1.1rem;margin:1.8rem 0 .4rem}
+p{margin:.6rem 0}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lead{color:var(--muted)}
+.part{font:600 .8rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.4rem}
+.nf{font:500 .68rem/1 var(--body);font-style:normal;color:var(--warn);background:var(--warnbg);border-radius:3px;padding:.12em .4em;margin-left:.15em;white-space:nowrap;vertical-align:.1em}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.box.key{border-left:4px solid var(--accent);background:var(--tint)}
+.box.tb{border-left:4px solid var(--warn)}
+.box h4{margin:0 0 .3rem;font:600 .95rem/1.4 var(--body)}
+.box ul,.box ol{margin:.3rem 0;padding-left:1.2rem}
+li{margin:.25rem 0}
+nav{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1.2rem 0}
+nav ol{margin:.2rem 0;padding-left:1.2rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums;min-width:34rem}
+th,td{padding:.5rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--tint)}
+tr:last-child td{border-bottom:0}
+.up{color:#1b7a3e}.down{color:#b3261e}.mid{color:var(--warn)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up{color:#7fd69a}:root:not([data-theme="light"]) .down{color:#ff9a90}}
+:root[data-theme="dark"] .up{color:#7fd69a}:root[data-theme="dark"] .down{color:#ff9a90}
+.small{font-size:.86rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<span class="part">Chuyên đề nha chu</span>
+<h1>Xử lý bề mặt gốc răng</h1>
+
+<nav aria-label="Mục lục">
+<b>Mục lục</b>
+<ol>
+<li><a href="#p1">Cơ sở sinh học và sự chuyển dịch quan điểm điều trị</a></li>
+<li><a href="#p2">Trên bệnh nhân: từ nhận diện ca khó đến làm sạch xong</a></li>
+<li><a href="#p3">Sau khi làm: báo trước, tái đánh giá và quyết định bước tiếp</a></li>
+</ol>
+</nav>
+
+<!-- ================= PHẦN 1 ================= -->
+<h2 id="p1"><span class="part">Phần 1</span>Cơ sở sinh học và sự chuyển dịch quan điểm điều trị</h2>
+
+<h3>1.1 Bốn thuật ngữ: khi nào dùng từ nào</h3>
+<p>Bốn từ này khác nhau ở hai câu hỏi: <b>làm ở đâu</b> (trên nướu hay trong túi) và <b>lấy đi cái gì</b> (chỉ vôi và mảng bám, hay lấy cả cement).</p>
+<div class="tw"><table>
+<tr><th>Thuật ngữ</th><th>Nghĩa là làm gì</th><th>Dùng từ này khi</th></tr>
+<tr><td><b>Scaling</b><br>cạo vôi</td><td>Lấy vôi và mảng bám. Không đụng tới cement</td><td>Bệnh nhân viêm nướu hoặc lấy vôi định kỳ, không có túi nha chu. Cũng dùng cho phần lấy vôi trên nướu ở bước 1</td></tr>
+<tr><td><b>Root planing</b><br>nạo láng gốc răng</td><td>Nạo gốc răng trong túi, cố ý lấy cả lớp cement cho tới khi cứng và nhẵn</td><td>Chỉ khi nói về quan điểm cũ, hoặc khi đọc tài liệu cũ và tài liệu Mỹ viết “SRP” (scaling and root planing). Không dùng để gọi việc mình làm hôm nay</td></tr>
+<tr><td><b>Root surface debridement</b><br>làm sạch bề mặt gốc răng</td><td>Làm sạch gốc răng trong túi: phá màng sinh học, lấy vôi, <b>giữ lại cement</b></td><td>Bệnh nhân viêm nha chu có túi, khi muốn nhấn mạnh là mình không nạo cement. Từ này ra đời để phân biệt với root planing (<a href="https://doi.org/10.1111/j.1600-051x.1986.tb00877.x">Moore 1986</a><i class="nf">tóm tắt</i>)</td></tr>
+<tr><td><b>Subgingival instrumentation</b><br>xử lý dụng cụ dưới nướu</td><td>Cùng một việc với dòng trên, gọi bằng tên chính thức hiện nay</td><td>Khi viết báo cáo, trình bày, dẫn guideline. Đây là tên của bước 2 trong guideline EFP (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>; <a href="https://doi.org/10.1111/jcpe.13245">Suvan 2020</a>)</td></tr>
+</table></div>
+<p><b>Ba tình huống để nhớ:</b></p>
+<ul>
+<li>Bệnh nhân viêm nướu, nhiều vôi, không có túi: mình làm <b>scaling</b>.</li>
+<li>Bệnh nhân viêm nha chu, túi 5–6 mm: mình làm <b>subgingival instrumentation</b> (cũng gọi là root surface debridement).</li>
+<li>Đọc bài báo thấy “SRP”: hiểu là điều trị không phẫu thuật trong túi nói chung; bài càng cũ thì càng có nghĩa là nạo cả cement.</li>
+</ul>
+
+<h3>1.2 Giả thuyết nội độc tố và nạo láng kinh điển</h3>
+<p>Nạo láng tích cực có nguồn gốc từ ý tưởng rằng lipopolysaccharide (LPS) của vi khuẩn gắn chặt vào cement và cản trở lành thương. Bài báo mở đầu cho hướng này mô tả nội độc tố “gắn với cement” và hoạt tính sinh học của nó (<a href="https://doi.org/10.1902/jop.1974.45.9.672">Aleo 1974</a><i class="nf">tóm tắt</i>). Hệ quả lâm sàng là phải lấy hết lớp cement lộ trong túi cho tới khi bề mặt cứng và nhẵn như thủy tinh.</p>
+
+<h3>1.3 Ba dòng bằng chứng làm đổi quan điểm</h3>
+<p><b>LPS nằm nông và bám lỏng.</b> Trên tiêu bản mô học, các cấu trúc nghi có nguồn gốc vi khuẩn chỉ xâm nhập 3–7 µm vào bề mặt cement, và chỉ thấy ở 12 trong 36 răng bệnh (<a href="https://doi.org/10.1111/j.1600-051x.1982.tb02066.x">Daly 1982</a><i class="nf">tóm tắt</i>). Khi định lượng, 99% LPS trên bề mặt gốc răng bệnh lấy đi được bằng thao tác tương đối nhẹ, và các tác giả kết luận có thể làm sạch gốc răng hiệu quả mà không cần dụng cụ tay kiểu truyền thống (<a href="https://doi.org/10.1111/j.1600-051x.1986.tb00877.x">Moore 1986</a><i class="nf">tóm tắt</i>).</p>
+<p><b>Không lấy cement vẫn lành thương như nhau.</b> Trong thử nghiệm trên 11 bệnh nhân viêm nha chu trung bình đến nặng, sau khi lật vạt, nửa hàm chứng được cạo và nạo láng để lấy hết cement bằng dụng cụ tay và mũi kim cương, nửa hàm thử chỉ được làm sạch mà giữ lại cement. Sau 6, 12 và 24 tháng, mức tăng bám dính tương đương ở hai nhóm và rõ nhất ở túi sâu ban đầu (<a href="https://doi.org/10.1111/j.1600-051x.1988.tb01601.x">Nyman 1988</a><i class="nf">tóm tắt</i>). Chi tiết thao tác ở nhóm thử (đánh bóng bằng đài cao su, lấy vôi cẩn thận) tôi nhớ từ bài gốc nhưng chưa đối chiếu được trong tóm tắt.</p>
+<p><b>Một lần xử lý kỹ là đủ ở phần lớn vị trí.</b> Ở răng một chân có túi sâu tới 11 mm, kiểm soát mảng bám kết hợp một lần làm sạch dưới nướu bằng siêu âm cho kết quả không kém ba lần làm cách nhau 3 tháng (<a href="https://doi.org/10.1111/j.1600-051x.1984.tb00839.x">Badersten 1984</a><i class="nf">tóm tắt</i>).</p>
+
+<h3>1.4 Cái giá của việc nạo quá tay</h3>
+<p>Lượng mô gốc răng mất đi tăng theo lực và số nhát. Trong thực nghiệm in vitro, sau 40 nhát curette, gốc răng mất trung bình 148,7 µm ở lực thấp (3,04 N mỗi nhát) và 343,3 µm ở lực cao (8,48 N). Năm nhát đầu lấy đi 6,8 µm mỗi nhát ở lực thấp và 20,6 µm ở lực cao (<a href="https://doi.org/10.1902/jop.1991.62.12.750">Zappa 1991</a><i class="nf">tóm tắt</i>). Một thực nghiệm khác ghi nhận cement bị lấy hết ở đa số răng từ khoảng 20 nhát trở lên (<a href="https://doi.org/10.1902/jop.1990.61.5.293">Coldiron 1990</a><i class="nf">tóm tắt</i>). So với lớp nhiễm chỉ dày vài micromet ở mục 1.3, nạo láng kinh điển lấy đi nhiều mô hơn cần thiết hàng chục lần.</p>
+<p>Về lâm sàng, mất mô gốc răng đi cùng ê buốt sau điều trị. Tổng quan hệ thống của von Troil ghi nhận tỷ lệ nhạy cảm gốc răng 9–23% trước điều trị và 54–55% sau cạo vôi, nạo láng dưới nướu; cường độ tăng trong 1–3 tuần đầu rồi giảm (<a href="https://doi.org/10.1034/j.1600-051x.29.s3.10.x">von Troil 2002</a>). Chỉ hai nghiên cứu đạt tiêu chuẩn chọn, với 11 và 35 bệnh nhân, theo dõi 8 và 4 tuần, không có thử nghiệm ngẫu nhiên nào, nên bằng chứng yếu. Bài này không giải thích cơ chế.</p>
+
+<h3>1.5 Hiệu quả lâm sàng của xử lý dưới nướu</h3>
+<p>Xử lý dưới nướu là can thiệp có khuyến cáo mạnh nhất trong điều trị viêm nha chu. Guideline EFP S3 khuyến cáo thực hiện (mức A, đồng thuận tuyệt đối) dựa trên tổng quan hệ thống gồm 19 thử nghiệm ngẫu nhiên (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>; <a href="https://doi.org/10.1111/jcpe.13245">Suvan 2020</a>).</p>
+<div class="tw"><table>
+<tr><th>Kết cục ở 6–8 tháng (Suvan 2020)</th><th>Giá trị</th><th>KTC 95%</th></tr>
+<tr><td>Giảm độ sâu túi, tất cả vị trí</td><td>1,7 mm</td><td>1,3–2,1</td></tr>
+<tr><td>Giảm độ sâu túi, túi nông 4–6 mm</td><td>1,6 mm</td><td>1,3–1,8</td></tr>
+<tr><td>Giảm độ sâu túi, túi sâu ≥7 mm</td><td>2,6 mm</td><td>1,1–3,1</td></tr>
+<tr><td>Tỷ lệ túi đóng</td><td>74%</td><td>64–85</td></tr>
+<tr><td>Giảm chảy máu khi thăm khám</td><td>62,7%</td><td>không báo cáo</td></tr>
+</table></div>
+<p class="small">Lưu ý khi dùng bảng này: chỉ có một thử nghiệm so sánh trực tiếp với làm sạch trên nướu đơn thuần, nên các con số là so sánh trước và sau điều trị gộp từ 11 nghiên cứu, phân tích hậu kiểm, có nguy cơ sai lệch công bố. Phần thảo luận của bài ghi 1,5 mm cho túi nông, khác với 1,6 mm ở phần kết quả.</p>
+<p>Các nghiên cứu kinh điển cho thấy cùng hướng. Ở túi 4–7 mm trên răng trước và răng cối nhỏ, cải thiện diễn ra chủ yếu trong 4–5 tháng đầu, không khác nhau giữa dụng cụ tay và siêu âm hay giữa hai người làm; số vị trí sâu ≥6 mm giảm từ 106 xuống 13 sau 13 tháng (<a href="https://doi.org/10.1111/j.1600-051x.1981.tb02024.x">Badersten 1981</a><i class="nf">tóm tắt</i>).</p>
+<p><b>Túi nông thì mất bám dính.</b> Khái niệm “độ sâu thăm dò tới hạn” cho biết ngưỡng mà dưới đó can thiệp gây mất bám dính: 2,9 mm với cạo vôi, nạo láng và 4,2 mm khi kết hợp phẫu thuật vạt Widman cải tiến. Cùng nghiên cứu này kết luận mức vệ sinh răng miệng của bệnh nhân quyết định kết quả nhiều hơn phương pháp điều trị (<a href="https://doi.org/10.1111/j.1600-051x.1982.tb02099.x">Lindhe 1982</a><i class="nf">tóm tắt</i>). Theo dõi 5 năm trên 90 bệnh nhân cũng thấy ở túi 1–3 mm, điều trị không phẫu thuật gây mất bám dính ít hơn phẫu thuật; ở túi 7–12 mm các phương pháp không khác nhau có ý nghĩa (<a href="https://doi.org/10.1111/j.1600-051x.1987.tb02249.x">Ramfjord 1987</a><i class="nf">tóm tắt</i>).</p>
+
+<h3>1.6 Lành thương sau xử lý</h3>
+<p>Độ sâu túi giảm do ba thành phần: nướu co khi hết phù viêm, mô liên kết săn lại làm đầu cây đo không xuyên qua được, và bám dính biểu mô dài. Bằng chứng mô học cho thành phần thứ hai: ở túi sâu hơn 4 mm chưa điều trị, đầu đo xuyên trung bình 0,29 mm vào mô liên kết dưới biểu mô kết nối; sau điều trị, đầu đo dừng 0,31 mm phía trên mức bám dính mô liên kết, bên trong biểu mô kết nối (<a href="https://doi.org/10.1111/j.1600-051x.1980.tb01946.x">Magnusson 1980</a><i class="nf">tóm tắt</i>). Vì vậy “tăng bám dính lâm sàng” sau điều trị không phẫu thuật không đồng nghĩa với tái tạo dây chằng nha chu.</p>
+
+<h3>1.7 Vị trí trong phác đồ bốn bước của EFP</h3>
+<div class="tw"><table>
+<tr><th>Bước</th><th>Nội dung</th><th>Liên quan tới gốc răng</th></tr>
+<tr><td>1</td><td>Thay đổi hành vi, kiểm soát mảng bám trên nướu và yếu tố nguy cơ</td><td>Điều kiện tiên quyết</td></tr>
+<tr><td>2</td><td>Kiểm soát màng sinh học và vôi dưới nướu, có hoặc không có hỗ trợ</td><td>Xử lý bề mặt gốc răng không phẫu thuật, chỉ ở răng có mất bám dính hoặc túi nha chu</td></tr>
+<tr><td>3</td><td>Điều trị các vị trí không đáp ứng: túi ≥4 mm còn chảy máu hoặc túi ≥6 mm</td><td>Xử lý lại dưới nướu hoặc phẫu thuật vạt tiếp cận, cắt bỏ, tái tạo</td></tr>
+<tr><td>4</td><td>Chăm sóc nha chu duy trì, cách 3 đến tối đa 12 tháng</td><td>Làm sạch chuyên nghiệp định kỳ, xử lý lại vị trí tái phát</td></tr>
+</table></div>
+<p class="small">Nguồn: <a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>. Guideline có một bản đính chính (doi 10.1111/jcpe.13403) mà tôi chưa mở được để xem có thay đổi con số nào không.</p>
+
+<div class="box key">
+<h4>Tóm lại phần 1</h4>
+<ul>
+<li>Mục tiêu hiện nay: phá màng sinh học và lấy vôi răng, bảo tồn cement. Bề mặt “nhẵn như thủy tinh” không còn là đích.</li>
+<li>Hiệu quả trung bình: giảm túi 1,7 mm, đóng khoảng ba phần tư số túi sau 6–8 tháng.</li>
+<li>Không đưa dụng cụ vào rãnh nướu lành hoặc túi nông dưới 3 mm.</li>
+</ul>
+</div>
+
+<!-- ================= PHẦN 2 ================= -->
+<h2 id="p2"><span class="part">Phần 2</span>Trên bệnh nhân: từ nhận diện ca khó đến làm sạch xong</h2>
+
+<div class="box">
+<h4>Đường đi của một bệnh nhân, từ lúc ngồi lên ghế</h4>
+<ol>
+<li><b>Khám và rà trước vị trí khó</b> (mục 2.1).</li>
+<li><b>Chọn dụng cụ cho ca này</b> (mục 2.2), nắm cách dùng dụng cụ tay (2.3) và siêu âm (2.4).</li>
+<li><b>Làm sạch theo trình tự bảy bước</b> (mục 2.5).</li>
+<li><b>Biết giới hạn của việc mình vừa làm</b> (mục 2.6) và các công nghệ giúp tiếp cận tốt hơn (2.7).</li>
+<li><b>Báo trước cho bệnh nhân trước khi ra về</b> (mục 3.1).</li>
+<li><b>Hẹn tái đánh giá</b> (mục 3.2).</li>
+<li><b>Đọc kết quả và quyết định bước tiếp</b> (mục 3.3).</li>
+</ol>
+</div>
+
+<h3>2.1 Trước khi làm: nhận diện vị trí và bệnh nhân khó</h3>
+<p>Việc đầu tiên, khi đã có biểu đồ nha chu và phim, là biết trước chỗ nào dễ thất bại, để chọn dụng cụ, chọn người làm và nói trước với bệnh nhân. Có ba nhóm cần rà: vùng chẽ, các đặc điểm giải phẫu khác, và yếu tố thuộc về người làm và bệnh nhân.</p>
+<h4>a) Vùng chẽ chân răng</h4>
+<p>Chẽ là nơi dụng cụ thường không vào lọt. Đo trên 114 răng cối lớn thứ nhất hàm trên và 103 răng hàm dưới, đường kính lối vào chẽ nhỏ hơn bề rộng mặt lưỡi của các curette thông dụng ở 58% số chẽ; lối vào phía ngoài có xu hướng hẹp hơn các lối vào khác (<a href="https://doi.org/10.1902/jop.1979.50.1.23">Bower 1979</a><i class="nf">tóm tắt</i>). Trên 50 răng cối có chỉ định nhổ, cả người làm nhiều và ít kinh nghiệm đều đạt bề mặt sạch vôi thường xuyên hơn khi có vạt, và người kinh nghiệm hơn làm tốt hơn (<a href="https://doi.org/10.1902/jop.1989.60.7.402">Fleischer 1989</a><i class="nf">tóm tắt</i>).</p>
+<p>Hệ quả lâm sàng đo được: vị trí túi nằm ở răng nhiều chân làm giảm xác suất đóng túi sau điều trị không phẫu thuật, cùng với hút thuốc và mảng bám tại chỗ, đều với p &lt; 0,001 (<a href="https://doi.org/10.1111/j.1600-051x.2007.01111.x">Tomasi 2007</a><i class="nf">tóm tắt</i>). Về dài hạn, tổn thương chẽ làm nguy cơ mất răng cối tăng khoảng gấp đôi trong 10–15 năm duy trì, nhưng phần lớn răng cối, kể cả độ III, vẫn đáp ứng tốt với điều trị nên cần cố gắng giữ (<a href="https://doi.org/10.1111/jcpe.12497">Nibali 2016</a><i class="nf">tóm tắt</i>).</p>
+<p>EFP khuyến cáo răng cối có tổn thương chẽ độ II, III còn túi tồn lưu phải được điều trị nha chu chứ không phải lý do nhổ (mức A). Với chẽ độ II kẽ răng hàm trên và chẽ độ III, xử lý dụng cụ không phẫu thuật là một trong các lựa chọn “có thể cân nhắc” bên cạnh vạt làm sạch, tạo đường hầm, chia hoặc cắt chân răng; tỷ lệ tồn tại răng hợp lý được ghi nhận qua 4 đến 30,8 năm (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>).</p>
+<div class="box key">
+<h4>Thực hành ở vùng chẽ</h4>
+<ul>
+<li>Ưu tiên đầu siêu âm mảnh hoặc mini-curette; curette chuẩn thường rộng hơn lối vào chẽ.</li>
+<li>Kỳ vọng thấp hơn so với răng một chân; lên kế hoạch tái đánh giá và bước 3 ngay từ đầu.</li>
+</ul>
+</div>
+
+<h4>b) Các đặc điểm giải phẫu khó khác</h4>
+<div class="box tb">
+<h4>Theo giáo trình (chưa đối chiếu trang sách)</h4>
+<ul>
+<li><b>Lõm chân răng:</b> mặt gần răng cối nhỏ thứ nhất hàm trên, mặt xa chân gần và mặt trong vùng chẽ răng cối lớn, mặt bên răng cửa dưới. Dùng nhát ngang và dụng cụ lưỡi ngắn.</li>
+<li><b>Rãnh khẩu cái nướu</b> ở răng cửa bên hàm trên: đường dẫn mảng bám xuống sâu, túi hẹp khu trú.</li>
+<li><b>Nhô men cổ răng và ngọc men</b> ở vùng chẽ: không có bám dính mô liên kết trên men, dễ thành túi.</li>
+<li><b>Thân chân răng ngắn</b> làm chẽ lộ sớm; <b>chân răng gần nhau</b> làm hẹp khoang kẽ.</li>
+<li><b>Bờ phục hồi dưới nướu, dư chất trám:</b> yếu tố lưu giữ mảng bám, cần sửa ở bước 1.</li>
+</ul>
+</div>
+
+<h4>c) Yếu tố người làm và bệnh nhân</h4>
+<p>Kinh nghiệm người làm chỉ tạo khác biệt ở túi từ 4 mm trở lên (<a href="https://doi.org/10.1902/jop.1989.60.1.67">Brayer 1989</a><i class="nf">tóm tắt</i>), nghĩa là ca túi sâu và răng nhiều chân nên do người được huấn luyện kỹ thực hiện. Về phía bệnh nhân, hút thuốc và mảng bám tại vị trí là hai yếu tố độc lập làm giảm xác suất đóng túi (<a href="https://doi.org/10.1111/j.1600-051x.2007.01111.x">Tomasi 2007</a><i class="nf">tóm tắt</i>), phù hợp với kết luận của Lindhe rằng vệ sinh răng miệng quan trọng hơn phương pháp điều trị (mục 1.5).</p>
+<p><b>Đã biết chỗ khó rồi thì sang việc kế tiếp:</b> chọn dụng cụ phù hợp cho ca này.</p>
+
+<h3>2.2 Chọn dụng cụ nào: bằng chứng</h3>
+<div class="box key">
+<h4>Câu trả lời ngắn</h4>
+<p>Dụng cụ tay và dụng cụ máy (sonic, siêu âm) làm lành túi nha chu <b>tốt như nhau</b>. Khác nhau ở thời gian làm, cảm giác tay, khả năng vào chỗ hẹp và chi phí bảo trì. Vì vậy chọn theo tình huống và tay nghề, không có loại nào “đúng hơn”.</p>
+</div>
+
+<p><b>Guideline nói gì.</b> EFP khuyến cáo dùng dụng cụ tay hoặc dụng cụ máy, riêng lẻ hoặc phối hợp (mức A). Guideline nhấn mạnh loại nào cũng nhạy kỹ thuật và cần huấn luyện riêng; người làm chọn theo kinh nghiệm của mình và mong muốn của bệnh nhân (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>).</p>
+
+<p><b>Bằng chứng về kết quả lâm sàng.</b></p>
+<ul>
+<li>Sáu thử nghiệm ngẫu nhiên so sánh trực tiếp: không khác biệt về giảm túi hay tăng bám dính, ở mọi thời điểm và mọi nhóm độ sâu túi (<a href="https://doi.org/10.1111/jcpe.13245">Suvan 2020</a>).</li>
+<li>Thử nghiệm ngẫu nhiên ở Glasgow, 37 bệnh nhân, làm sạch toàn miệng trong 24 giờ: sau 90 ngày, độ sâu túi trung vị 2,68 mm ở nhóm siêu âm và 3,02 mm ở nhóm dụng cụ tay (p = 0,08); tỷ lệ túi từ 5 mm trở lên còn 10,88% và 11,67% (p = 0,23) (<a href="https://doi.org/10.1111/jcpe.13342">Johnston 2020</a>).</li>
+<li>Khi ghép thêm một nhóm phối hợp cả hai loại, tổng cộng 55 bệnh nhân: ba cách làm vẫn không khác nhau có ý nghĩa ở bất kỳ chỉ số nào (<a href="https://doi.org/10.1038/s41415-022-5405-1">Paterson 2023</a>). Đây là phân tích hậu kiểm, nhóm phối hợp lấy từ một nghiên cứu đoàn hệ khác.</li>
+</ul>
+
+<p><b>Hai loại khác nhau ở đâu.</b></p>
+<div class="tw"><table>
+<tr><th>Tiêu chí</th><th>Dụng cụ tay (curette)</th><th>Siêu âm, sonic</th></tr>
+<tr><td>Kết quả lâm sàng</td><td colspan="2">Tương đương (xem trên)</td></tr>
+<tr><td>Thời gian làm toàn miệng</td><td>Trung bình 96,9 phút</td><td>Trung bình 75,4 phút, nhanh hơn khoảng 22 phút (p = 0,002)</td></tr>
+<tr><td>Vào chẽ chân răng</td><td>Lưỡi rộng 0,75–1,10 mm, thường to hơn lối vào chẽ</td><td>Đầu mảnh chỉ 0,55 mm; hiệu quả hơn ở chẽ độ II và III</td></tr>
+<tr><td>Bề mặt gốc răng sau khi làm</td><td>Nhẵn hơn</td><td>Nhám hơn</td></tr>
+<tr><td>Lượng mô răng mất</td><td colspan="2">Y văn chưa thống nhất: nhiều nghiên cứu thấy curette lấy nhiều mô hơn, nhưng một tổng quan hệ thống lại ghi nhận dụng cụ máy gây tổn thương gốc răng nhiều hơn. Với cả hai, lực và góc quyết định (mục 1.4 và 2.4)</td></tr>
+<tr><td>Cảm giác xúc giác</td><td>Tốt; đòi hỏi kỹ năng và sức tay nhiều hơn</td><td>Kém hơn; người làm đỡ mỏi</td></tr>
+<tr><td>Bảo trì</td><td>Phải mài thường xuyên; lưỡi cùn thì kém hiệu quả</td><td>Không mài, nhưng đầu mòn 1 mm mất khoảng 25% hiệu quả, mòn 2 mm phải thay</td></tr>
+<tr><td>Lưu ý riêng</td><td></td><td>Cần nước làm mát; tạo khí dung nên tốn phương tiện phòng hộ hơn</td></tr>
+</table></div>
+<p class="small">Nguồn của bảng: thời gian từ <a href="https://doi.org/10.1111/jcpe.13342">Johnston 2020</a>; khí dung và chi phí từ <a href="https://doi.org/10.1038/s41415-022-5405-1">Paterson 2023</a>; các dòng còn lại từ <a href="https://doi.org/10.1111/prd.12119">Krishna 2016</a>, là tổng quan tường thuật. Tổng quan này cũng dẫn một tổng quan hệ thống năm 2002 cho thấy dụng cụ máy tốn ít thời gian hơn 36,6%.</p>
+
+<p><b>Chọn thế nào trong thực hành.</b></p>
+<ul>
+<li><b>Nhiều răng, nhiều vôi, cần làm nhanh:</b> siêu âm làm nền.</li>
+<li><b>Chẽ chân răng, chỗ lõm, túi hẹp và sâu:</b> đầu siêu âm mảnh.</li>
+<li><b>Vôi bám chắc còn sót sau siêu âm, hoặc nơi cần cảm giác tay để dò:</b> curette chuyên vùng (xem bước 5 mục 2.5).</li>
+<li><b>Chỉ có một loại dụng cụ:</b> vẫn đạt kết quả tương đương nếu làm đúng kỹ thuật.</li>
+</ul>
+<p class="small">Giới hạn của bằng chứng: thử nghiệm của Johnston được thiết kế để so sánh đáp ứng viêm toàn thân (CRP ngày đầu, không khác nhau giữa hai nhóm), không đủ cỡ mẫu để chứng minh hai loại tương đương về lâm sàng, không đo đau hay ê buốt, và có tài trợ của một hãng sản xuất máy siêu âm.</p>
+
+<h3>2.3 Dụng cụ tay</h3>
+<div class="box tb">
+<h4>Theo giáo trình Gehrig, ấn bản 8 (đã đối chiếu trang sách)</h4>
+<p class="small">Nguồn: Gehrig JS, Sroda R, Saccuzzo D. Fundamentals of Periodontal Instrumentation &amp; Advanced Root Instrumentation, ấn bản 8, Wolters Kluwer, 2017. Số trang và số hình ghi sau mỗi ý là chỗ lấy hình minh họa để trích dẫn.</p>
+<ul>
+<li><b>Curette Gracey</b> là dụng cụ chuyên vùng: mặt lưỡi nghiêng khoảng 70° so với cán cuối, nên chỉ cạnh cắt thấp hơn làm việc; đầu và lưng tròn, thiết diện bán nguyệt. Curette vạn năng có mặt lưỡi vuông góc cán cuối, hai cạnh cắt ngang nhau. <span class="small">(tr. 452–454; hình 19-2, 19-3; cả bộ 14 cây: hình 19-6, tr. 456)</span></li>
+<li><b>Phân vùng:</b> 1/2 và 3/4 cho răng trước; 5/6 cho răng trước và răng cối nhỏ; 7/8 và 9/10 cho mặt ngoài, mặt trong răng sau; 11/12 cho mặt gần răng sau; 13/14 cho mặt xa răng sau. Hai cây thêm sau này: 15/16 (mặt gần) và 17/18 (mặt xa) răng sau. Thường ba đến bốn cây là đủ cho cả miệng. <span class="small">(bảng 19-2, tr. 457; hình 19-19, 19-20, tr. 463)</span></li>
+<li><b>Biến thể cho túi sâu và chân răng hẹp:</b> loại cán cuối dài thêm 3 mm, lưỡi hẹp hơn 10% (kiểu After Five), dùng cho túi trên 4 mm; loại lưỡi thu nhỏ, ngắn còn một nửa (kiểu Mini Five). <span class="small">(bảng 19-3, tr. 458; hình 20-21 đến 20-24, tr. 500)</span></li>
+<li><b>Đưa dụng cụ vào:</b> mặt lưỡi áp sát răng, góc 0–40°, trượt nhẹ tới đáy túi <span class="small">(tr. 366, hình 16-3)</span>. <b>Khi làm việc:</b> mở góc 45–90° để lấy vôi, tốt nhất 60–80°; nhát làm sạch gốc răng dùng góc 60–70° <span class="small">(tr. 378, hình 16-19)</span>. Với Gracey, đặt cán cuối song song bề mặt đang làm thì cạnh cắt tự đúng góc <span class="small">(tr. 454, hình 19-4; chọn đúng đầu làm việc: hình 19-7, 19-8, 19-21, 19-22)</span>.</li>
+<li><b>Cách cầm (kiểu bút cải tiến):</b> ngón cái và ngón trỏ đối nhau trên cán, không chồng lên nhau; ngón giữa tựa nhẹ lên cổ dụng cụ để dẫn hướng và cảm nhận rung; ngón nhẫn tựa lên răng làm điểm tựa. <span class="small">(tr. 71–74; bảng 3-1; hình 3-1, 3-3, 3-4)</span></li>
+<li><b>Ba kiểu nhát:</b> nhát thăm dò dài, lực rất nhẹ; nhát lấy vôi ngắn, lực chắc, chỉ ở chỗ có vôi; nhát làm sạch gốc răng dài hơn, lực vừa, phủ toàn bộ gốc răng trong túi. Đi lần lượt ba hướng dọc, chéo, ngang để tạo thành lưới. <span class="small">(bảng 19-4, 19-5, tr. 474–476; hình 19-54, tr. 477; từng bước trên răng cối: hình 19-23 đến 19-40, tr. 465–469)</span></li>
+<li><b>Dụng cụ phải sắc.</b> Lưỡi cùn trượt trên vôi, phải ấn mạnh hơn và dễ miết phẳng vôi thay vì lấy đi. <span class="small">(tr. 594)</span></li>
+</ul>
+</div>
+<h4>Phân biệt các cây Gracey</h4>
+<p>Nhìn vào <b>cổ dụng cụ</b> (đoạn giữa cán và lưỡi): cây càng dùng cho răng phía sau và mặt khó tới thì cổ càng gập nhiều.</p>
+<div class="tw"><table>
+<tr><th>Cây</th><th>Cổ dụng cụ trông thế nào</th><th>Dùng ở đâu</th></tr>
+<tr><td>1/2, 3/4</td><td>Gần như thẳng, gập rất nhẹ</td><td>Răng trước</td></tr>
+<tr><td>5/6</td><td>Gập nhẹ, dài hơn một chút</td><td>Răng trước và răng cối nhỏ</td></tr>
+<tr><td>7/8, 9/10</td><td>Gập vừa, một khúc gập rõ</td><td>Mặt ngoài và mặt trong răng sau</td></tr>
+<tr><td>11/12</td><td>Gập hai khúc</td><td>Mặt gần răng sau</td></tr>
+<tr><td>13/14</td><td>Gập nhiều nhất, đoạn cuối bẻ ngược lại</td><td>Mặt xa răng sau</td></tr>
+<tr><td>15/16, 17/18</td><td>Giống 11/12 và 13/14 nhưng góc gập gắt hơn</td><td>Mặt gần và mặt xa răng cối</td></tr>
+</table></div>
+<p><b>Ba cách nhận nhanh khi cầm trên tay:</b></p>
+<ol>
+<li><b>Đọc số khắc trên cán.</b> Mỗi đầu có một số; đây là cách chắc nhất.</li>
+<li><b>So độ gập của cổ.</b> Xếp các cây cạnh nhau từ thẳng nhất (1/2) tới gập nhiều nhất (13/14) là đúng thứ tự từ răng trước ra răng sau.</li>
+<li><b>Thử trên răng sau.</b> Đúng đầu khi cán cuối song song mặt răng đang làm và cổ đi “lên và vòng qua” răng; sai đầu thì cổ đi “xuống và vòng quanh” răng.</li>
+</ol>
+<p class="small">Cột “dùng ở đâu” theo Gehrig, bảng 19-2 (tr. 457); cách thử trên răng theo hình 19-21, 19-22 (tr. 464). Cột mô tả cổ dụng cụ là mô tả chung, chưa đối chiếu từng chữ với sách.</p>
+<div class="box key">
+<h4>Tra hình trong file sách Gehrig (ấn bản 8)</h4>
+<div class="tw"><table>
+<tr><th>Muốn xem</th><th>Hình trong sách</th><th>Trang PDF</th></tr>
+<tr><td>Cả 14 cây Gracey xếp cạnh nhau</td><td>Hình 19-6</td><td>474</td></tr>
+<tr><td>Cây nào dùng cho vùng nào</td><td>Bảng 19-2</td><td>475</td></tr>
+<tr><td>Bộ Gracey cho răng sau và cách áp vào răng cối</td><td>Hình 19-19, 19-20</td><td>481</td></tr>
+<tr><td>Chọn đúng đầu làm việc ở răng sau</td><td>Hình 19-21, 19-22</td><td>482</td></tr>
+<tr><td>So loại cán thường, cán dài, lưỡi thu nhỏ</td><td>Hình 20-21 đến 20-24</td><td>518</td></tr>
+<tr><td>Cách cầm kiểu bút cải tiến</td><td>Hình 3-1, 3-4</td><td>89, 91</td></tr>
+</table></div>
+<p class="small">Số trang PDF lớn hơn số trang in trên sách 18 trang.</p>
+</div>
+<figure style="margin:1.2rem 0">
+<svg viewBox="0 0 520 215" role="img" aria-label="Thiết diện lưỡi: curette vạn năng có mặt lưỡi vuông góc cán cuối, Gracey có mặt lưỡi nghiêng khoảng 70 độ nên một cạnh cắt thấp hơn" style="max-width:100%;height:auto;display:block" fill="none" stroke="currentColor" stroke-width="2" font-family="inherit">
+<text x="130" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" stroke="none">Curette vạn năng</text>
+<line x1="130" y1="30" x2="130" y2="110"/>
+<path d="M 95,110 L 165,110 A 35,35 0 0 1 95,110 Z"/>
+<text x="140" y="100" font-size="12" fill="currentColor" stroke="none">90°</text>
+<text x="60" y="70" text-anchor="middle" font-size="11" fill="currentColor" stroke="none">cán cuối</text>
+<text x="130" y="172" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">Hai cạnh cắt ngang nhau,</text>
+<text x="130" y="190" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">cả hai đều dùng được</text>
+<text x="390" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" stroke="none">Curette Gracey</text>
+<line x1="390" y1="30" x2="390" y2="110"/>
+<path d="M 355,110 L 425,110 A 35,35 0 0 1 355,110 Z" transform="rotate(20 390 110)"/>
+<circle cx="422.9" cy="122" r="5" fill="#c2410c" stroke="none"/>
+<text x="400" y="98" font-size="12" fill="currentColor" stroke="none">70°</text>
+<text x="436" y="126" font-size="11" fill="#c2410c" stroke="none">cạnh thấp</text>
+<text x="390" y="172" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">Mặt lưỡi nghiêng: chỉ cạnh thấp</text>
+<text x="390" y="190" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">là cạnh làm việc</text>
+</svg>
+<figcaption class="small">Sơ đồ 1. Thiết diện lưỡi nhìn từ đầu dụng cụ. Sơ đồ tôi tự vẽ theo mô tả của sách; hình gốc để trích dẫn là Gehrig, hình 19-3, tr. 454.</figcaption>
+</figure>
+<figure style="margin:1.2rem 0">
+<svg viewBox="0 0 520 215" role="img" aria-label="Góc giữa mặt lưỡi và gốc răng: khép 0 đến 40 độ khi đưa vào túi, mở 45 đến 90 độ khi lấy vôi" style="max-width:100%;height:auto;display:block" fill="none" stroke="currentColor" stroke-width="2" font-family="inherit">
+<text x="130" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" stroke="none">Đưa vào túi: góc khép</text>
+<line x1="90" y1="30" x2="90" y2="160" stroke-width="5"/>
+<path d="M 90,130 L 113.9,64.2 A 35,35 0 0 1 90,130 Z"/>
+<text x="76" y="100" text-anchor="end" font-size="11" fill="currentColor" stroke="none">gốc răng</text>
+<text x="96" y="58" font-size="12" fill="#c2410c" stroke="none">0–40°</text>
+<text x="130" y="185" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">Mặt lưỡi ôm sát răng,</text>
+<text x="130" y="203" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">trượt nhẹ tới đáy túi</text>
+<text x="390" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" stroke="none">Lấy vôi: góc mở</text>
+<line x1="350" y1="30" x2="350" y2="160" stroke-width="5"/>
+<path d="M 350,130 L 415.8,106.1 A 35,35 0 0 1 350,130 Z"/>
+<circle cx="350" cy="130" r="5" fill="#c2410c" stroke="none"/>
+<text x="336" y="100" text-anchor="end" font-size="11" fill="currentColor" stroke="none">gốc răng</text>
+<text x="360" y="98" font-size="12" fill="#c2410c" stroke="none">45–90°</text>
+<text x="390" y="185" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">Tốt nhất 60–80°; cạnh cắt</text>
+<text x="390" y="203" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">nằm dưới mảng vôi rồi kéo lên</text>
+</svg>
+<figcaption class="small">Sơ đồ 2. Góc giữa mặt lưỡi và gốc răng, nhìn theo thiết diện lưỡi. Sơ đồ tôi tự vẽ theo mô tả của sách; hình gốc để trích dẫn là Gehrig, hình 16-3 (tr. 366) và 16-19 (tr. 378).</figcaption>
+</figure>
+<p>Phần có bằng chứng định lượng là lực. Từ dữ liệu của Zappa ở mục 1.4, lực cao làm mất mô gấp hơn hai lần lực thấp sau cùng số nhát (<a href="https://doi.org/10.1902/jop.1991.62.12.750">Zappa 1991</a><i class="nf">tóm tắt</i>). Áp dụng: dùng nhát mạnh chỉ khi đang bật mảng vôi, chuyển sang nhát nhẹ ngay khi vôi đã rời, không “cạo thêm cho chắc”.</p>
+
+<h3>2.4 Dụng cụ sonic và siêu âm</h3>
+<p><b>Nguyên lý.</b> Đầu dụng cụ rung cơ học làm vỡ vôi răng; dòng nước làm mát tạo thêm hiệu ứng sinh lý học là sủi bọt khí (cavitation) và vi dòng âm học (acoustic microstreaming), đồng thời rửa trôi mảnh vụn. Tổng quan chuẩn về chủ đề này là <a href="https://doi.org/10.1111/j.1600-0757.2009.00300.x">Lea 2009</a><i class="nf">tóm tắt</i>.</p>
+<div class="box tb">
+<h4>Theo giáo trình (chưa đối chiếu trang sách)</h4>
+<ul>
+<li>Sonic: chạy bằng khí nén, tần số vài nghìn Hz.</li>
+<li>Siêu âm từ giảo (magnetostrictive): khoảng 18–45 kHz, thường được mô tả là dao động hình elip.</li>
+<li>Siêu âm áp điện (piezoelectric): khoảng 25–50 kHz, thường được mô tả là dao động tuyến tính, chỉ hai mặt bên của đầu làm việc hoạt động.</li>
+<li>Dưới nướu dùng đầu mảnh, công suất thấp đến trung bình, nước làm mát đủ, đầu dụng cụ di chuyển liên tục với nhát chồng nhau, lực tì nhẹ.</li>
+</ul>
+<p class="small">Các khoảng tần số và kiểu dao động trên là mô tả sách giáo khoa; nghiên cứu đo rung trong phòng thí nghiệm cho thấy kiểu dao động thực tế còn phụ thuộc thiết kế đầu và tải, nên tôi cần toàn văn Lea 2009 để viết chính xác hơn.</p>
+</div>
+<p><b>Thông số làm việc quyết định tổn thương gốc răng.</b> Với máy áp điện và đầu mảnh, độ sâu khuyết phụ thuộc nhiều nhất vào góc đầu dụng cụ (hệ số β 0,48), sau đó là lực tì bên (0,34) và mức công suất (0,25). Thể tích khuyết thì phụ thuộc nhiều nhất vào lực tì bên (0,49). Tổ hợp gây hại nặng nhất ở mọi mức công suất là góc 45° với lực 2 N. Các tác giả kết luận phải giữ đầu dụng cụ gần 0° so với bề mặt gốc răng, tức gần song song (<a href="https://doi.org/10.1111/j.1600-051x.1998.tb02422.x">Flemmig 1998</a><i class="nf">tóm tắt</i>).</p>
+<div class="box key">
+<h4>Ba nguyên tắc rút ra cho dụng cụ máy</h4>
+<ol>
+<li>Đầu dụng cụ gần song song với gốc răng; không chĩa mũi vào bề mặt.</li>
+<li>Lực tì nhẹ. Tăng lực không làm sạch nhanh hơn mà làm mất mô nhiều hơn.</li>
+<li>Công suất thấp nhất còn hiệu quả; chỉ tăng khi gặp vôi bám chắc.</li>
+</ol>
+</div>
+
+<h3>2.5 Trình tự một buổi xử lý</h3>
+<p class="small">Trình tự này là tổng hợp thực hành của tôi từ các nguồn trong trang, không phải quy trình trích nguyên văn từ một guideline.</p>
+<ol>
+<li><b>Xác nhận bước 1 đã đạt.</b> Bệnh nhân kiểm soát được mảng bám trên nướu; đã ghi biểu đồ nha chu sáu vị trí mỗi răng.</li>
+<li><b>Chọn vị trí.</b> Chỉ xử lý răng có mất bám dính hoặc túi nha chu (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>). Bỏ qua rãnh nướu lành và túi nông (mục 1.5).</li>
+<li><b>Gây tê tại chỗ</b> khi túi sâu hoặc bệnh nhân nhạy cảm, để làm được tới đáy túi.</li>
+<li><b>Dò bề mặt</b> bằng cây thăm dò mảnh để định vị vôi, chỗ lõm, lối vào chẽ.</li>
+<li><b>Làm sạch.</b> Thường bắt đầu bằng siêu âm để phá màng sinh học và vôi lớn, rồi dùng curette chuyên vùng cho vôi bám chắc và vùng khó; phối hợp như vậy nằm trong khuyến cáo R2.2 của EFP.
+<p><b>Nếu có máy thổi bột (tùy chọn).</b> Thổi bột chỉ lấy màng sinh học, không lấy được vôi, nên nó đi kèm chứ không thay siêu âm. Khi đó bước 5 đi theo thứ tự sau:</p>
+<ol type="a">
+<li><b>Nhuộm mảng bám</b> để thấy chỗ cần làm.</li>
+<li><b>Thổi bột erythritol trên nướu</b> cho tất cả răng trong vùng làm, bằng tay thổi thường.</li>
+<li><b>Siêu âm đầu mảnh</b> lấy vôi trên và dưới nướu ở các vị trí túi từ 4 mm; curette ở chỗ còn vướng.</li>
+<li><b>Thổi bột dưới nướu</b> ở các túi vừa làm để lấy màng sinh học còn lại. Nếu dùng đầu thổi dưới nướu (đầu mềm đưa vào túi): hướng bột vuông góc bề mặt gốc răng, khoảng 5 giây mỗi vị trí.</li>
+<li><b>Dò lại</b> rồi sang bước 6.</li>
+</ol>
+<p class="small">Cơ sở: thứ tự a–d là quy trình của một thử nghiệm ngẫu nhiên nửa miệng trên 60 bệnh nhân giai đoạn III–IV: sau khoảng 5 tháng, kết quả ngang cách làm thường quy (giảm túi 57,0% so với 58,7%), nhanh hơn 4,3 phút mỗi phần tư hàm; nhóm này cố ý không dùng đầu thổi dưới nướu để tránh tràn khí dưới da (<a href="https://doi.org/10.1186/s12903-024-04898-z">Cyris 2024</a>). Một thử nghiệm khác trên 32 bệnh nhân làm ngược lại, thổi bột cả trên và dưới nướu trước rồi mới siêu âm, cũng cho tỷ lệ túi đóng ngang nhau sau 3 tháng (84,1% so với 84,4%) (<a href="https://doi.org/10.1055/s-0044-1791221">Mensi 2024</a>); vậy thứ tự trước hay sau siêu âm chưa có bằng chứng hơn kém. Cách dùng đầu thổi dưới nướu, 5 giây mỗi vị trí, lấy từ thử nghiệm trên 42 bệnh nhân; thêm bước này không giảm chảy máu hơn nhóm chứng sau 6 tháng (11,5% so với 12,0%) (<a href="https://doi.org/10.1186/s12903-020-01363-5">Jentsch 2020</a>). Cả ba không ghi nhận biến cố. Lưu ý: thử nghiệm đầu loại bệnh nhân hen và COPD; hai thử nghiệm đầu có hỗ trợ hoặc quan hệ tài chính với hãng sản xuất máy; không bài nào ghi thông số áp lực cụ thể, nên cài máy theo hướng dẫn của hãng.</p>
+<p class="small"><b>Khi nào dừng siêu âm để chuyển sang curette.</b> Chưa có tiêu chí nào được kiểm chứng. Ba ý dưới đây là suy luận từ các nguồn trong trang, không phải quy trình trích từ một bài.</p>
+<ul>
+<li>Dùng siêu âm cho tới khi đã đi hết toàn bộ bề mặt gốc răng trong túi bằng các nhát chồng nhau và cây thăm dò không còn vướng gờ vôi.</li>
+<li>Chuyển sang curette chỉ ở những vị trí cây thăm dò còn vướng sau khi đã đi siêu âm, hoặc nơi đầu siêu âm không áp được vào bề mặt.</li>
+<li>Không lấy “trơn nhẵn” làm bằng chứng đã sạch. Điểm dừng thật sự là đáp ứng mô ở buổi tái đánh giá: hết chảy máu, túi đóng. Vị trí không đáp ứng thì xử lý lại hoặc chuyển bước 3.</li>
+</ul>
+<p class="small">Cơ sở: trên 476 bề mặt đã xử lý của 101 răng nhổ, 57% còn vôi dưới kính hiển vi, và 77,4% số bề mặt còn vôi bị người khám chấm là sạch (<a href="https://doi.org/10.1902/jop.1990.61.1.3">Sherman 1990</a><i class="nf">tóm tắt</i>). Phân tích hậu kiểm trên 55 bệnh nhân không thấy khác biệt có ý nghĩa lâm sàng giữa chỉ dùng dụng cụ tay, chỉ dùng siêu âm và phối hợp, nên chuyển sang curette không bắt buộc (<a href="https://doi.org/10.1038/s41415-022-5405-1">Paterson 2023</a><i class="nf">tóm tắt</i>). Bài bàn trực tiếp về điểm dừng là <a href="https://doi.org/10.1111/prd.12204">Laleman 2017</a><i class="nf">tóm tắt</i>.</p></li>
+<li><b>Dò lại, bơm rửa, kiểm tra.</b> Dừng khi không còn cảm nhận vôi; không nạo thêm để lấy độ nhẵn.
+<ul>
+<li><b>Dung dịch mặc định: nước muối sinh lý 0,9%</b> (hoặc nước), để rửa trôi mảnh vụn và máu. Đây cũng là dung dịch ở nhóm chứng của đa số thử nghiệm về bơm rửa: 9 trên 15 dùng nước muối 0,9%, 5 dùng nước (<a href="https://doi.org/10.3390/jcm13072111">Svellenti 2024</a>).</li>
+<li><b>Tùy chọn: povidone-iodine</b>, nếu bệnh nhân không có bệnh tuyến giáp và không dị ứng iod. Lợi ích thêm nhỏ và không nhất quán: giảm túi thêm 0,28 mm (KTC 95% 0,08–0,48) trong tổng quan năm 2010 (<a href="https://doi.org/10.1111/j.1600-0765.2009.01232.x">Sahrmann 2010</a><i class="nf">tóm tắt</i>); bản cập nhật gồm 15 thử nghiệm ghi nhận 0,12 mm ở 6 tháng (không có ý nghĩa thống kê), 0,29 mm ở 12 tháng, và bám dính tốt hơn 0,42 mm ở 6 tháng (<a href="https://doi.org/10.3390/jcm13072111">Svellenti 2024</a>); một phân tích gộp khác không thấy khác biệt (<a href="https://doi.org/10.3390/jcm11216593">El Mobadder 2022</a><i class="nf">tóm tắt</i>). Nồng độ trong các thử nghiệm dao động 0,1–10%, phần lớn nghiên cứu chất lượng thấp.</li>
+<li><b>Không trình bày như chuẩn: bơm rửa chlorhexidine.</b> Kết quả các thử nghiệm không nhất quán, và chlorhexidine ức chế tăng sinh nguyên bào sợi theo liều (<a href="https://doi.org/10.1111/prd.12119">Krishna 2016</a>). EFP chỉ xếp chlorhexidine ở mức “có thể cân nhắc” dưới dạng nước súc miệng ngắn hạn hoặc dạng phóng thích chậm.</li>
+</ul>
+<span class="small">Guideline EFP không khuyến cáo dung dịch sát khuẩn nào cho việc bơm rửa tại ghế trong bước 2.</span></li>
+<li><b>Dặn dò.</b> Báo trước ê buốt có thể tăng trong 1–3 tuần đầu rồi giảm: khoảng một nửa bệnh nhân bị nhạy cảm gốc răng sau cạo vôi, nạo láng dưới nướu, cường độ cao nhất ở tuần đầu, giảm dần trong 3 tuần tiếp theo và đến tuần thứ 4 không còn khác biệt có ý nghĩa so với ban đầu (<a href="https://doi.org/10.1034/j.1600-051x.29.s3.10.x">von Troil 2002</a>).
+<ul>
+<li><b>Vì sao không ê ngay mà tăng dần:</b> dụng cụ lấy đi lớp cement mỏng nhưng để lại lớp mùn bít miệng ống ngà. Trên mẫu gốc răng đã nạo láng, ngày đầu không thấy ống ngà hở, đến ngày thứ 7 ống ngà đã mở lại (<a href="https://doi.org/10.1902/jop.1991.62.7.421">Kerns 1991</a><i class="nf">tóm tắt</i>). Axit từ màng sinh học bám lên lớp mùn hòa tan nó trong khoảng 7–10 ngày; khi ống ngà hở, dịch trong ống dịch chuyển và kích thích thần kinh tủy theo thuyết thủy động học (<a href="https://doi.org/10.1016/s0300-5712%2813%2970006-x">Pashley 2013</a>).</li>
+<li><b>Vì sao sau đó giảm:</b> giả thuyết được nêu là protein huyết tương (fibrinogen, globulin miễn dịch) thoát vào dịch ngà làm hẹp lòng ống và giảm tính thấm. Ngà thứ ba cần 2–4 tháng mới hình thành nên không giải thích được mức giảm sớm (<a href="https://doi.org/10.1016/s0300-5712%2813%2970006-x">Pashley 2013</a>). Cơ chế này suy ra từ nghiên cứu trên xoang thực nghiệm, chưa được kiểm chứng trực tiếp sau cạo vôi dưới nướu.</li>
+<li><b>Điều bệnh nhân làm được:</b> kiểm soát mảng bám kỹ làm giảm nhạy cảm. Trong thử nghiệm trên 35 bệnh nhân, cạo vôi và nạo láng làm tăng số răng đáp ứng với kích thích đau, nhưng mức đau nói chung nhẹ và chỉ ít răng ở ít bệnh nhân trở nên rất nhạy cảm (<a href="https://doi.org/10.1034/j.1600-051x.2000.027009690.x">Tammaro 2000</a><i class="nf">tóm tắt</i>).</li>
+</ul></li>
+</ol>
+
+<h3>2.6 Túi sâu bao nhiêu thì làm kín còn đủ</h3>
+<p>Làm kín nghĩa là không lật nướu, mình không nhìn thấy gốc răng. Túi càng sâu thì càng dễ sót vôi. Bảng dưới cho biết gặp túi sâu cỡ nào thì làm gì.</p>
+<div class="tw"><table>
+<tr><th>Gặp túi</th><th>Làm kín sạch được</th><th>Làm gì</th></tr>
+<tr><td>1–3 mm</td><td>Khoảng 86% bề mặt, bằng với lật vạt</td><td>Làm kín là đủ. Rãnh nướu lành thì không đưa dụng cụ vào.</td></tr>
+<tr><td>4–6 mm</td><td>Khoảng 43% (lật vạt: 76%)</td><td>Vẫn làm kín trước. Làm chậm, dò lại kỹ. Khi tái đánh giá còn túi 4–5 mm chảy máu thì làm kín lại lần nữa.</td></tr>
+<tr><td>Trên 6 mm</td><td>Khoảng 32% (lật vạt: 50%)</td><td>Vẫn làm kín lần đầu, nhưng nói trước với bệnh nhân: nếu tái đánh giá còn túi từ 6 mm trở lên thì cân nhắc phẫu thuật vạt.</td></tr>
+</table></div>
+<div class="box key">
+<h4>Ba điều nhớ khi ngồi ghế</h4>
+<ol>
+<li><b>Sờ thấy trơn chưa chắc đã sạch.</b> Vì vậy luôn hẹn tái đánh giá (mục 3.2).</li>
+<li><b>Sót chút vôi chưa chắc là thất bại.</b> Khoảng ba phần tư số túi vẫn đóng (mục 1.5). Chỉ làm tiếp ở chỗ còn chảy máu hoặc còn túi.</li>
+<li><b>Chỗ hay sót nhất:</b> sát đường nối men cement, rãnh, chỗ lõm, chẽ. Túi sâu và răng nhiều chân nên để người có kinh nghiệm làm.</li>
+</ol>
+</div>
+<p><b>Ví dụ minh họa</b> (ca giả định). Răng 36 có túi 7 mm ở mặt xa. Buổi đầu: làm kín bằng siêu âm đầu mảnh, dò lại, dặn bệnh nhân rằng vị trí này có thể cần làm thêm. Tái đánh giá: túi còn 4 mm, hết chảy máu thì chuyển duy trì; còn 5 mm chảy máu thì làm kín lại; còn từ 6 mm thì bàn phẫu thuật vạt (mục 3.3).</p>
+<p class="small">Nguồn: số liệu phần trăm từ <a href="https://doi.org/10.1111/j.1600-051x.1986.tb01461.x">Caffesse 1986</a><i class="nf">tóm tắt</i>; cùng kết luận có <a href="https://doi.org/10.1902/jop.1981.52.3.119">Rabbani 1981</a><i class="nf">tóm tắt</i>, <a href="https://doi.org/10.1902/jop.1987.58.3.159">Buchanan 1987</a><i class="nf">tóm tắt</i>, <a href="https://doi.org/10.1902/jop.1989.60.1.67">Brayer 1989</a><i class="nf">tóm tắt</i>, <a href="https://doi.org/10.1902/jop.1990.61.1.16">Kepic 1990</a><i class="nf">tóm tắt</i>. Cột “Làm gì” theo khuyến cáo EFP (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>).</p>
+
+<h3>2.7 Công nghệ hỗ trợ tiếp cận</h3>
+<p><b>Nội soi nha chu</b> giúp nhìn thấy vôi dưới nướu. Tổng quan hệ thống gồm 8 bài cho thấy tỷ lệ vôi sót thấp hơn khi có nội soi (khác biệt trung bình −3,18; KTC 95% −4,86 đến −1,49) nhưng tốn thời gian hơn, và bốn nghiên cứu có đo độ sâu túi không thấy khác biệt so với cách làm truyền thống (<a href="https://pubmed.ncbi.nlm.nih.gov/28637585/">Kuang 2017</a><i class="nf">tóm tắt</i>).</p>
+<p><b>Xử lý không phẫu thuật xâm lấn tối thiểu (MINST)</b> dùng đầu siêu âm mảnh và mini-curette dưới phóng đại, tránh sang chấn nướu, nhằm giữ cục máu đông trong khuyết xương. Một loạt ca hồi cứu gồm 35 khuyết trong xương ở 23 bệnh nhân không hút thuốc ghi nhận giảm túi trung bình 3,12 mm và tăng bám dính 2,78 mm sau 12 tháng (<a href="https://doi.org/10.1111/jcpe.12443">Nibali 2015</a><i class="nf">tóm tắt</i>). Đây là dữ liệu không đối chứng; chưa đủ để thay phẫu thuật tái tạo.</p>
+<p><b>Thổi bột dưới nướu</b> (erythritol, glycine) lấy màng sinh học nhưng không lấy được vôi. Một tổng quan hệ thống các thử nghiệm ngẫu nhiên kết luận bột erythritol không cho cải thiện vượt trội so với các cách điều trị không phẫu thuật khác (<a href="https://doi.org/10.3390/medicina58070866">Onisor 2022</a><i class="nf">tóm tắt</i>). Vai trò hợp lý hơn là trong giai đoạn duy trì. Nếu muốn dùng ngay trong buổi làm sạch thì thứ tự nằm ở bước 5 mục 2.5.</p>
+<div class="box key">
+<h4>Vì sao dưới nướu dùng glycine, còn natri bicarbonat chỉ dùng trên nướu</h4>
+<p>Natri bicarbonat mài mòn mạnh: men răng lành chịu được, còn cement, ngà chân răng và nướu thì không. Glycine hạt nhỏ, ít sắc cạnh và tan trong nước nên đưa được xuống túi.</p>
+<div class="tw"><table>
+<tr><th></th><th>Natri bicarbonat</th><th>Glycine</th></tr>
+<tr><td>Cỡ hạt</td><td>Tới 250 µm, sắc cạnh</td><td>Trung bình dưới 45 µm, ít sắc cạnh hơn</td></tr>
+<tr><td>Trên men lành</td><td>An toàn, lấy vết dính nhanh</td><td>An toàn</td></tr>
+<tr><td>Trên chân răng</td><td class="down">Khuyết sâu tới 856 µm sau 30 giây; chỉnh máy cũng không làm an toàn được</td><td class="up">Mất mô ít hơn khoảng 80% ở cùng điều kiện</td></tr>
+<tr><td>Trên nướu</td><td class="down">Trợt biểu mô, lộ mô liên kết</td><td class="up">Biểu mô còn nguyên hoặc tổn thương nhẹ</td></tr>
+</table></div>
+<p><b>Khi thổi glycine bằng tay thổi thường:</b></p>
+<ul>
+<li>Tia bột gần song song trục răng, đầu thổi cách chân răng 4–6 mm, quét liên tục.</li>
+<li>5–10 giây mỗi mặt túi; không thổi lâu hơn vì thời gian càng dài mất mô càng nhiều.</li>
+<li>Chỉ cho túi tới 5 mm: vùng sạch màng sinh học chỉ đạt khoảng 3 mm dưới bờ nướu.</li>
+<li>Không lấy được vôi; vẫn cần siêu âm hoặc curette.</li>
+<li>Natri bicarbonat: chỉ trên men lành; tránh chân răng lộ, bờ nướu và miếng trám.</li>
+</ul>
+<p class="small">Nguồn: <a href="https://doi.org/10.1111/j.1600-0757.2010.00342.x">Petersilka 2011</a>, Periodontology 2000. Đây là tổng quan tường thuật của nhóm phát triển bột glycine; tác giả khai không có xung đột lợi ích nhưng các nghiên cứu về bột này do hãng sản xuất tài trợ. Bài viết năm 2011 nên chưa có bột erythritol; với đầu thổi đưa vào túi, tác giả cho là khi đó còn thiếu dữ liệu an toàn. Độ nhám chân răng tăng 6,79 lần với natri bicarbonat so với 1,90–2,49 lần với glycine trong một thử nghiệm độc lập trên 120 răng (<a href="https://doi.org/10.1007/s00784-014-1317-z">Bühler 2014</a>).</p>
+</div>
+
+
+<!-- ================= PHẦN 3 ================= -->
+<h2 id="p3"><span class="part">Phần 3</span>Sau khi làm: báo trước, tái đánh giá và quyết định bước tiếp</h2>
+
+<h3>3.1 Ngay sau khi làm: báo trước cho bệnh nhân</h3>
+<p>Làm xong, trước khi bệnh nhân ra về, cần nói trước bốn điều có thể gặp để họ không bỏ dở chải răng hoặc bỏ tái khám.</p>
+<ul>
+<li><b>Nhạy cảm gốc răng.</b> Sau điều trị không phẫu thuật, 62,5–90% bệnh nhân có nhạy cảm vào ngày đầu, giảm còn khoảng 52,6–55% sau một tuần (<a href="https://doi.org/10.1155/2012/407023">Lin 2012</a><i class="nf">tóm tắt</i>). Diễn biến và cơ chế xem bước 7 mục 2.5.</li>
+<li><b>Tụt nướu và lộ khoảng kẽ</b> do nướu hết phù viêm; là một phần của cơ chế giảm túi (mục 1.6).</li>
+<li><b>Mất bám dính ở vị trí nông</b> nếu đưa dụng cụ vào nơi không cần (mục 1.5).</li>
+<li><b>Sốt nhẹ, đáp ứng viêm toàn thân</b> sau phác đồ làm toàn miệng trong 24 giờ (<a href="https://doi.org/10.1002/14651858.CD004622.pub4">Jervøe-Storm 2022</a>).</li>
+</ul>
+
+<h3>3.2 Tái đánh giá: khi nào</h3>
+<p>Không thể biết tại ghế là đã sạch hay chưa (mục 2.6), nên bước kế tiếp là chờ mô lành rồi đo lại.</p>
+<p>Guideline EFP chỉ nói đánh giá đáp ứng “sau một thời gian lành thương đầy đủ” mà không ấn định số tuần (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>). Y văn cũng không thống nhất: một bài rà soát thấy gần như mỗi tài liệu đưa một mốc thời gian khác nhau (<a href="https://doi.org/10.1902/jop.2006.050358">Segelnick 2006</a><i class="nf">tóm tắt</i>). Tổng quan của Harrel mô tả mốc thường dùng là 6 tuần đến 3 tháng sau điều trị ban đầu (<a href="https://doi.org/10.3390/dj10100195">Harrel 2022</a>). Dữ liệu của Badersten cho thấy cải thiện còn tiếp diễn tới 4–5 tháng ở túi trung bình (<a href="https://doi.org/10.1111/j.1600-051x.1981.tb02024.x">Badersten 1981</a><i class="nf">tóm tắt</i>) và tới 9 tháng ở túi sâu (<a href="https://doi.org/10.1111/j.1600-051x.1984.tb00839.x">Badersten 1984</a><i class="nf">tóm tắt</i>), nên quyết định phẫu thuật quá sớm có thể là điều trị thừa.</p>
+<p><b>Đến ngày hẹn thì làm gì:</b> xem mục 3.3 ngay dưới.</p>
+
+<h3>3.3 Buổi tái đánh giá: đo gì, đo thế nào, tổng hợp và kết luận</h3>
+<p>Buổi này đi qua ba bước nối tiếp: đo lại, tổng hợp thành danh sách vấn đề, rồi kết luận làm gì tiếp.</p>
+
+<p><b>Bước 1. Đo lại toàn bộ, ghi vào biểu đồ nha chu.</b></p>
+<div class="tw"><table>
+<tr><th>Đo gì</th><th>Đo thế nào</th><th>Ghi lại</th></tr>
+<tr><td>Độ sâu túi</td><td>Cây đo nha chu có vạch, đưa song song trục răng tới đáy túi, lực nhẹ (0,2–0,25 N); sáu vị trí mỗi răng</td><td>Số mm từ bờ nướu đến đáy túi</td></tr>
+<tr><td>Chảy máu khi thăm khám</td><td>Quan sát từng vị trí ngay sau khi đo túi</td><td>Có hoặc không ở từng vị trí; tính phần trăm vị trí chảy máu cả miệng</td></tr>
+<tr><td>Mức bám dính</td><td>Đo từ đường nối men cement đến đáy túi (bằng độ sâu túi cộng độ tụt nướu)</td><td>Số mm; so với lần đo trước</td></tr>
+<tr><td>Mảng bám</td><td>Nhìn hoặc nhuộm màu, xét từng mặt răng</td><td>Phần trăm mặt răng có mảng bám cả miệng</td></tr>
+<tr><td>Tổn thương chẽ</td><td>Cây đo chẽ cong, đưa ngang vào lối vào chẽ răng nhiều chân</td><td>Độ I, II hoặc III</td></tr>
+<tr><td>Độ lung lay</td><td>Lắc răng giữa hai cán dụng cụ</td><td>Độ lung lay từng răng</td></tr>
+</table></div>
+<p class="small">Nguồn: lực đo 0,2–0,25 N theo báo cáo đồng thuận năm 2017 (<a href="https://doi.org/10.1111/jcpe.12940">Chapple 2018</a><i class="nf">tóm tắt</i>). Các cách đo còn lại là kỹ thuật chuẩn trong giáo trình, tôi chưa đối chiếu trực tiếp với trang sách.</p>
+
+<p><b>Bước 2. Tổng hợp thành danh sách vấn đề.</b> Từ biểu đồ vừa đo, rút ra năm dòng:</p>
+<ol>
+<li>Những vị trí còn túi sâu hơn 4 mm <b>và</b> chảy máu (ghi rõ răng nào, mặt nào).</li>
+<li>Những vị trí còn túi từ 6 mm trở lên, dù chảy máu hay không.</li>
+<li>Chảy máu cả miệng: dưới hay từ 30% trở lên.</li>
+<li>Vệ sinh: bệnh nhân có giữ được mảng bám thấp không.</li>
+<li>Răng có chẽ độ II, III hoặc lung lay tăng so với lần trước.</li>
+</ol>
+<div class="box key">
+<h4>Đích để so sánh</h4>
+<p>Không còn túi sâu hơn 4 mm có chảy máu khi thăm khám, và không còn túi sâu từ 6 mm trở lên (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>). Dòng 1 và dòng 2 đều trống là đạt đích.</p>
+</div>
+<p class="small">Vì sao có dòng 3 và 4: túi nông, không chảy máu, ở miệng ít chảy máu là tình trạng ổn định nhất; túi từ 6 mm còn lại là dấu hiệu bệnh dễ tiến triển (<a href="https://doi.org/10.1111/jcpe.13253">Loos 2020</a>, dẫn <a href="https://doi.org/10.1111/j.1600-051x.2008.01245.x">Matuliene 2008</a><i class="nf">tóm tắt</i>). Còn túi tồn lưu là chuyện thường gặp, không phải lỗi kỹ thuật: sau một đợt điều trị, mỗi bệnh nhân trung bình vẫn còn khoảng 14 vị trí túi từ 5 mm trở lên (<a href="https://doi.org/10.1111/jcpe.13547">Citterio 2021</a>).</p>
+
+<p><b>Bước 3. Kết luận bước tiếp theo.</b> Đối chiếu danh sách vấn đề với bảng dưới. Ba dòng đầu là hướng xử trí cho từng vị trí; hai dòng cuối là điều kiện phải xét trước khi nghĩ tới phẫu thuật.</p>
+<div class="tw"><table>
+<tr><th>Nếu khi tái đánh giá thấy</th><th>Thì làm (theo EFP)</th><th>Mức</th></tr>
+<tr><td>Đạt đích (kể cả túi 4 mm không chảy máu)</td><td>Không nạo lại. Chuyển chăm sóc duy trì, khoảng cách 3 đến tối đa 12 tháng, đo lại mỗi lần tái khám</td><td>A</td></tr>
+<tr><td>Túi tồn lưu 4–5 mm còn chảy máu</td><td>Gợi ý xử lý lại dưới nướu</td><td>B</td></tr>
+<tr><td>Túi tồn lưu từ 6 mm trở lên</td><td>Gợi ý phẫu thuật vạt tiếp cận</td><td>B</td></tr>
+<tr><td>Không có chuyên môn phẫu thuật hoặc không chuyển tuyến được</td><td>Tối thiểu: xử lý lại gốc răng, có hoặc không vạt tiếp cận, kèm duy trì dày</td><td>A</td></tr>
+<tr><td>Vệ sinh răng miệng chưa đạt</td><td>Không phẫu thuật nha chu</td><td>A</td></tr>
+</table></div>
+<p><b>Vì sao túi 4–5 mm thì làm lại, còn túi từ 6 mm thì nghĩ tới vạt.</b> Ở túi sâu, lật vạt giảm túi tốt hơn làm lại không phẫu thuật. Ở túi nông và sâu vừa thì ngược lại: lật vạt làm mất bám dính nhiều hơn, làm lại không phẫu thuật giữ bám dính tốt hơn (<a href="https://doi.org/10.1111/jcpe.13290">Sanz 2020</a>; tổng quan nền <a href="https://doi.org/10.1111/jcpe.13259">Sanz-Sánchez 2020</a><i class="nf">tóm tắt</i>).</p>
+
+</main>
+</body>
+</html>
