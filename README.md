@@ -41,3 +41,13 @@ App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (244 thẻ, 5 bài; B�
 
 - `on-thi-nha-cong-dong/cards.js`: nội dung thẻ Claude soạn. Không đổi mã thẻ đã có vì tiến độ lưu theo mã.
 - Tiến độ lưu ở localStorage của từng máy.
+
+## ECG thực hành (thư mục `ecg-thuc-hanh/`)
+
+App học ECG: 57 bài lý thuyết (8 chương, tên bài theo LITFL) và 33 ca lâm sàng có ảnh ECG kèm đáp án. Mở tại `/lich-doc-lam-sang/ecg-thuc-hanh/`.
+
+- `ecg-thuc-hanh/lythuyet.js`: nội dung bài học. Giữ nguyên `id` cũ để không mất dấu đã đọc.
+- `ecg-thuc-hanh/baitap.js`: các ca; đáp án đúng luôn là lựa chọn đầu, app tự xáo. Thêm ca mới ở cuối danh sách vì tiến độ lưu theo số thứ tự.
+- `ecg-thuc-hanh/img/` và `nguonanh.js`: ảnh ECG, tác giả, giấy phép từng ảnh.
+- Tiến độ lưu ở localStorage của từng máy, có nút sao lưu và khôi phục ở cuối trang.
+- Giấy phép: lý thuyết biên soạn từ LITFL ECG Library, CC BY-NC-SA 4.0, không thương mại. Ảnh giữ giấy phép riêng (CC BY-SA, CC BY-NC-SA hoặc phạm vi công cộng).
