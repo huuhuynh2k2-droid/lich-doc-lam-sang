@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 56 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 81 bài theo 8 chương, bảng con số cần nhớ và 56 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 56 ca lâm sàng có ECG kèm đáp án.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">81 bài lý thuyết và 56 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
 <style>
@@ -48,13 +48,14 @@ figure{margin:0 0 14px}figcaption{font-size:14px;color:var(--mut);margin-top:6px
 .cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.cs a{padding:14px 4px;text-align:center;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-weight:600}.cs small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.cs .d1{background:var(--oks);border-color:var(--ok)}.cs .d0{background:var(--soft);border-color:var(--red)}
 .op{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.op:disabled{cursor:default;color:var(--ink)}.op.y{background:var(--oks);border-color:var(--ok)}.op.n{background:var(--soft);border-color:var(--red)}.op small{display:block;font-weight:600}
 .dg{background:var(--oks);border-radius:12px;padding:14px 16px;margin:10px 0 14px}.dg p{margin-top:10px}.dg ul{margin-top:2px}.dg li::marker{color:var(--ok)}.qt{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:14px;background:var(--soft)}
+.cnl{display:block;margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:var(--btn);color:#fff;text-decoration:none}.cnl b{display:block;font-size:18px}.cnl span{font-size:14px}.cn{margin:0}.cn div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cn dt{color:var(--mut)}.cn dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.cn dd.h{background:var(--soft);border-radius:8px;cursor:pointer}.cn dd.h span{visibility:hidden}
 .hint{font-size:13px;color:var(--mut)}#vw{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}#vw div{flex:1;overflow:auto;touch-action:pan-x pan-y}#vw img{max-width:none}#vw p{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#1d1114}#vw button{flex:1;min-height:46px;border:0;border-radius:8px;background:#4a2f34;color:#fff;font-weight:600}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--mut)}
 </style>
 <main class="w" id="m"></main>
-<footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0); ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
+<footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023), viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="litfl100.js?v=1"></script><script src="baitap.js?v=7"></script><script src="nguonanh.js?v=6"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=1"></script><script src="litfl100.js?v=1"></script><script src="baitap.js?v=7"></script><script src="nguonanh.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -94,17 +95,18 @@ const nd=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
 const row=l=>`<a class="row" href="#${l.id}"><span>${l.t}<small>${l.e}</small></span>${st.read[l.id]?'<em>Đã đọc</em>':''}</a>`;
 let open=new Set([0]),filt='all',qs='';
 function list(){const n=Object.keys(st.read).length;
- m.innerHTML=`<label for="q" hidden>Tìm bài</label><input id="q" type="search" placeholder="Tìm bài: Wellens, tăng kali, QTc…" autocomplete="off"><p class="hint" style="margin-top:8px">Đã đọc ${n}/${all.length} bài</p><div id="ls"></div>`;
- const dr=()=>{const k=nd(qs.trim());$('ls').innerHTML=k?(all.filter(l=>nd(l.t+' '+l.e+' '+l.s).includes(k)).map(row).join('')||'<p style="padding:20px 0">Không thấy bài phù hợp. Thử tên tiếng Anh hoặc từ ngắn hơn.</p>'):CHAPTERS.map((c,i)=>`<details class="ch" data-i="${i}" ${open.has(i)?'open':''}><summary><b>${i+1}. ${c.t}</b><span>${c.d}</span><i>${c.l.filter(l=>st.read[l.id]).length}/${c.l.length}</i></summary>${c.l.map(row).join('')}</details>`).join('');
+ m.innerHTML=`<label for="q" hidden>Tìm bài</label><input id="q" type="search" placeholder="Tìm bài: Wellens, tăng kali, QTc…" autocomplete="off"><p class="hint" style="margin-top:8px">Đã đọc ${n}/${all.length} bài</p><a class="cnl" href="#can-nho"><b>Cần nhớ (20/80)</b><span>74 con số và dấu hiệu dùng nhiều nhất</span></a><div id="ls"></div>`;
+ const dr=()=>{const k=nd(qs.trim());$('ls').innerHTML=k?(all.filter(l=>nd([l.t,l.e,l.s,...l.k].join(' ')).includes(k)).map(row).join('')||'<p style="padding:20px 0">Không thấy bài phù hợp. Thử tên tiếng Anh hoặc từ ngắn hơn.</p>'):CHAPTERS.map((c,i)=>`<details class="ch" data-i="${i}" ${open.has(i)?'open':''}><summary><b>${i+1}. ${c.t}</b><span>${c.d}</span><i>${c.l.filter(l=>st.read[l.id]).length}/${c.l.length}</i></summary>${c.l.map(row).join('')}</details>`).join('');
   $('ls').querySelectorAll('details').forEach(d=>d.ontoggle=()=>d.open?open.add(+d.dataset.i):open.delete(+d.dataset.i))};
  $('q').value=qs;$('q').oninput=e=>{qs=e.target.value;dr()};dr()}
 function lesson(l){const i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];open.add(l.ch);
  m.innerHTML=`<a class="back" href="#ly-thuyet">‹ ${CHAPTERS[l.ch].t}</a><h2 class="t">${l.t}</h2><p class="en">${l.e}</p><p class="lead">${l.s}</p>
  ${l.i?`<section>${l.i.map(x=>pic(x[0],x[1]+'.',1)).join('')}</section>`:''}${l.g?`<section class="gs">${l.g.map(x=>fig(...x)).join('')}</section>`:''}
  <section><h3>${l.id.startsWith('cb-')?'Cần nắm':'Nhận diện trên ECG'}</h3>${li(l.k)}</section>
+ ${l.y?`<section><h3>Bổ sung từ Sổ tay điện tâm đồ</h3>${li(l.y.map(([t,p])=>`${t}<span class="src">Tr. ${p}</span>`))}</section>`:''}
  ${l.calc?`<section class="trap"><h3>Tính QTc</h3><div class="calc"><label>QT (ms)<input id="qt" type="number" inputmode="numeric" value="400"></label><label>Tần số tim (/phút)<input id="hr" type="number" inputmode="numeric" value="75"></label><p id="qo" aria-live="polite"></p></div></section>`:''}
- <section class="trap"><h3>Bẫy và lưu ý</h3>${li(l.b)}</section>${l.x.length?`<section><h3>Xử trí</h3>${act(l.x)}</section>`:''}
- <section><a href="https://litfl.com/${l.u}/">Đọc bài gốc và xem thêm ECG trên LITFL</a></section>
+ <section class="trap"><h3>Bẫy và lưu ý</h3>${li(l.b)}</section>${l.d?`<section><h3>Chỗ các nguồn khác nhau</h3>${li(l.d)}</section>`:''}${l.x.length?`<section><h3>Xử trí</h3>${act(l.x)}</section>`:''}
+ <section>${l.u?`<a href="https://litfl.com/${l.u}/">Đọc bài gốc và xem thêm ECG trên LITFL</a>`:''}${l.pg||l.y?`<p class="src">${l.pg?`Nguồn: ${BOOK}, tr. ${l.pg}.`:`Phần bổ sung: ${BOOK}.`} Claude viết lại; dòng ghi "kiến thức chung" không lấy từ sách.</p>`:''}</section>
  <div class="pn">${p?`<a class="b" href="#${p.id}">Bài trước</a>`:''}<button class="b" id="rd"></button>${n?`<a class="b p" href="#${n.id}" id="nx">Bài sau</a>`:''}</div>`;
  const rb=()=>$('rd').textContent=st.read[l.id]?'Bỏ đánh dấu':'Đã đọc';rb();$('rd').onclick=()=>{st.read[l.id]?delete st.read[l.id]:st.read[l.id]=1;save();rb()};
  if(n)$('nx').onclick=()=>{st.read[l.id]=1;save()};
@@ -147,10 +149,13 @@ function kase(i){if(CASES[i].open)return mo(i);const c=CASES[i],a=st.ans[i],D=a!
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${D?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
  m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;save();const y=scrollY;kase(i);scrollTo(0,y);$('kq').focus({preventScroll:true})});
  if($('ag'))$('ag').onclick=()=>{delete st.ans[i];save();kase(i);scrollTo(0,0)}}
+function nho(){let hid=0;m.innerHTML=`<a class="back" href="#ly-thuyet">‹ Lý thuyết</a><h2 class="t">Cần nhớ (20/80)</h2><p class="lead">Thuộc bảng này là đọc được phần lớn ECG thường gặp.</p><div class="f"><button id="hd" aria-pressed="false">Che đáp án để tự kiểm tra</button></div>${CN.map(([t,r])=>`<section><h3>${t}</h3><dl class="cn">${r.map(([a,b])=>`<div><dt>${a}</dt><dd tabindex="-1"><span>${b}</span></dd></div>`).join('')}</dl></section>`).join('')}<p class="src" style="margin-top:20px">Tổng hợp từ các bài trong app (LITFL, AHA 2025, ACC/AHA 2025, ERC 2025) và ${BOOK}, tr. 6–12, 17–20, 26, 164–165. Chọn mục nào là "20%" do Claude quyết định. Ngưỡng QTc và trục khác nhau giữa các nguồn: xem bài tương ứng.</p>`;
+ const g=m.querySelectorAll('.cn dd');$('hd').onclick=()=>{hid=!hid;$('hd').setAttribute('aria-pressed',!!hid);$('hd').textContent=hid?'Hiện tất cả':'Che đáp án để tự kiểm tra';g.forEach(d=>{d.classList.toggle('h',!!hid);hid?(d.setAttribute('role','button'),d.tabIndex=0,d.setAttribute('aria-label','Chạm để xem')):(d.removeAttribute('role'),d.tabIndex=-1,d.removeAttribute('aria-label'))})};
+ g.forEach(d=>{d.onclick=()=>{d.classList.remove('h');d.removeAttribute('aria-label')};d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();d.onclick()}}})}
 function srcs(){m.innerHTML=`<a class="back" href="#ly-thuyet">‹ Lý thuyết</a><h2 class="t">Nguồn ảnh ECG</h2><p class="en">Ảnh đã được cắt và cân sáng. Danh sách này không ghi chẩn đoán, nhưng trang gốc có thể tiết lộ đáp án.</p>${Object.entries(CREDITS).map(([k,c])=>`<p style="padding:8px 0;border-top:1px solid var(--line)">${k}: ${c[0]}. <a href="${c[2]}">${c[1]}</a></p>`).join('')}`}
 function go(){const h=location.hash.slice(1),l=all.find(x=>x.id==h),c=/^ca-(\d+)$/.exec(h),b=h=='bai-tap'||(c&&CASES[c[1]-1]);
- if(l)lesson(l);else if(c&&CASES[c[1]-1])kase(c[1]-1);else if(h=='bai-tap')cases();else if(h=='nguon-anh')srcs();else list();
- $('hero').hidden=!!(l||c||h=='nguon-anh');$('t1').toggleAttribute('aria-current',!b);$('t2').toggleAttribute('aria-current',!!b);if(h)scrollTo(0,0)}
+ if(l)lesson(l);else if(c&&CASES[c[1]-1])kase(c[1]-1);else if(h=='bai-tap')cases();else if(h=='nguon-anh')srcs();else if(h=='can-nho')nho();else list();
+ $('hero').hidden=!!(l||c||h=='nguon-anh'||h=='can-nho');$('t1').toggleAttribute('aria-current',!b);$('t2').toggleAttribute('aria-current',!!b);if(h)scrollTo(0,0)}
 addEventListener('hashchange',go);
 /* ---- sao lưu ---- */
 $('sv').onclick=()=>{const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ecg-thuc-hanh',...st})],{type:'application/json'}));a.download=`ecg-sao-luu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};

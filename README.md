@@ -44,9 +44,10 @@ App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (244 thẻ, 5 bài; B�
 
 ## ECG thực hành (thư mục `ecg-thuc-hanh/`)
 
-App học ECG: 57 bài lý thuyết (8 chương, tên bài theo LITFL) và 56 ca lâm sàng kèm đáp án (CA 35–44 và 47–56 là câu tự luận gốc của LITFL, Case 001–020). Mở tại `/lich-doc-lam-sang/ecg-thuc-hanh/`.
+App học ECG: 81 bài lý thuyết (8 chương; LITFL và Sổ tay điện tâm đồ ĐHYD TP.HCM), trang Cần nhớ 20/80 và 56 ca lâm sàng kèm đáp án (CA 35–44 và 47–56 là câu tự luận gốc của LITFL, Case 001–020). Mở tại `/lich-doc-lam-sang/ecg-thuc-hanh/`.
 
 - `ecg-thuc-hanh/lythuyet.js`: nội dung bài học. Giữ nguyên `id` cũ để không mất dấu đã đọc.
+- `ecg-thuc-hanh/bosung.js`: phần bổ sung, bài mới từ sách và bảng Cần nhớ (`CN`).
 - `ecg-thuc-hanh/baitap.js`: các ca; đáp án đúng luôn là lựa chọn đầu, app tự xáo. Thêm ca mới ở cuối danh sách vì tiến độ lưu theo số thứ tự.
 - `ecg-thuc-hanh/litfl100.js`: ca tự luận LITFL theo số case (`LT[n]`), `baitap.js` gọi vào đúng vị trí. Giữ nguyên dạng câu hỏi và đáp án gốc.
 - `ecg-thuc-hanh/img/` và `nguonanh.js`: ảnh ECG, tác giả, giấy phép từng ảnh.
