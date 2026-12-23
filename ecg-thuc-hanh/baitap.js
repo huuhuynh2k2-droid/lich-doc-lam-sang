@@ -844,5 +844,27 @@ const CASES = [
   e: [
     ['Đường huyết phải thử ở mọi bệnh nhân được phát hiện nằm sàn, nhưng hạ đường huyết không tạo sóng Osborn.', 'Hạ đường huyết là nguyên nhân hay gặp gây ngã và cũng gây hạ thân nhiệt. Nên thử song song.'],
     ['SpO₂ thường khó đo ở người lạnh do co mạch, và không giải thích sóng Osborn.', 'Là dấu hiệu được đo đầu tiên theo thói quen.'],
-    ['Nước tiểu giúp theo dõi tiêu cơ vân, không giải thích ECG.', 'Nằm lâu gợi ngay tới tiêu cơ vân và suy thận.']] }
+    ['Nước tiểu giúp theo dõi tiêu cơ vân, không giải thích ECG.', 'Nằm lâu gợi ngay tới tiêu cơ vân và suy thận.']] },
+// CA 45 (LITFL 141)
+{ im: 'c45', im2: 'c45b', c2: 'Sau khi chỉnh lại máy (tăng độ nhạy nhận cảm): nhịp xoang khoảng 73/phút, không còn gai. Nhịp tự thân nhanh hơn tần số máy nên máy im lặng là đúng.', real: 1, les: 'dg-may',
+  v: 'Nữ 83 tuổi, hồi hộp, choáng váng từ khi ngã đập tay trái 2 ngày trước. Đã đặt máy tạo nhịp một buồng thất nhiều năm vì block nhĩ thất hoàn toàn từng lúc. Huyết động ổn định.',
+  q: 'Bất thường chính của máy tạo nhịp trên ECG này?',
+  o: ['Nhận cảm kém', 'Mất dẫn (kích thích không bắt được thất)', 'Nhịp hòa hợp, máy hoạt động bình thường', 'Nhận cảm quá mức'],
+  c: 'Máy tạo nhịp nhận cảm kém từng lúc, gai rơi vào sóng T',
+  r: ['Nhịp nền: nhịp xoang khoảng 75/phút, QRS hẹp, có P đi trước.', 'Gai tạo nhịp cách nhau khoảng 1 giây (60/phút), xuất hiện dù nhịp tự thân đã nhanh hơn: máy không "thấy" các QRS đó.', 'Sáu gai có QRS rộng theo ngay sau: máy vẫn bắt được thất.', 'Nhiều gai rơi vào sóng T của nhịp tự thân, rõ nhất ở gai gần cuối bản ghi.', 'Gai đầu tiên nằm ngay sau QRS và không có QRS theo sau, vì thất còn trong thời kỳ trơ.', 'Giữa gai thứ hai và thứ ba dài hơn 1,4 giây, tính từ QRS tự thân nằm giữa thì đúng 1 giây: máy có nhận cảm nhịp này, nên lỗi chỉ xảy ra từng lúc.'],
+  n: 'Nhận cảm kém: thừa gai. Nhận cảm quá mức: thiếu gai. Mất dẫn: có gai mà thất không đáp ứng dù đã hết trơ. Hai ECG của ca này do LITFL tạo bằng phần mềm Squiggler để dạy học, không ghi từ bệnh nhân thật.',
+  d: ['Đánh giá huyết động trước; hỏi loại máy, lý do đặt, có phụ thuộc máy không.', 'Tìm nhịp nền: có P và QRS tự thân không, tần số bao nhiêu.', 'Kiểm tra bắt thất: sau mỗi gai có QRS rộng không. Bỏ qua gai rơi vào thời kỳ trơ.', 'Kiểm tra nhận cảm: đo từ QRS tự thân tới gai kế tiếp. Ngắn hơn chu kỳ của máy là nhận cảm kém.', 'Tìm gai rơi vào sóng T: có nguy cơ khởi phát rung thất.', 'Tìm nguyên nhân: ngã đập tay trái gợi ý điện cực di lệch hoặc hỏng. Chụp X-quang ngực thẳng và nghiêng, so phim cũ; thử điện giải.', 'Kiểm tra máy bằng máy lập trình. Ở ca này biên độ sóng R tại điện cực thất đã giảm.'],
+  x: [
+    ['Monitor liên tục và yêu cầu kiểm tra máy khẩn, dù huyết động đang ổn định.', 'L'],
+    ['Dán sẵn điện cực sốc và tạo nhịp qua da, tránh đặt đè lên ổ máy; có đường truyền tĩnh mạch.', 'KT'],
+    ['Không đặt nam châm để "chữa" nhận cảm: ở phần lớn máy, nam châm chuyển sang tạo nhịp không đồng bộ, tức là càng không nhận cảm.', 'L'],
+    ['Điều chỉnh kali và magie nếu bất thường; đánh giá chấn thương do ngã, nhất là chấn thương đầu nếu đang dùng chống đông.', 'KT'],
+    ['Nhóm tạo nhịp tăng độ nhạy nhận cảm. Ở ca này ECG sau đó trở lại bình thường.', 'L'],
+    ['X-quang hoặc thông số máy cho thấy điện cực di lệch, gãy: đặt lại hoặc thay điện cực.', 'KT'],
+    ['Nếu rung thất: sốc điện không đồng bộ và ép tim ngay.', 'ALS'],
+    ['Nếu mất tạo nhịp, nhịp chậm gây tụt huyết áp: atropin 1 mg tĩnh mạch, tạo nhịp qua da, chuẩn bị tạo nhịp qua tĩnh mạch.', 'CARD']],
+  e: [
+    ['Các gai rơi ngoài thời kỳ trơ đều có QRS rộng theo sau, nên máy vẫn bắt thất tốt.', 'Gai đầu tiên và gai nằm trong QRS không tạo nhịp mới, nhìn qua tưởng mất dẫn. Đó chỉ là do thất đang trơ.'],
+    ['Nhịp hòa hợp là gai và nhịp tự thân cùng khử cực thất, QRS có dạng trung gian, gai nằm ngay trước hoặc trong QRS. Ở đây nhiều gai đến muộn, rơi vào sóng T.', 'Có một gai trùng đúng QRS ở giây thứ 8, riêng nhịp đó trông giống hòa hợp giả.'],
+    ['Nhận cảm quá mức làm máy bị ức chế nhầm: thiếu gai, có khoảng ngừng. Ở đây ngược lại, gai bị thừa.', 'Hai tên gọi dễ lẫn. Hãy hỏi: máy phát nhiều hơn hay ít hơn cần thiết?']] }
 ];

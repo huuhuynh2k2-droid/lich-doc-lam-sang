@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 44 ca lâm sàng dùng ECG thật kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 45 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 44 ca lâm sàng với ECG thật.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 45 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
 <style>
@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0); ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="baitap.js?v=4"></script><script src="nguonanh.js?v=3"></script>
+<script src="lythuyet.js?v=3"></script><script src="baitap.js?v=5"></script><script src="nguonanh.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
