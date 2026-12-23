@@ -12,6 +12,8 @@ const SRC = {
   PE: 'ESC/ERS 2019, Thuyên tắc phổi (tóm tắt của ACC)',
   VA: 'ESC 2022, Loạn nhịp thất và đột tử (tóm tắt của ACC)',
   PERI: 'ESC 2025, Viêm cơ tim và màng ngoài tim',
+  ACG: 'ACG 2021, Xuất huyết tiêu hóa trên',
+  ICG: 'Đồng thuận quốc tế 2019, Xuất huyết tiêu hóa trên không do tĩnh mạch trướng',
   KT: 'Kiến thức chung, chưa đối chiếu guideline: tra phác đồ trước khi dùng'
 };
 const CHAPTERS = [

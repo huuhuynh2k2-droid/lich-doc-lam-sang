@@ -616,5 +616,29 @@ const CASES = [
   e: [
     ['Rung nhĩ không có P; ở đây P rõ và PR đều.', 'Mạch không đều là lý do hay gặp để nghi rung nhĩ khi bắt mạch.'],
     ['Mobitz I có PR dài dần và một P không dẫn.', 'Cùng thay đổi RR theo chu kỳ ở người trẻ khỏe.'],
-    ['Ngoại tâm thu nhĩ có P sớm, khác dạng, rồi nghỉ ngắn.', 'Cùng QRS hẹp và nhịp không đều. Nhìn thời điểm và hình dạng P.']] }
+    ['Ngoại tâm thu nhĩ có P sớm, khác dạng, rồi nghỉ ngắn.', 'Cùng QRS hẹp và nhịp không đều. Nhìn thời điểm và hình dạng P.']] },
+// CA 34
+{ im: 'c34', im2: 'c34b', c2: 'Cùng bệnh nhân, sau truyền 2 đơn vị hồng cầu lắng: hết đau ngực, ST trở về gần bình thường; block nhánh phải vẫn còn.', real: 1, les: 'tm-avr',
+  v: 'Nữ 65 tuổi, đau giữa ngực 1 giờ. Ba ngày trước đó khó thở khi gắng sức và mệt lả. Huyết áp 79/51 mmHg, mạch 105/phút đều, SpO₂ 93% khí trời.',
+  q: 'Hướng xử trí đầu tiên phù hợp nhất?',
+  o: ['Hồi sức và tìm nguyên nhân tụt huyết áp: thử Hb, thăm trực tràng, siêu âm tim tại giường', 'Aspirin, ticagrelor, heparin rồi chuyển thẳng phòng can thiệp vì tắc thân chung', 'Tiêu sợi huyết vì nhồi máu cơ tim thành sau', 'Theo dõi, vì ST-T chỉ là thứ phát do block nhánh phải'],
+  c: 'Thiếu máu cơ tim dưới nội mạc lan tỏa do mất cân bằng cung – cầu oxy, khởi phát bởi xuất huyết tiêu hóa (Hb 66 g/L, tiêu phân đen)',
+  r: ['Nhịp xoang khoảng 100/phút, block nhánh phải.', 'ST chênh xuống lan tỏa, rõ nhất ở DII và V4–V6.', 'V2–V3: ST chênh xuống quá mức so với phần thứ phát của block nhánh phải.', 'aVR: ST chênh lên khoảng 1 mm, là hình soi gương của ST chênh xuống lan tỏa.'],
+  n: 'ST chênh xuống do thiếu máu dưới nội mạc không định khu được nhánh mạch vành. Gặp hình ảnh này ở người đang sốc, hãy hỏi trước: vì sao cơ tim thiếu oxy?',
+  d: ['Huyết áp 79/51 mmHg: đang sốc. Hồi sức song song với chẩn đoán.', 'ST chênh xuống ở nhiều chuyển đạo kèm ST chênh lên aVR: thiếu máu dưới nội mạc lan tỏa.', 'Tách phần thứ phát của block nhánh phải: T âm V1–V3 có thể là thứ phát, nhưng ST xuống ở DII, V4–V6 thì không.', 'Hỏi nguyên nhân cung – cầu: mất máu, thiếu máu nặng, giảm oxy, tụt huyết áp, nhịp nhanh, sau ngừng tim; hoặc hẹp thân chung, LAD, ba nhánh.', 'Ba ngày mệt và khó thở trước khi đau ngực gợi ý thiếu máu: thử Hb tại giường, thăm trực tràng. Ca này: Hb 66 g/L, phân đen.', 'Siêu âm tim tại giường, troponin, lactat; loại trừ thuyên tắc phổi và bóc tách động mạch chủ. Đo lại ECG sau hồi sức.'],
+  x: [
+    ['Oxy khi giảm SpO₂, monitor, hai đường truyền lớn, định nhóm máu và phản ứng chéo.', 'KT'],
+    ['Truyền hồng cầu lắng. Ca gốc truyền 2 đơn vị, sau đó hết đau ngực và ST trở về.', 'L'],
+    ['Ngưỡng truyền trong xuất huyết tiêu hóa trên là Hb 70 g/L; bệnh nhân này đã dưới ngưỡng.', 'ACG'],
+    ['Có bệnh tim mạch: dùng ngưỡng cao hơn mức 80 g/L của người không có bệnh tim mạch.', 'ICG'],
+    ['Tạm hoãn kháng kết tập tiểu cầu và chống đông khi đang chảy máu nặng; hội chẩn tim mạch và tiêu hóa về thời điểm dùng.', 'KT'],
+    ['Nghi xuất huyết tiêu hóa trên: ức chế bơm proton tĩnh mạch.', 'KT'],
+    ['Nội soi trong 24 giờ, sau khi hồi sức; có thể truyền erythromycin trước nội soi.', 'ACG'],
+    ['Đo lại ECG khi huyết động ổn. ST hết chênh xuống ủng hộ cơ chế cung – cầu.', 'L'],
+    ['Không chụp mạch vành cấp cứu trong giai đoạn đang chảy máu; chụp trì hoãn khi ổn định, vì nhiều khả năng có bệnh mạch vành nặng nền.', 'L'],
+    ['Đau ngực hoặc ST vẫn còn dù đã sửa huyết áp và Hb: hội chẩn can thiệp khẩn.', 'KT']],
+  e: [
+    ['ST chênh lên aVR không đồng nghĩa tắc thân chung. Thuốc chống huyết khối mạnh ở người đang xuất huyết với Hb 66 g/L có thể gây tử vong, và nguyên nhân thật chưa được xử trí.', 'Câu "aVR chênh lên là tắc thân chung" được dạy rộng rãi, lại thêm đau ngực kèm sốc trông giống sốc tim.'],
+    ['Nhồi máu sau cho ST xuống khu trú V1–V3, nằm ngang, T dương. Ở đây ST xuống lan tới DII và V4–V6, T âm. Tiêu sợi huyết khi đang chảy máu là chống chỉ định.', 'R cao ở V1 kèm ST xuống V1–V3 giống hình soi gương của thành sau. R cao ở đây là do block nhánh phải.'],
+    ['Block nhánh phải chỉ giải thích ST-T ở V1–V3, không giải thích ST xuống ở DII, V4–V6. Bệnh nhân lại đang sốc.', 'Block nhánh phải thật sự có ST-T thứ phát, nên dễ dừng đọc ở đó.']] }
 ];

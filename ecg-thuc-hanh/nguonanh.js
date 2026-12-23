@@ -1,5 +1,7 @@
 // Nguồn từng ảnh: [tác giả, giấy phép, trang gốc]
 const CREDITS = {
+ "c34": ["LITFL, ECG Case 133 (Robert Buttner, Emre Aslanger)", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-133/"],
+ "c34b": ["LITFL, ECG Case 133 (Robert Buttner, Emre Aslanger)", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-133/"],
  "c01": [
   "LITFL ECG Library",
   "CC BY-NC-SA 4.0",

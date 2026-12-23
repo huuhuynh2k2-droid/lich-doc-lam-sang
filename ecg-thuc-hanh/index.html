@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 33 ca lâm sàng có ảnh ECG thật kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 34 ca lâm sàng có ảnh ECG thật kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 33 ca lâm sàng với ảnh ECG thật.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 34 ca lâm sàng với ảnh ECG thật.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
 <style>
@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0); ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=2"></script><script src="baitap.js?v=2"></script><script src="nguonanh.js"></script>
+<script src="lythuyet.js?v=3"></script><script src="baitap.js?v=3"></script><script src="nguonanh.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -84,7 +84,7 @@ const fig=(n,cap)=>{const w=W[n],end=w.end||2400;let f;
  return `<figure><svg viewBox="0 0 ${end/8} ${H}" role="img" aria-label="${cap}"><defs><pattern id="${id}" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M5 0V25M10 0V25M15 0V25M20 0V25M0 5H25M0 10H25M0 15H25M0 20H25" stroke="#fbe3e4" stroke-width=".6"/><path d="M0 0H25V25" fill="none" stroke="#f0b4b8" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#1d1114" stroke-width="1.7" stroke-linejoin="round"/></svg><figcaption>${cap} (hình vẽ minh họa)</figcaption></figure>`};
 {const f=W.normal;let d='';for(let t=0;t<=3600;t+=8)d+=(t?'L':'M')+t/4+' '+(72-f.f.reduce((s,g)=>s+g(t%800),0)*6).toFixed(1);$('hp').setAttribute('d',d)}
 /* ---- thành phần chung ---- */
-const cred=k=>{const c=CREDITS[k];return `Ảnh: ${c[0]}, <a href="${c[2]}">${c[1]}</a>, đã cắt và cân sáng.`};
+const cred=k=>{const c=CREDITS[k];return `Ảnh: ${c[0]}, <a href="${c[2]}">${c[1]}</a>, ${k[0]=='c'?'đã nén lại':'đã cắt và cân sáng'}.`};
 const pic=(k,cap,c)=>`<figure><button class="ecg" data-z="${k}" aria-label="Phóng to ECG"><img src="img/${k}.webp" alt="${cap}" loading="lazy"></button><figcaption>${cap}${c?' '+cred(k):''}</figcaption></figure>`;
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,act=a=>`<ul>${a.map(([t,s])=>`<li>${t}<span class="src${s=='KT'?' kt':''}">${s=='KT'?'':'Nguồn: '}${SRC[s]}</span></li>`).join('')}</ul>`;
 const nd=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
