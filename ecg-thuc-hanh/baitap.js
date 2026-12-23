@@ -866,5 +866,34 @@ const CASES = [
   e: [
     ['Các gai rơi ngoài thời kỳ trơ đều có QRS rộng theo sau, nên máy vẫn bắt thất tốt.', 'Gai đầu tiên và gai nằm trong QRS không tạo nhịp mới, nhìn qua tưởng mất dẫn. Đó chỉ là do thất đang trơ.'],
     ['Nhịp hòa hợp là gai và nhịp tự thân cùng khử cực thất, QRS có dạng trung gian, gai nằm ngay trước hoặc trong QRS. Ở đây nhiều gai đến muộn, rơi vào sóng T.', 'Có một gai trùng đúng QRS ở giây thứ 8, riêng nhịp đó trông giống hòa hợp giả.'],
-    ['Nhận cảm quá mức làm máy bị ức chế nhầm: thiếu gai, có khoảng ngừng. Ở đây ngược lại, gai bị thừa.', 'Hai tên gọi dễ lẫn. Hãy hỏi: máy phát nhiều hơn hay ít hơn cần thiết?']] }
+    ['Nhận cảm quá mức làm máy bị ức chế nhầm: thiếu gai, có khoảng ngừng. Ở đây ngược lại, gai bị thừa.', 'Hai tên gọi dễ lẫn. Hãy hỏi: máy phát nhiều hơn hay ít hơn cần thiết?']] },
+// CA 46 (LITFL 140). m: các câu hỏi tiếp theo của LITFL [câu hỏi, đáp án đúng, các đáp án sai, giải thích của LITFL]
+{ im: 'c46', im2: 'c46b', c2: 'Ba tuần sau, tim đập nhanh khởi phát đột ngột khi tập luyện; tỉnh, choáng váng nhẹ. Nhịp đều 196/phút, QRS hẹp 71 ms, không còn sóng delta.', real: 1, les: 'nh-wpw',
+  v: 'Nam, cầu thủ bóng bầu dục bán chuyên, khám sàng lọc trước thi đấu. Không triệu chứng, không dùng thuốc, gia đình không có người đột tử do tim. Khám lâm sàng bình thường.',
+  q: 'Bước tiếp theo phù hợp nhất?',
+  o: ['Chuyển tim mạch để phân tầng nguy cơ trước khi cho thi đấu', 'Trấn an và cho thi đấu ngay', 'Hẹn đo lại ECG sau 6 tháng', 'Bắt đầu bisoprolol'],
+  c: 'Hội chứng Wolff-Parkinson-White: tiền kích thích thất, về sau có cơn AVRT chiều xuôi',
+  r: ['Nhịp xoang khoảng 80/phút.', 'PR ngắn, 80 ms.', 'Sóng delta: chân lên của QRS bị trát đậm, rõ ở DII, aVF, V5–V6.', 'QRS rộng 135 ms.', 'V1–V3 âm sâu, dạng giả nhồi máu trước vách.', 'QRS ở V1 chủ yếu âm: thường gợi ý đường phụ bên phải, nhưng định khu bằng ECG không chính xác lắm.'],
+  n: 'Nhịp nhanh QRS hẹp, đều, trông bình thường vẫn không loại trừ WPW. ECG lúc nhịp xoang mới cho chẩn đoán. Hai ECG này do LITFL tạo bằng phần mềm Squiggler để dạy học, không ghi từ bệnh nhân thật.',
+  d: ['Đo PR trước: ngắn dưới 120 ms thì tìm ngay sóng delta.', 'Xem chân lên của QRS ở nhiều chuyển đạo, vì delta có thể kín đáo ở vài chuyển đạo.', 'PR ngắn, có delta, QRS rộng: tiền kích thích thất. Không đọc thêm nhồi máu hay block nhánh từ QRS này.', 'Hỏi hồi hộp, ngất, tiền sử gia đình. Vận động viên không triệu chứng vẫn cần phân tầng nguy cơ.', 'Khi có cơn: nhịp đều, QRS hẹp, mất delta và P ngược nằm tách sau QRS là AVRT chiều xuôi (xuống qua nút nhĩ thất, lên qua đường phụ).', 'Cắt cơn xong, đo lại ECG để tìm lại delta.'],
+  x: [
+    ['Lúc sàng lọc: chưa cho thi đấu, chuyển tim mạch. LITFL dẫn ESC 2019, ủng hộ thăm dò điện sinh lý cho vận động viên cạnh tranh.', 'L'],
+    ['Khi có cơn: monitor, đường truyền, ECG 12 chuyển đạo, đánh giá huyết động.', 'KT'],
+    ['Còn ổn định: nghiệm pháp phế vị trước, ưu tiên Valsalva cải tiến. Ca này cắt cơn được bằng cách đó.', 'L'],
+    ['Cách làm Valsalva cải tiến: rặn 15 giây ở tư thế nửa ngồi, rồi nằm ngửa ngay và nâng thẳng hai chân khoảng 45° trong 15 giây.', 'KT'],
+    ['Thất bại: adenosin 6 mg bơm nhanh, sau đó 12 mg nếu cần.', 'CARD'],
+    ['Có sẵn máy sốc khi dùng adenosin, vì có thể khởi phát rung nhĩ dẫn nhanh qua đường phụ.', 'KT'],
+    ['Không ổn định: sốc điện đồng bộ.', 'ALS'],
+    ['Nếu về sau có rung nhĩ kèm tiền kích thích: tránh verapamil, diltiazem, chẹn beta, digoxin, amiodaron tĩnh mạch.', 'ALS'],
+    ['Điều trị triệt để: đốt đường phụ qua catheter. LITFL dẫn ESC 2019, mức I cho WPW có triệu chứng.', 'L']],
+  e: [
+    ['Nguy hiểm không nằm ở hình ảnh ECG mà ở chỗ đường phụ có thể dẫn rất nhanh xuống thất nếu có rung nhĩ. Phải phân tầng nguy cơ trước khi cho thi đấu.', 'Không triệu chứng, khám bình thường, gia đình không ai đột tử.'],
+    ['Đo lại ECG không cho biết đường phụ dẫn nhanh tới đâu, và trong 6 tháng đó bệnh nhân vẫn thi đấu. Ca này lên cơn chỉ sau 3 tuần.', 'Theo dõi định kỳ là cách quen dùng cho bất thường ECG không triệu chứng.'],
+    ['Chưa có cơn nhịp nhanh nào để điều trị, thuốc không đánh giá được nguy cơ. Chẹn beta còn phải tránh nếu có rung nhĩ kèm tiền kích thích.', 'Chẹn beta hay dùng để phòng cơn nhịp nhanh trên thất.']],
+  m: [
+    ['Chẩn đoán ECG đầu tiên?', 'Hội chứng WPW (dạng tiền kích thích)', 'Block nhánh trái; nhồi máu trước vách cũ; phì đại thất trái kèm tăng gánh', 'PR 80 ms, sóng delta và QRS 135 ms đi cùng nhau là tiền kích thích thất. Block nhánh trái có PR bình thường và không có đoạn trát đậm đầu QRS. S sâu ở V1–V2 là dạng giả nhồi máu, không phải sóng Q của nhồi máu cũ.'],
+    ['Cơ chế của cơn nhịp nhanh ở ECG thứ hai?', 'AVRT chiều xuôi', 'AVNRT điển hình; cuồng nhĩ 2:1; nhịp nhanh xoang', 'Nhịp đều, QRS 71 ms, 196/phút, mất delta vì xung đi xuống qua nút nhĩ thất rồi quay lên qua đường phụ. P ngược nằm tách hẳn sau QRS nghiêng về AVRT hơn AVNRT. Không có sóng cuồng nhĩ; khởi phát đột ngột ở 196/phút không phải nhịp xoang.'],
+    ['Điều trị đầu tay cho cơn này?', 'Nghiệm pháp phế vị, như Valsalva cải tiến', 'Sốc điện đồng bộ; digoxin tĩnh mạch; amiodaron tĩnh mạch', 'Bệnh nhân ổn định, QRS hẹp: làm nghiệm pháp phế vị trước, thất bại thì adenosin. Vòng vào lại phải đi qua nút nhĩ thất nên chẹn nút là cắt cơn. Sốc điện dành cho người mất ổn định huyết động.'],
+    ['Nếu sau này bị rung nhĩ kèm tiền kích thích, thuốc nào chống chỉ định?', 'Verapamil tĩnh mạch', 'Procainamid; ibutilid; sốc điện đồng bộ', 'Chẹn nút nhĩ thất lúc này dồn xung qua đường phụ, có thể thành rung thất. Tránh verapamil, diltiazem, chẹn beta, adenosin, digoxin và amiodaron tĩnh mạch. Không ổn định thì sốc điện; ổn định thì có thể dùng procainamid hoặc ibutilid.'],
+    ['Điều trị triệt để?', 'Đốt đường phụ qua catheter', 'Chẹn beta lâu dài; flecainid uống khi có cơn; cấy máy phá rung', 'WPW có triệu chứng là chỉ định thăm dò điện sinh lý và đốt đường phụ. Tỉ lệ thành công cao, ít biến chứng, và loại bỏ được nền của cả AVRT lẫn rung nhĩ có tiền kích thích.']] }
 ];

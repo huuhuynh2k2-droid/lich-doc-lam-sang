@@ -1,5 +1,7 @@
 // Nguồn từng ảnh: [tác giả, giấy phép, trang gốc]
 const CREDITS = {
+ "c46": ["LITFL, ECG Case 140 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-140/"],
+ "c46b": ["LITFL, ECG Case 140 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-140/"],
  "c45": ["LITFL, ECG Case 141 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-141/"],
  "c45b": ["LITFL, ECG Case 141 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-141/"],
  "c34": ["LITFL, ECG Case 133 (Robert Buttner, Emre Aslanger)", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-133/"],

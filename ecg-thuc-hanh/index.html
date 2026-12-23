@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 45 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 57 bài theo 8 chương và 46 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,13 +23,13 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 45 ca lâm sàng có ECG kèm đáp án.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">57 bài lý thuyết và 46 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
 <style>
 #q{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
 details.ch{border-bottom:1px solid var(--line)}details.ch summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:15px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary b{font-size:18px}summary span{color:var(--mut);font-size:14px}summary i{font-style:normal;color:var(--mut);font-size:14px;grid-row:1/3;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
+.mq{border-top:1px solid var(--line)}.mq summary{padding:14px 0;cursor:pointer;font-weight:600;list-style:none}.mq summary::before{content:"+";color:var(--red);display:inline-block;width:22px}.mq[open] summary::before{content:"–"}.mq p{margin:0 0 10px 22px}summary b{font-size:18px}summary span{color:var(--mut);font-size:14px}summary i{font-style:normal;color:var(--mut);font-size:14px;grid-row:1/3;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:48px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
 .row span{flex:1}.row small{display:block;color:var(--mut);font-size:13px}.row em{font-style:normal;color:var(--ok);font-size:13px;font-weight:600}
 .back{display:inline-block;padding:8px 0;text-decoration:none;font-weight:600}
@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0); ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="baitap.js?v=5"></script><script src="nguonanh.js?v=4"></script>
+<script src="lythuyet.js?v=3"></script><script src="baitap.js?v=6"></script><script src="nguonanh.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -110,7 +110,7 @@ function lesson(l){const i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];op
 const ok=i=>st.ans[i]===0;
 function cases(){const done=Object.keys(st.ans).length,right=CASES.filter((_,i)=>ok(i)).length,fs={all:()=>1,new:i=>!(i in st.ans),bad:i=>i in st.ans&&!ok(i)};
  const L=CASES.map((_,i)=>i).filter(fs[filt]);
- m.innerHTML=`<p class="lead">Đã làm ${done}/${CASES.length} ca, đúng ${right}.</p><p class="hint">Tình huống do Claude soạn để luyện tập, trừ các ca có ghi chú; ECG là bản ghi thật.</p>
+ m.innerHTML=`<p class="lead">Đã làm ${done}/${CASES.length} ca, đúng ${right}.</p><p class="hint">Tình huống do Claude soạn để luyện tập, trừ các ca có ghi chú; ECG là bản ghi thật, trừ ca có ghi rõ là ECG tạo bằng phần mềm.</p>
  <div class="f">${[['all','Tất cả'],['new','Chưa làm'],['bad','Làm sai']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filt==k}">${t}</button>`).join('')}<button id="rn">Ca ngẫu nhiên</button>${done?'<button id="rs">Làm lại từ đầu</button>':''}</div>
  <div class="cs">${L.map(i=>`<a href="#ca-${i+1}" class="${i in st.ans?(ok(i)?'d1':'d0'):''}">CA ${i+1}<small>${i in st.ans?(ok(i)?'Đúng':'Sai'):'Chưa làm'}</small></a>`).join('')||'<p style="grid-column:1/-1">Không có ca nào trong nhóm này.</p>'}</div>`;
  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;cases()});
@@ -124,6 +124,7 @@ function kase(i){const c=CASES[i],a=st.ans[i],D=a!==undefined;
  ${D?`<div id="kq" tabindex="-1"><section><h3>${a===0?'Đúng.':'Chưa đúng.'} Phân loại: ${c.c}</h3><p style="margin-bottom:4px"><b>Trên ECG này</b></p>${li(c.r)}${c.n?`<p style="margin-top:10px"><b>Ghi nhớ:</b> ${c.n}</p>`:''}</section>
  ${c.im2?`<section>${pic(c.im2,c.c2,1)}</section>`:''}<section><h3>Chẩn đoán theo thứ tự</h3><ol>${c.d.map(t=>`<li>${t}</li>`).join('')}</ol></section><section><h3>Xử trí theo thứ tự</h3>${act(c.x).replace(/^<ul>/,'<ol>').replace(/<\/ul>$/,'</ol>')}</section>
  <section><h3>Vì sao các đáp án kia sai</h3>${c.e.map((t,k)=>`<div class="er ${a==k+1?'me':''}"><b>${c.o[k+1]}</b>${a==k+1?'<small>Bạn đã chọn</small>':''}<p>Sai vì: ${t[0]}</p><p>Dễ nhầm vì: ${t[1]}</p></div>`).join('')}</section>
+ ${c.m?`<section><h3>Câu hỏi tiếp theo của LITFL</h3><p class="hint">Tự trả lời rồi chạm vào câu hỏi để xem đáp án.</p>${c.m.map(t=>`<details class="mq"><summary>${t[0]}</summary><p><b>Đáp án: ${t[1]}</b></p><p>Các lựa chọn sai: ${t[2]}.</p><p>LITFL giải thích: ${t[3]}</p></details>`).join('')}</section>`:''}
  <section><a href="#${c.les}">Ôn lại: ${all.find(l=>l.id==c.les).t}</a>${c.real?'<p class="hint">Chi tiết lâm sàng của ca này lấy từ mô tả gốc của tác giả ECG.</p>':''}</section></div>`:''}
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${D?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
  m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;save();const y=scrollY;kase(i);scrollTo(0,y);$('kq').focus({preventScroll:true})});
