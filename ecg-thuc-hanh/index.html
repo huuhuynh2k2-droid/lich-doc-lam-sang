@@ -35,7 +35,7 @@ summary b{font-size:18px}summary span{color:var(--mut);font-size:14px}summary i{
 .back{display:inline-block;padding:8px 0;text-decoration:none;font-weight:600}
 h2.t{font-size:clamp(26px,6.5vw,36px)}.en{color:var(--mut);margin:4px 0 14px}.lead{font-size:17px;font-weight:500}
 section{margin-top:24px}section h3{font-size:19px;margin-bottom:8px}
-ul{margin:0;padding-left:20px}li{margin:6px 0}li::marker{color:var(--red)}
+ul{margin:0;padding-left:20px}ol{margin:0;padding-left:26px}ol li::marker{font-weight:700}.er{padding:12px 0;border-top:1px solid var(--line)}.er p{margin-top:4px}.er small{display:block;color:var(--red);font-weight:600}.er.me{background:var(--soft);margin-inline:-12px;padding-inline:12px;border-radius:10px;border-top-color:transparent}li{margin:6px 0}li::marker{color:var(--red)}
 .trap{background:var(--soft);padding:14px 16px;border-radius:12px}
 .src{color:var(--mut);font-size:13px;display:block}.src.kt{color:var(--red)}
 .gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0); ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js"></script><script src="baitap.js"></script><script src="nguonanh.js"></script>
+<script src="lythuyet.js?v=2"></script><script src="baitap.js?v=2"></script><script src="nguonanh.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -120,8 +120,9 @@ function kase(i){const c=CASES[i],a=st.ans[i],D=a!==undefined;
  m.innerHTML=`<a class="back" href="#bai-tap">‹ Danh sách ca</a><h2 class="t">CA ${i+1}</h2><p class="lead" style="margin:10px 0 16px">${c.v}</p>
  ${pic(c.im,D?'ECG của ca này.':'Chạm vào ECG để phóng to.',D)}
  <h3 style="font-size:19px;margin:18px 0 8px">${c.q}</h3>${ord(i).map(k=>`<button class="op ${D&&k==0?'y':D&&k==a?'n':''}" data-k="${k}" ${D?'disabled':''}>${c.o[k]}${D&&k==0?'<small>Đáp án đúng</small>':D&&k==a?'<small>Bạn đã chọn</small>':''}</button>`).join('')}
- ${D?`<div id="kq" tabindex="-1"><section><h3>${a===0?'Đúng.':'Chưa đúng.'} Phân loại: ${c.c}</h3>${li(c.r)}${c.n?`<p style="margin-top:10px"><b>Ghi nhớ:</b> ${c.n}</p>`:''}</section>
- ${c.im2?`<section>${pic(c.im2,c.c2,1)}</section>`:''}<section class="trap"><h3>Vì sao không chọn đáp án khác</h3><p>${c.w}</p></section><section><h3>Xử trí</h3>${act(c.x)}</section>
+ ${D?`<div id="kq" tabindex="-1"><section><h3>${a===0?'Đúng.':'Chưa đúng.'} Phân loại: ${c.c}</h3><p style="margin-bottom:4px"><b>Trên ECG này</b></p>${li(c.r)}${c.n?`<p style="margin-top:10px"><b>Ghi nhớ:</b> ${c.n}</p>`:''}</section>
+ ${c.im2?`<section>${pic(c.im2,c.c2,1)}</section>`:''}<section><h3>Chẩn đoán theo thứ tự</h3><ol>${c.d.map(t=>`<li>${t}</li>`).join('')}</ol></section><section><h3>Xử trí theo thứ tự</h3>${act(c.x).replace(/^<ul>/,'<ol>').replace(/<\/ul>$/,'</ol>')}</section>
+ <section><h3>Vì sao các đáp án kia sai</h3>${c.e.map((t,k)=>`<div class="er ${a==k+1?'me':''}"><b>${c.o[k+1]}</b>${a==k+1?'<small>Bạn đã chọn</small>':''}<p>Sai vì: ${t[0]}</p><p>Dễ nhầm vì: ${t[1]}</p></div>`).join('')}</section>
  <section><a href="#${c.les}">Ôn lại: ${all.find(l=>l.id==c.les).t}</a>${c.real?'<p class="hint">Chi tiết lâm sàng của ca này lấy từ mô tả gốc của tác giả ECG.</p>':''}</section></div>`:''}
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${D?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
  m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;save();const y=scrollY;kase(i);scrollTo(0,y);$('kq').focus({preventScroll:true})});

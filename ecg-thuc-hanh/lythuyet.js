@@ -8,7 +8,9 @@ const SRC = {
   ACS: 'ACC/AHA 2025, Hội chứng vành cấp',
   PACE: 'ESC 2021, Tạo nhịp và CRT (Essential Messages)',
   AF: 'ESC 2024, Rung nhĩ (tóm tắt của ACC)',
-  K: 'UK Kidney Association, Tăng kali máu 2023',
+  K: 'UK Kidney Association, Tăng kali máu, bản cập nhật 7/2026',
+  PE: 'ESC/ERS 2019, Thuyên tắc phổi (tóm tắt của ACC)',
+  VA: 'ESC 2022, Loạn nhịp thất và đột tử (tóm tắt của ACC)',
   PERI: 'ESC 2025, Viêm cơ tim và màng ngoài tim',
   KT: 'Kiến thức chung, chưa đối chiếu guideline: tra phác đồ trước khi dùng'
 };
@@ -272,14 +274,14 @@ const CHAPTERS = [
     s: 'ECG không nhạy, không đặc hiệu, nhưng dấu tăng gánh thất phải giúp nghĩ tới bệnh và gợi ý mức độ nặng.',
     k: ['Nhịp nhanh xoang: bất thường hay gặp nhất.', 'T âm ở V1–V4, có thể kèm thành dưới: tăng gánh thất phải.', 'RBBB mới, trục lệch phải, P phế, vùng chuyển tiếp lệch về V5–V6.', 'S1Q3T3: kinh điển nhưng không nhạy, không đặc hiệu.'],
     b: ['T âm đồng thời ở V1–V3 và DIII: nghiêng về thuyên tắc phổi hơn là Wellens.', 'ECG bình thường không loại trừ.'],
-    x: [['Đánh giá xác suất lâm sàng, D-dimer hoặc CT mạch phổi; siêu âm tại giường khi không ổn định.', 'KT'], ['Có sốc hoặc tụt huyết áp: cân nhắc tái tưới máu khẩn (tiêu sợi huyết) nếu không chống chỉ định.', 'KT']] }
+    x: [['Đánh giá xác suất lâm sàng, D-dimer hoặc CT mạch phổi; siêu âm tại giường khi không ổn định.', 'KT'], ['Xác suất cao hoặc trung bình: chống đông ngay trong khi chờ kết quả.', 'PE'], ['Có sốc hoặc tụt huyết áp: tiêu sợi huyết toàn thân (mức I) nếu không chống chỉ định.', 'PE']] }
 ]},
 { t: 'Điện giải, thuốc, toàn thân, máy tạo nhịp', d: 'Kali, canxi, digoxin, hạ thân nhiệt', l: [
   { id: 'dg-tang-kali', t: 'Tăng kali máu', e: 'Hyperkalaemia', u: 'hyperkalaemia-ecg-library',
     s: 'Biến đổi đi theo chiều ngược trên ECG: T trước, rồi P và PR, sau cùng là QRS.',
     k: ['T cao, nhọn, đáy hẹp, đối xứng.', 'P dẹt rồi mất, PR dài.', 'Nhịp chậm, block, QRS rộng dị dạng.', 'Rất nặng: hình sin, rồi rung thất hoặc vô tâm thu.'],
     b: ['Mức kali và ECG không tương quan chặt: ECG gần bình thường vẫn có thể ngừng tim đột ngột.', 'Nhịp chậm hoặc block mới ở bệnh nhân suy thận, đang dùng ức chế men chuyển hoặc lợi tiểu giữ kali: nghĩ tăng kali.'],
-    x: [['Có biến đổi ECG: canxi gluconat 10% 30 mL tĩnh mạch trong 10 phút; đo lại ECG, lặp lại nếu còn biến đổi.', 'K'], ['Insulin nhanh 10 đơn vị + glucose 25 g. Glucose máu trước điều trị dưới 7 mmol/L: truyền tiếp glucose 10%.', 'K'], ['Salbutamol khí dung 10–20 mg phối hợp; thải kali bằng thuốc gắn kali hoặc lọc máu.', 'K']],
+    x: [['Có biến đổi ECG: canxi gluconat 10% 30 mL tĩnh mạch trong 10 phút; canxi clorid dành cho ngừng tim hoặc sắp ngừng tim. Đo lại ECG.', 'K'], ['Insulin nhanh 10 đơn vị + glucose 25 g. Glucose máu trước điều trị dưới 7 mmol/L: truyền tiếp glucose 10%.', 'K'], ['Salbutamol khí dung 10–20 mg phối hợp, không dùng đơn độc; thải kali bằng natri zirconium cyclosilicat, patiromer hoặc lọc máu.', 'K']],
     i: [['k23', 'Kali 7,6 mmol/L: T nhọn, đối xứng']], g: [['sine', 'Hình sin trong tăng kali rất nặng']] },
   { id: 'dg-ha-kali', t: 'Hạ kali máu', e: 'Hypokalaemia', u: 'hypokalaemia-ecg-library',
     s: 'Kali thấp "đè" sóng T xuống và làm lộ sóng U.',
@@ -301,13 +303,13 @@ const CHAPTERS = [
     s: 'Dấu "digoxin effect" chỉ nói bệnh nhân đang dùng thuốc, không phải ngộ độc.',
     k: ['Tác dụng thuốc: ST chênh xuống hình đáy chén, T dẹt hoặc hai pha, QT ngắn.', 'Ngộ độc: tăng tự động tính kèm giảm dẫn truyền nhĩ thất.', 'Hay gặp nhất: ngoại tâm thu thất dày, nhịp đôi.', 'Gợi ý mạnh: nhịp nhanh nhĩ kèm block, rung nhĩ có QRS đều và chậm, VT hai chiều.'],
     b: ['Rung nhĩ "tự nhiên đều lại": đừng vội mừng, nghĩ block hoàn toàn do digoxin.', 'Yếu tố thúc đẩy: suy thận, hạ kali, tương tác amiodaron, verapamil.'],
-    x: [['Ngừng digoxin, kiểm tra kali, chức năng thận, nồng độ digoxin; loạn nhịp đe dọa tính mạng: kháng thể kháng digoxin (Fab).', 'KT']],
+    x: [['Ngừng digoxin, kiểm tra kali, chức năng thận, nồng độ digoxin; loạn nhịp đe dọa tính mạng: kháng thể kháng digoxin (mức 1).', 'SP']],
     i: [['k39', 'Rung nhĩ ở bệnh nhân dùng digitoxin, nồng độ 31,5 ng/mL (giấy chạy 50 mm/s)']], g: [['dig', 'ST xuống hình đáy chén']] },
   { id: 'dg-tca', t: 'Ngộ độc thuốc chẹn kênh natri', e: 'Tricyclic Overdose', u: 'tricyclic-overdose-sodium-channel-blocker-toxicity',
     s: 'Điển hình là thuốc chống trầm cảm ba vòng; còn có flecainid, propranolol, carbamazepin, chloroquin.',
     k: ['Nhịp nhanh xoang (do kháng muscarin).', 'QRS trên 100 ms ở DII.', 'aVR: R tận cùng trên 3 mm hoặc R/S trên 0,7.', 'QRS trên 100 ms tiên đoán co giật; trên 160 ms tiên đoán loạn nhịp thất.'],
     b: ['Đo ECG cho mọi bệnh nhân tự ngộ độc hoặc rối loạn ý thức chưa rõ nguyên nhân.'],
-    x: [['Natri bicarbonat tĩnh mạch là điều trị chính; kiểm soát đường thở sớm. Liều theo phác đồ chống độc.', 'L'], ['Tránh thuốc chống loạn nhịp nhóm Ia, Ic, chẹn beta và amiodaron.', 'L']], g: [['avr', 'aVR: R tận cùng cao']] },
+    x: [['Natri bicarbonat tĩnh mạch cho người lớn ngộ độc thuốc ba vòng có độc tính tim (mức 1). Tránh để natri trên 155 mmol/L và pH trên 7,55. Liều theo phác đồ chống độc.', 'SP'], ['Tránh thuốc chống loạn nhịp nhóm Ia, Ic, chẹn beta và amiodaron.', 'L']], g: [['avr', 'aVR: R tận cùng cao']] },
   { id: 'dg-nao', t: 'Tăng áp lực nội sọ', e: 'Raised Intracranial Pressure', u: 'raised-intracranial-pressure-ecg-library',
     s: 'Hay gặp trong xuất huyết dưới nhện và xuất huyết não lượng lớn.',
     k: ['T âm khổng lồ, lan tỏa ("sóng T não").', 'QT kéo dài.', 'Nhịp chậm (phản xạ Cushing): dấu báo tụt não.'],
