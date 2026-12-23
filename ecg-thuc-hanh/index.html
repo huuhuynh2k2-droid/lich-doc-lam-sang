@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 81 bài theo 8 chương, bảng con số cần nhớ và 56 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 81 bài theo 8 chương, bảng con số cần nhớ và 174 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">81 bài lý thuyết và 56 ca lâm sàng có ECG kèm đáp án.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">81 bài lý thuyết và 174 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
 <style>
@@ -55,12 +55,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023), viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=1"></script><script src="litfl100.js?v=1"></script><script src="baitap.js?v=7"></script><script src="nguonanh.js?v=6"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=7"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
 let st={read:{},ans:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('ecg-th')||'{}'))}catch{}
 if(!st.v){for(let i=34;i<44;i++)delete st.ans[i];st.v=2} /* CA 35–44 đã đổi từ trắc nghiệm sang tự luận */
+if(st.v<3){delete st.ans[33];st.v=3} /* CA 34 về dạng gốc (Case 133) */
 const save=()=>{try{localStorage.setItem('ecg-th',JSON.stringify(st))}catch{}};
 /* ---- vẽ sóng minh họa: t tính bằng ms, biên độ bằng mm ---- */
 const G=(c,a,w)=>t=>a*Math.exp(-((t-c)**2)/(2*w*w)),S=(p,q,a,e=9)=>t=>a/(1+Math.exp((p-t)/e))/(1+Math.exp((t-q)/e)),R=(p,q,a,b)=>t=>t<p||t>q?0:a+(b-a)*(t-p)/(q-p);
@@ -114,7 +115,7 @@ function lesson(l){const i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];op
 const ok=i=>st.ans[i]===0;
 function cases(){const done=Object.keys(st.ans).length,right=CASES.filter((_,i)=>ok(i)).length,fs={all:()=>1,new:i=>!(i in st.ans),bad:i=>i in st.ans&&!ok(i)};
  const L=CASES.map((_,i)=>i).filter(fs[filt]);
- m.innerHTML=`<p class="lead">Đã làm ${done}/${CASES.length} ca, đúng ${right}.</p><p class="hint">CA 35–44 và 47–56 là câu tự luận gốc của LITFL (Case 001–020). Các ca khác do Claude soạn để luyện tập, trừ ca có ghi chú; ECG là bản ghi thật, trừ ca có ghi rõ là ECG tạo bằng phần mềm.</p>
+ m.innerHTML=`<p class="lead">Đã làm ${done}/${CASES.length} ca, đúng ${right}.</p><p class="hint">139 ca giữ nguyên câu hỏi gốc của LITFL: CA 35–44 là Case 001–010, CA 47–56 là 011–020, CA 57–168 là 021–132, CA 34 là 133, CA 169–174 là 134–139 (138 và 139 là trắc nghiệm). Các ca khác do Claude soạn để luyện tập, trừ ca có ghi chú; ECG là bản ghi thật, trừ ca có ghi rõ là ECG tạo bằng phần mềm.</p>
  <div class="f">${[['all','Tất cả'],['new','Chưa làm'],['bad','Làm sai']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filt==k}">${t}</button>`).join('')}<button id="rn">Ca ngẫu nhiên</button>${done?'<button id="rs">Làm lại từ đầu</button>':''}</div>
  <div class="cs">${L.map(i=>`<a href="#ca-${i+1}" class="${i in st.ans?(ok(i)?'d1':'d0'):''}">CA ${i+1}<small>${i in st.ans?(ok(i)?'Đúng':'Sai'):'Chưa làm'}</small></a>`).join('')||'<p style="grid-column:1/-1">Không có ca nào trong nhóm này.</p>'}</div>`;
  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;cases()});
@@ -122,12 +123,12 @@ function cases(){const done=Object.keys(st.ans).length,right=CASES.filter((_,i)=
  if($('rs'))$('rs').onclick=e=>{if(e.target.dataset.c){st.ans={};save();cases()}else{e.target.dataset.c=1;e.target.textContent='Bấm lần nữa để xóa kết quả'}}}
 const ord=i=>{const a=[0,1,2,3];let s=(i+3)*7919;for(let k=3;k;k--){s=(s*1103+12345)%65537;const j=s%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
 /* ---- ca tự luận LITFL: giữ câu hỏi gốc, mở từng đáp án, tự chấm ---- */
-const mr={};
-function mo(i){const c=CASES[i],a=st.ans[i],N=c.p.length,r=a!==undefined?N:(mr[i]||0),D=r>=N,no=String(c.n).padStart(3,'0');
+const mr={},mp={};
+function mo(i){const c=CASES[i],a=st.ans[i],N=c.p.length,r=a!==undefined?N:(mr[i]||0),D=r>=N,P=mp[i]||[],Q=c.p.some(p=>p.o),no=String(c.n).padStart(3,'0');
  const cite=([t,s,w,h])=>`<li>${t}<span class="src${s=='KT'?' kt':''}">${s=='KT'?'Kiến thức chung, chưa đối chiếu guideline: tra phác đồ trước khi dùng':s=='L'?`Nguồn: LITFL${w?', '+w:''}`:`Nguồn: <a href="${GL[s][1]}" target="_blank" rel="noopener">${GL[s][0]}</a>; ${w}`}</span>${h?`<q class="qt" lang="en">${h}</q>`:''}</li>`;
- m.innerHTML=`<a class="back" href="#bai-tap">‹ Danh sách ca</a><h2 class="t">CA ${i+1}</h2><p class="lead" style="margin:10px 0 4px">${c.v}</p><p class="hint" style="margin-bottom:16px">Câu hỏi tự luận gốc của LITFL, Case ${no}. Tự đọc trước rồi mở đáp án.</p>
- ${c.p.slice(0,r+1).map((p,k)=>`<section${k?'':' style="margin-top:0"'}>${p.t?`<h3>${p.t}</h3>`:''}${p.im?pic(p.im,k<r?'ECG của câu này.':'Chạm vào ECG để phóng to.',k<r):''}<h3 lang="en">${p.q}</h3>${/^Desc|: Desc|\? Desc/.test(p.q)?'<p class="hint">Mô tả và diễn giải ECG này.</p>':''}${k<r?`<div class="dg"><b>Đáp án gốc của LITFL (bản dịch)</b>${p.a.map(([h,l])=>`<p><b>${h}</b></p>${li(l)}`).join('')}</div>${(p.f||[]).map(f=>pic(f[0],f[1],1)).join('')}`:`<button class="b p" id="mo" style="width:100%;margin-top:10px">Xem đáp án${N>1?` (${k+1}/${N})`:''}</button>`}</section>`).join('')}
- ${D?`<div id="kq" tabindex="-1"><section class="trap"><h3>Phân loại: ${c.c}</h3><p>${a===undefined?'Bạn đọc thế nào so với đáp án?':a===0?'Bạn tự chấm: đọc đúng.':'Bạn tự chấm: cần ôn lại.'}</p><div class="f" style="margin-bottom:0"><button data-g="0" aria-pressed="${a===0}">Đọc đúng</button><button data-g="1" aria-pressed="${a>0}">Cần ôn lại</button></div></section>
+ m.innerHTML=`<a class="back" href="#bai-tap">‹ Danh sách ca</a><h2 class="t">CA ${i+1}</h2><p class="lead" style="margin:10px 0 4px">${c.v}</p><p class="hint" style="margin-bottom:16px">${Q?`Câu hỏi trắc nghiệm gốc của LITFL, Case ${no}: ${N} câu, làm lần lượt. Đúng hết mới tính là đúng.`:`Câu hỏi tự luận gốc của LITFL, Case ${no}. Tự đọc trước rồi mở đáp án.`}</p>
+ ${c.p.slice(0,r+1).map((p,k)=>`<section${k?'':' style="margin-top:0"'}>${p.t?`<h3>${p.t}</h3>`:''}${p.im?[].concat(p.im).map((x,j,A)=>pic(x,(A.length>1?`Ảnh ${j+1}/${A.length}. `:'')+(k<r?'ECG của câu này.':'Chạm vào ECG để phóng to.'),k<r)).join(''):''}<h3 lang="en">${p.q}</h3><p class="hint">${QV[p.q]||(/ECGs$/.test(p.q)?'Mô tả và diễn giải các ECG này.':'Mô tả và diễn giải ECG này.')}</p>${p.o?p.o.map((t,j)=>`<button class="op ${k<r?(j==p.r?'y':P[k]===j?'n':''):''}" data-o="${j}" ${k<r?'disabled':''}>${'ABCD'[j]}. ${t}${k<r&&j==p.r?'<small>Đáp án đúng</small>':k<r&&P[k]===j?'<small>Bạn đã chọn</small>':''}</button>`).join(''):''}${k<r?(!p.a.length?'':`<div class="dg"><b>${p.o?'Giải thích của LITFL (bản dịch)':'Đáp án gốc của LITFL (bản dịch)'}</b>${p.a.map(([h,l])=>`<p><b>${h}</b></p>${li(l)}`).join('')}</div>`)+`${(p.f||[]).map(f=>pic(f[0],f[1],1)).join('')}`:p.o?'':`<button class="b p" id="mo" style="width:100%;margin-top:10px">Xem đáp án${N>1?` (${k+1}/${N})`:''}</button>`}</section>`).join('')}
+ ${D?`<div id="kq" tabindex="-1"><section class="trap"><h3>Phân loại: ${c.c}</h3>${Q?`<p>${P.length?`Đúng ${P.filter((x,k)=>x===c.p[k].r).length}/${N} câu.`:a===0?'Lần trước bạn đúng hết.':'Lần trước bạn còn câu sai. Bấm Làm lại để thử lại.'}</p>`:`<p>${a===undefined?'Bạn đọc thế nào so với đáp án?':a===0?'Bạn tự chấm: đọc đúng.':'Bạn tự chấm: cần ôn lại.'}</p><div class="f" style="margin-bottom:0"><button data-g="0" aria-pressed="${a===0}">Đọc đúng</button><button data-g="1" aria-pressed="${a>0}">Cần ôn lại</button></div>`}</section>
  ${c.k.length?`<section><h3>Clinical pearls của LITFL</h3>${li(c.k)}</section>`:''}
  <section><h3>Xử trí theo thứ tự</h3><p class="hint">Phần này do Claude bổ sung, không có trong đáp án gốc trừ dòng ghi nguồn LITFL. Câu trong khung là trích nguyên văn; các dòng khác diễn đạt lại, kèm vị trí để tra.</p><ol>${c.x.map(cite).join('')}</ol></section>
  <section><h3>Dễ nhầm với</h3>${c.e.map(t=>`<div class="er"><b>${t[0]}</b><p>Không phải vì: ${t[1]}</p><p>Dễ nhầm vì: ${t[2]}</p></div>`).join('')}</section>
@@ -135,8 +136,9 @@ function mo(i){const c=CASES[i],a=st.ans[i],N=c.p.length,r=a!==undefined?N:(mr[i
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${r?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
  const re=()=>{const y=scrollY;mo(i);scrollTo(0,y)};
  if($('mo'))$('mo').onclick=()=>{mr[i]=r+1;re()};
+ m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=mp[i]=P.slice();x[r]=+b.dataset.o;mr[i]=r+1;if(r+1==N){st.ans[i]=x.every((y,k)=>y===c.p[k].r)?0:1;save()}re()});
  m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.g;save();re()});
- if($('ag'))$('ag').onclick=()=>{delete st.ans[i];mr[i]=0;save();mo(i);scrollTo(0,0)}}
+ if($('ag'))$('ag').onclick=()=>{delete st.ans[i];delete mp[i];mr[i]=0;save();mo(i);scrollTo(0,0)}}
 function kase(i){if(CASES[i].open)return mo(i);const c=CASES[i],a=st.ans[i],D=a!==undefined;
  m.innerHTML=`<a class="back" href="#bai-tap">‹ Danh sách ca</a><h2 class="t">CA ${i+1}</h2><p class="lead" style="margin:10px 0 16px">${c.v}</p>
  ${c.web?web(c.web,D):pic(c.im,D?'ECG của ca này.':'Chạm vào ECG để phóng to.',D)}
@@ -160,7 +162,7 @@ addEventListener('hashchange',go);
 /* ---- sao lưu ---- */
 $('sv').onclick=()=>{const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ecg-thuc-hanh',...st})],{type:'application/json'}));a.download=`ecg-sao-luu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('ld').onclick=()=>$('fl').click();
-$('fl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!='ecg-thuc-hanh')throw 0;const read={},ans={};for(const l of all)if(o.read?.[l.id])read[l.id]=1;CASES.forEach((_,i)=>{const a=o.ans?.[i];if([0,1,2,3].includes(a)&&(o.v||i<34||i>43))ans[i]=a});st={read,ans,v:2};save();go();$('bm').textContent='Đã khôi phục tiến độ.'}catch{$('bm').textContent='File này không phải file sao lưu của app ECG.'}};
+$('fl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!='ecg-thuc-hanh')throw 0;const read={},ans={};for(const l of all)if(o.read?.[l.id])read[l.id]=1;CASES.forEach((_,i)=>{const a=o.ans?.[i];if([0,1,2,3].includes(a)&&(o.v||i<34||i>43)&&(o.v>2||i!=33))ans[i]=a});st={read,ans,v:3};save();go();$('bm').textContent='Đã khôi phục tiến độ.'}catch{$('bm').textContent='File này không phải file sao lưu của app ECG.'}};
 /* ---- phóng to ---- */
 const v=$('vw'),vb=v.querySelector('div'),vi=v.querySelector('img');let z=1,from;
 const fit=(nz,mid=1)=>{const o=z,cx=(vb.scrollLeft+vb.clientWidth/2)/o,cy=(vb.scrollTop+vb.clientHeight/2)/o;z=Math.min(6,Math.max(1,nz));vi.style.width=vb.clientWidth*z+'px';if(mid){vb.scrollLeft=cx*z-vb.clientWidth/2;vb.scrollTop=cy*z-vb.clientHeight/2}};

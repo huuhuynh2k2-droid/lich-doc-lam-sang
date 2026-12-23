@@ -619,30 +619,7 @@ const CASES = [
     ['Mobitz I có PR dài dần và một P không dẫn.', 'Cùng thay đổi RR theo chu kỳ ở người trẻ khỏe.'],
     ['Ngoại tâm thu nhĩ có P sớm, khác dạng, rồi nghỉ ngắn.', 'Cùng QRS hẹp và nhịp không đều. Nhìn thời điểm và hình dạng P.']] },
 // CA 34
-{ im: 'c34', im2: 'c34b', c2: 'Cùng bệnh nhân, sau truyền 2 đơn vị hồng cầu lắng: hết đau ngực, ST trở về gần bình thường; block nhánh phải vẫn còn.', real: 1, les: 'tm-avr',
-  v: 'Nữ 65 tuổi, đau giữa ngực 1 giờ. Ba ngày trước đó khó thở khi gắng sức và mệt lả. Huyết áp 79/51 mmHg, mạch 105/phút đều, SpO₂ 93% khí trời.',
-  q: 'Hướng xử trí đầu tiên phù hợp nhất?',
-  o: ['Hồi sức và tìm nguyên nhân tụt huyết áp: thử Hb, thăm trực tràng, siêu âm tim tại giường', 'Aspirin, ticagrelor, heparin rồi chuyển thẳng phòng can thiệp vì tắc thân chung', 'Tiêu sợi huyết vì nhồi máu cơ tim thành sau', 'Theo dõi, vì ST-T chỉ là thứ phát do block nhánh phải'],
-  c: 'Thiếu máu cơ tim dưới nội mạc lan tỏa do mất cân bằng cung – cầu oxy, khởi phát bởi xuất huyết tiêu hóa (Hb 66 g/L, tiêu phân đen)',
-  r: ['Nhịp xoang khoảng 100/phút, block nhánh phải.', 'ST chênh xuống lan tỏa, rõ nhất ở DII và V4–V6.', 'V2–V3: ST chênh xuống quá mức so với phần thứ phát của block nhánh phải.', 'aVR: ST chênh lên khoảng 1 mm, là hình soi gương của ST chênh xuống lan tỏa.'],
-  n: 'ST chênh xuống do thiếu máu dưới nội mạc không định khu được nhánh mạch vành. Gặp hình ảnh này ở người đang sốc, hãy hỏi trước: vì sao cơ tim thiếu oxy?',
-  d: ['Huyết áp 79/51 mmHg: đang sốc. Hồi sức song song với chẩn đoán.', 'ST chênh xuống ở nhiều chuyển đạo kèm ST chênh lên aVR: thiếu máu dưới nội mạc lan tỏa.', 'Tách phần thứ phát của block nhánh phải: T âm V1–V3 có thể là thứ phát, nhưng ST xuống ở DII, V4–V6 thì không.', 'Hỏi nguyên nhân cung – cầu: mất máu, thiếu máu nặng, giảm oxy, tụt huyết áp, nhịp nhanh, sau ngừng tim; hoặc hẹp thân chung, LAD, ba nhánh.', 'Ba ngày mệt và khó thở trước khi đau ngực gợi ý thiếu máu: thử Hb tại giường, thăm trực tràng. Ca này: Hb 66 g/L, phân đen.', 'Siêu âm tim tại giường, troponin, lactat; loại trừ thuyên tắc phổi và bóc tách động mạch chủ. Đo lại ECG sau hồi sức.'],
-  x: [
-    ['Oxy khi giảm SpO₂, monitor, hai đường truyền lớn, định nhóm máu và phản ứng chéo.', 'KT'],
-    ['Truyền hồng cầu lắng. Ca gốc truyền 2 đơn vị, sau đó hết đau ngực và ST trở về.', 'L'],
-    ['Ngưỡng truyền trong xuất huyết tiêu hóa trên là Hb 70 g/L; bệnh nhân này đã dưới ngưỡng.', 'ACG'],
-    ['Có bệnh tim mạch: dùng ngưỡng cao hơn mức 80 g/L của người không có bệnh tim mạch.', 'ICG'],
-    ['Tạm hoãn kháng kết tập tiểu cầu và chống đông khi đang chảy máu nặng; hội chẩn tim mạch và tiêu hóa về thời điểm dùng.', 'KT'],
-    ['Nghi xuất huyết tiêu hóa trên: ức chế bơm proton tĩnh mạch.', 'KT'],
-    ['Nội soi trong 24 giờ, sau khi hồi sức; có thể truyền erythromycin trước nội soi.', 'ACG'],
-    ['Đo lại ECG khi huyết động ổn. ST hết chênh xuống ủng hộ cơ chế cung – cầu.', 'L'],
-    ['Không chụp mạch vành cấp cứu trong giai đoạn đang chảy máu; chụp trì hoãn khi ổn định, vì nhiều khả năng có bệnh mạch vành nặng nền.', 'L'],
-    ['Đau ngực hoặc ST vẫn còn dù đã sửa huyết áp và Hb: hội chẩn can thiệp khẩn.', 'KT']],
-  e: [
-    ['ST chênh lên aVR không đồng nghĩa tắc thân chung. Thuốc chống huyết khối mạnh ở người đang xuất huyết với Hb 66 g/L có thể gây tử vong, và nguyên nhân thật chưa được xử trí.', 'Câu "aVR chênh lên là tắc thân chung" được dạy rộng rãi, lại thêm đau ngực kèm sốc trông giống sốc tim.'],
-    ['Nhồi máu sau cho ST xuống khu trú V1–V3, nằm ngang, T dương. Ở đây ST xuống lan tới DII và V4–V6, T âm. Tiêu sợi huyết khi đang chảy máu là chống chỉ định.', 'R cao ở V1 kèm ST xuống V1–V3 giống hình soi gương của thành sau. R cao ở đây là do block nhánh phải.'],
-    ['Block nhánh phải chỉ giải thích ST-T ở V1–V3, không giải thích ST xuống ở DII, V4–V6. Bệnh nhân lại đang sốc.', 'Block nhánh phải thật sự có ST-T thứ phát, nên dễ dừng đọc ở đó.']] },
-// CA 35 (LITFL 001)
+LT[133],
 LT[1],LT[2],LT[3],LT[4],LT[5],LT[6],LT[7],LT[8],LT[9],LT[10],
 { im: 'c45', im2: 'c45b', c2: 'Sau khi chỉnh lại máy (tăng độ nhạy nhận cảm): nhịp xoang khoảng 73/phút, không còn gai. Nhịp tự thân nhanh hơn tần số máy nên máy im lặng là đúng.', real: 1, les: 'dg-may',
   v: 'Nữ 83 tuổi, hồi hộp, choáng váng từ khi ngã đập tay trái 2 ngày trước. Đã đặt máy tạo nhịp một buồng thất nhiều năm vì block nhĩ thất hoàn toàn từng lúc. Huyết động ổn định.',
@@ -694,5 +671,6 @@ LT[1],LT[2],LT[3],LT[4],LT[5],LT[6],LT[7],LT[8],LT[9],LT[10],
     ['Điều trị đầu tay cho cơn này?', 'Nghiệm pháp phế vị, như Valsalva cải tiến', 'Sốc điện đồng bộ; digoxin tĩnh mạch; amiodaron tĩnh mạch', 'Bệnh nhân ổn định, QRS hẹp: làm nghiệm pháp phế vị trước, thất bại thì adenosin. Vòng vào lại phải đi qua nút nhĩ thất nên chẹn nút là cắt cơn. Sốc điện dành cho người mất ổn định huyết động.'],
     ['Nếu sau này bị rung nhĩ kèm tiền kích thích, thuốc nào chống chỉ định?', 'Verapamil tĩnh mạch', 'Procainamid; ibutilid; sốc điện đồng bộ', 'Chẹn nút nhĩ thất lúc này dồn xung qua đường phụ, có thể thành rung thất. Tránh verapamil, diltiazem, chẹn beta, adenosin, digoxin và amiodaron tĩnh mạch. Không ổn định thì sốc điện; ổn định thì có thể dùng procainamid hoặc ibutilid.'],
     ['Điều trị triệt để?', 'Đốt đường phụ qua catheter', 'Chẹn beta lâu dài; flecainid uống khi có cơn; cấy máy phá rung', 'WPW có triệu chứng là chỉ định thăm dò điện sinh lý và đốt đường phụ. Tỉ lệ thành công cao, ít biến chứng, và loại bỏ được nền của cả AVRT lẫn rung nhĩ có tiền kích thích.']] },
-LT[11],LT[12],LT[13],LT[14],LT[15],LT[16],LT[17],LT[18],LT[19],LT[20]
+LT[11],LT[12],LT[13],LT[14],LT[15],LT[16],LT[17],LT[18],LT[19],LT[20],
+LT[21],LT[22],LT[23],LT[24],LT[25],LT[26],LT[27],LT[28],LT[29],LT[30],LT[31],LT[32],LT[33],LT[34],LT[35],LT[36],LT[37],LT[38],LT[39],LT[40],LT[41],LT[42],LT[43],LT[44],LT[45],LT[46],LT[47],LT[48],LT[49],LT[50],LT[51],LT[52],LT[53],LT[54],LT[55],LT[56],LT[57],LT[58],LT[59],LT[60],LT[61],LT[62],LT[63],LT[64],LT[65],LT[66],LT[67],LT[68],LT[69],LT[70],LT[71],LT[72],LT[73],LT[74],LT[75],LT[76],LT[77],LT[78],LT[79],LT[80],LT[81],LT[82],LT[83],LT[84],LT[85],LT[86],LT[87],LT[88],LT[89],LT[90],LT[91],LT[92],LT[93],LT[94],LT[95],LT[96],LT[97],LT[98],LT[99],LT[100],LT[101],LT[102],LT[103],LT[104],LT[105],LT[106],LT[107],LT[108],LT[109],LT[110],LT[111],LT[112],LT[113],LT[114],LT[115],LT[116],LT[117],LT[118],LT[119],LT[120],LT[121],LT[122],LT[123],LT[124],LT[125],LT[126],LT[127],LT[128],LT[129],LT[130],LT[131],LT[132],LT[134],LT[135],LT[136],LT[137],LT[138],LT[139]
 ];
