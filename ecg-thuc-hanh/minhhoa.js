@@ -32,6 +32,10 @@ const VD={
   [
    "tl-larab",
    "Cùng bệnh nhân, đã mắc đúng: DI dương trở lại"
+  ],
+  [
+   "t134",
+   "Nhầm tay phải với chân trái: DI, DII, DIII đều âm, aVL giữ nguyên"
   ]
  ],
  "cb-song-p": [
@@ -338,6 +342,10 @@ const VD={
   [
    "tl-afreg",
    "Rung nhĩ \"đều\": V1 vẫn có sóng f nhưng QRS đều 60/phút. Đó là block hoàn toàn với thoát bộ nối, nghĩ ngộ độc digoxin"
+  ],
+  [
+   "tl-ash4",
+   "Rung nhĩ có hai nhịp dẫn lệch hướng (rộng): mỗi nhịp đứng sau một RR dài rồi RR ngắn"
   ]
  ],
  "nh-svt": [
@@ -460,6 +468,10 @@ const VD={
   [
    "t119",
    "Nhanh thất buồng tống thất phải ở người 34 tuổi, tim lành: dạng LBBB, DII, DIII, aVF dương cao"
+  ],
+  [
+   "tl-fvt1",
+   "Nhanh thất bó nhánh trái sau: dạng RBBB, trục trái, QRS không quá rộng. Nhịp hẹp ở dải V1 là nhịp bắt được, chứng minh đây là nhanh thất"
   ]
  ],
  "qr-af-wpw": [
@@ -586,6 +598,10 @@ const VD={
   [
    "tl-hlf",
    "Cùng ECG, dấu \"cờ Nam Phi\": DI, aVL, V2 lên và DIII xuống"
+  ],
+  [
+   "tl-hlq",
+   "Ca khác: ST lên DI, aVL, soi gương DIII, aVF. QS ở V1–V4 là nhồi máu trước vách cũ"
   ]
  ],
  "tm-wellens": [
@@ -606,6 +622,14 @@ const VD={
   [
    "t062b",
    "Phóng to V3 của một ca khác: điểm J thấp, ST đi lên, T cao"
+  ],
+  [
+   "tl-dw1",
+   "T rất cao, đối xứng ở V2–V4, ST xuống dốc lên ở V4–V6"
+  ],
+  [
+   "tl-dw4",
+   "Đang chuyển sang STEMI trước: ST bắt đầu chênh lên"
   ]
  ],
  "tm-avr": [
@@ -716,6 +740,10 @@ const VD={
   [
    "tl-ppul",
    "Nửa \"nhĩ phải\": P cao trên 2,5 mm ở DII. Lớn hai nhĩ là có cả hai"
+  ],
+  [
+   "tl-bvc",
+   "Dày hai thất ở trẻ thông liên thất: R và S đều rất lớn ở V2–V5 (Katz–Wachtel)"
   ]
  ],
  "kh-hcm": [
@@ -876,6 +904,130 @@ const VD={
   [
    "t035",
    "Mất dẫn: có gai mà không có QRS theo sau (rõ ở V4–V6), để lại khoảng ngưng dài"
+  ],
+  [
+   "tl-prun",
+   "Máy phát loạn (runaway): từng loạt gai cực nhanh, phần lớn không bắt được cơ tim"
+  ]
+ ],
+ "kh-arvc": [
+  [
+   "tl-eps",
+   "Sóng epsilon thật ở V1 (mũi tên): gợn dương ngay sau QRS, trước T âm"
+  ],
+  [
+   "tl-arvs",
+   "V2: sườn lên của S thoải, kéo dài từ 55 ms (mũi tên)"
+  ]
+ ],
+ "cb-tim-phai": [
+  [
+   "t024",
+   "Tim sang phải: DI âm toàn bộ, aVR dương, R nhỏ dần từ V1 đến V6"
+  ],
+  [
+   "tl-lara",
+   "So sánh, chỉ nhầm hai tay: chuyển đạo chi giống hệt, nhưng trước tim R vẫn tăng dần"
+  ]
+ ],
+ "cb-nhieu": [
+  [
+   "t137",
+   "Monitor báo nhịp nhanh cực độ, nhưng bệnh nhân tỉnh: đây là nhiễu"
+  ],
+  [
+   "t137b",
+   "Giải thích: bắt đầu quá đột ngột (vàng), gần 600/phút (xanh), QRS thật vẫn đi đều 60/phút xuyên qua (đỏ)"
+  ]
+ ],
+ "kh-takotsubo": [
+  [
+   "tl-tako",
+   "Takotsubo: ST chênh lên trước tim, nhìn ECG không tách được với STEMI"
+  ],
+  [
+   "t083",
+   "Ca khác: ST lên nhẹ V2–V5, T âm lan tỏa trước tim và thành dưới, không có soi gương. Mạch vành không hẹp"
+  ]
+ ],
+ "kh-viem-co-tim": [
+  [
+   "tl-myo",
+   "Viêm cơ tim – màng ngoài tim ở trẻ 6 tuổi: nhịp rất nhanh, ST lên lõm lan tỏa"
+  ]
+ ],
+ "kh-dien-the-thap": [
+  [
+   "t063",
+   "Hôn mê phù niêm: QRS cực thấp ở mọi chuyển đạo chi"
+  ],
+  [
+   "tl-eff",
+   "Tràn dịch màng ngoài tim lượng nhiều: điện thế thấp, nhịp nhanh, QRS cao thấp luân phiên"
+  ],
+  [
+   "tl-lva",
+   "Mất cơ tim sau nhồi máu trước: R biến mất ở V1–V3"
+  ]
+ ],
+ "kh-dcm": [
+  [
+   "t041",
+   "Bệnh cơ tim giãn, lớn cả bốn buồng: S rất sâu V2–V4, trục phải, lớn nhĩ trái ở V1, P nhọn ở DII"
+  ]
+ ],
+ "qr-vt-hai-chieu": [
+  [
+   "tl-bvt4",
+   "Ngộ độc digoxin: QRS rộng, cứ mỗi nhịp lại đổi chiều một lần ở nhiều chuyển đạo"
+  ]
+ ],
+ "dg-tuyen-giap": [
+  [
+   "t063",
+   "Suy giáp nặng (hôn mê phù niêm): điện thế rất thấp, T dẹt"
+  ],
+  [
+   "tl-afs",
+   "Cường giáp hay gây rung nhĩ nhanh: gặp rung nhĩ mới phải làm TSH"
+  ]
+ ],
+ "dg-chen-beta": [
+  [
+   "tl-bbj",
+   "Ngộ độc chẹn beta: nhịp bộ nối đều 30/phút, không thấy P"
+  ],
+  [
+   "t023",
+   "Ngộ độc sotalol: chậm xoang 42/phút và QT khoảng 600 ms, nguy cơ xoắn đỉnh cao"
+  ]
+ ],
+ "nc-xu-tri": [
+  [
+   "tl-chbv",
+   "Không chờ atropin: block hoàn toàn, thoát thất 15/phút, gọi tạo nhịp ngay"
+  ],
+  [
+   "tl-bbj",
+   "Nhịp bộ nối 30/phút, QRS hẹp: thử atropin được, đồng thời tìm thuốc và kali"
+  ]
+ ],
+ "qr-xu-tri": [
+  [
+   "tl-vt1",
+   "Đều, đơn dạng: có mạch mà không ổn thì sốc điện đồng bộ; ổn thì sốc dưới an thần hoặc dùng thuốc"
+  ],
+  [
+   "tl-afw1",
+   "Không đều, độ rộng thay đổi: nghi đường phụ, cấm thuốc chẹn nút"
+  ],
+  [
+   "tl-ront",
+   "QT dài, R trên T: magie, kali, tăng tần số tim"
+  ],
+  [
+   "tl-vff",
+   "Mất mạch: sốc điện không đồng bộ, ép tim"
   ]
  ]
 };
@@ -945,6 +1097,7 @@ for(const [k,u] of Object.entries({
 "tl-afs":"atrial-fibrillation-ecg-library",
 "tl-afc":"atrial-fibrillation-ecg-library",
 "tl-afreg":"junctional-escape-rhythm-ecg-library",
+"tl-ash4":"ashman-phenomenon",
 "tl-avn":"supraventricular-tachycardia-svt-ecg-library",
 "tl-avnfs":"supraventricular-tachycardia-svt-ecg-library",
 "tl-wpwa":"pre-excitation-syndromes-ecg-library",
@@ -969,6 +1122,7 @@ for(const [k,u] of Object.entries({
 "tl-vt1":"ventricular-tachycardia-monomorphic-ecg-library",
 "tl-aivr":"accelerated-idioventricular-rhythm-aivr",
 "tl-aivrf":"accelerated-idioventricular-rhythm-aivr",
+"tl-fvt1":"idiopathic-fascicular-left-ventricular-tachycardia",
 "tl-afw1":"atrial-fibrillation-in-pre-excitation",
 "tl-afw2":"atrial-fibrillation-in-pre-excitation",
 "tl-tdps":"polymorphic-vt-and-torsades-de-pointes-tdp",
@@ -995,9 +1149,12 @@ for(const [k,u] of Object.entries({
 "tl-posf":"posterior-myocardial-infarction-ecg-library",
 "tl-hl":"high-lateral-stemi-ecg-library",
 "tl-hlf":"high-lateral-stemi-ecg-library",
+"tl-hlq":"lateral-stemi-ecg-library",
 "tl-weA2":"wellens-syndrome-ecg-library",
 "tl-weB":"wellens-syndrome-ecg-library",
 "tl-dw":"st-segment-ecg-library",
+"tl-dw1":"de-winter-t-wave-ecg-library",
+"tl-dw4":"de-winter-t-wave-ecg-library",
 "tl-lm3":"st-segment-ecg-library",
 "tl-sg1":"sgarbossa-criteria-ecg-library",
 "tl-nst1":"myocardial-ischaemia-ecg-library",
@@ -1017,6 +1174,7 @@ for(const [k,u] of Object.entries({
 "tl-lvt":"t-wave-ecg-library",
 "tl-lvst":"left-ventricular-hypertrophy-lvh-ecg-library",
 "tl-rvh1":"right-ventricular-hypertrophy-rvh-ecg-library",
+"tl-bvc":"biventricular-hypertrophy-ecg-library",
 "tl-hcma":"hypertrophic-cardiomyopathy-hcm-ecg-library",
 "tl-bru1":"brugada-syndrome-ecg-library",
 "tl-bruc":"brugada-syndrome-ecg-library",
@@ -1046,8 +1204,64 @@ for(const [k,u] of Object.entries({
 "tl-pav":"pacemaker-rhythms-normal-patterns",
 "tl-pv":"pacemaker-rhythms-normal-patterns",
 "tl-pcap":"pacemaker-rhythms-normal-patterns",
-"tl-pfus":"pacemaker-rhythms-normal-patterns"
+"tl-pfus":"pacemaker-rhythms-normal-patterns",
+"tl-prun":"pacemaker-malfunction-ecg-library",
+"tl-eps":"arrhythmogenic-right-ventricular-cardiomyopathy-arvc",
+"tl-arvs":"arrhythmogenic-right-ventricular-cardiomyopathy-arvc",
+"tl-tako":"tako-tsubo-cardiomyopathy-ecg-library",
+"tl-myo":"myocarditis-ecg-library",
+"tl-bvt4":"bidirectional-ventricular-tachycardia-bvt-ecg-library",
+"tl-bbj":"beta-blocker-and-calcium-channel-blocker-toxicity"
 }))CREDITS[k]=["LITFL, Burns và Buttner","CC BY-NC-SA 4.0","https://litfl.com/"+u+"/"];
+const MOI=[
+{ch:0,sau:'cb-dien-cuc',id:'cb-tim-phai',t:'Tim sang phải (dextrocardia)',e:'Dextrocardia',u:'dextrocardia-ecg-library',s:'Hiếm, nhưng phải tách khỏi nhầm hai dây tay vì hai tình huống cho chuyển đạo chi giống hệt nhau.',
+k:['DI âm toàn bộ: P, QRS, T.','aVR dương toàn bộ. Trục lệch phải.','Trước tim: R không tăng, S ưu thế từ V1 đến V6.'],
+tb:[['Tách hai tình huống',[['Nhầm hai tay','R trước tim vẫn tăng dần bình thường'],['Tim sang phải','R nhỏ dần về phía V6'],['Xác nhận','Mỏm tim đập bên phải, X-quang ngực']]]],
+b:['Muốn đọc ST-T đúng: đổi dây tay trái với tay phải và đặt điện cực ngực đối xứng sang bên phải (V1R–V6R), rồi đo lại.','Khử rung, sốc điện: đặt bản điện cực theo vị trí tim thật (kiến thức chung).'],x:[]},
+{ch:0,sau:'cb-tim-phai',id:'cb-nhieu',t:'Nhiễu và lỗi đo',e:'Artefact',u:'ecg-motion-artefacts-ecg-library',s:'Nhiễu từng bị đọc thành rung nhĩ, nhanh thất, rung thất. Nhìn bệnh nhân trước, nhìn giấy sau.',
+k:['Tìm QRS thật: vẫn đi đều xuyên qua vùng nhiễu thì đó không phải loạn nhịp.','Khởi đầu quá đột ngột, tần số vô lý (gần 600/phút): nghĩ nhiễu.','Có một chuyển đạo vẫn sạch: đọc nhịp ở đó.','Bệnh nhân tỉnh, mạch và sóng SpO₂ đều đặn: không phải rung thất.'],
+tb:[['Nguồn nhiễu hay gặp',[['Cử động, nói chuyện','Hay gặp nhất; đường nền trôi hoặc rung'],['Run Parkinson','Giả rung nhĩ hoặc cuồng nhĩ: tìm P ở V3'],['Rét run, hạ thân nhiệt','Đường nền rung nhỏ, đều khắp'],['Ép tim','Sóng to, đều theo nhịp ép: ngưng ép mới đọc'],['Run do cường giáp, cai rượu, thuốc kích thích beta','Đường nền rung nhanh']]]],
+b:['Chỗ đo ít nhiễu hơn: dán điện cực chi lên gốc chi, ủ ấm, bảo bệnh nhân thả lỏng, không nói (kiến thức chung).','Đường thẳng trên monitor cũng có thể chỉ là tuột dây: bắt mạch trước (kiến thức chung).'],x:[]},
+{ch:5,sau:'tm-duoi',id:'tm-aslanger',t:'Dạng Aslanger',e:'Aslanger pattern',u:'aslanger-pattern',s:'Tắc mạch thành dưới trên nền bệnh nhiều nhánh. Chỉ một mình DIII chênh lên nên không đủ tiêu chuẩn STEMI và dễ bị xếp nhầm NSTEMI.',
+k:['ST chênh lên ở DIII, không lên ở DII, aVF.','ST chênh xuống ở bất kỳ chuyển đạo nào từ V4 đến V6, nhưng không ở V2; T dương hoặc dương ở cuối.','ST ở V1 cao hơn ST ở V2.'],
+g:[['ste','DIII: ST chênh lên'],['std','V4–V6: ST chênh xuống, T vẫn dương']],
+tb:[['Vì sao chỉ DIII lên',[['Vectơ tổn thương thành dưới','Hướng xuống dưới, sang phải'],['Vectơ thiếu máu dưới nội mạc','Hướng về aVR'],['Cộng lại','Hướng sang phải: chỉ DIII và aVR chênh lên']]]],
+b:['Khoảng 13% nhồi máu dưới có dạng này trong nghiên cứu gốc năm 2020.','Chưa phải tiêu chuẩn chính thức: dữ liệu hồi cứu, và khoảng 0,5% người không nhồi máu cũng có. Nhồi máu cũ có thể tạo hình tương tự.'],
+x:[['Đau ngực kèm dạng này: đo lặp lại, siêu âm tim, hội chẩn can thiệp sớm thay vì chờ troponin.','KT']]},
+{ch:6,sau:'kh-vmnt',id:'kh-viem-co-tim',t:'Viêm cơ tim',e:'Myocarditis',u:'myocarditis-ecg-library',s:'ECG rất đa dạng và không đặc hiệu. Nghĩ tới khi người trẻ sau nhiễm virus có đau ngực, suy tim hoặc loạn nhịp mới.',
+k:['Hay gặp nhất: nhịp nhanh xoang, ST-T thay đổi không đặc hiệu.','QRS rộng, QT dài, T âm lan tỏa.','Block nhĩ thất, ngoại tâm thu, nhanh thất.','Lan ra màng ngoài tim: thêm ST lõm lan tỏa, PR xuống.'],
+b:['ST có thể khu trú, giống hệt nhồi máu: chưa loại trừ mạch vành thì chưa kết luận viêm cơ tim (kiến thức chung).','QRS rộng dần, block mới, điện thế giảm dần: báo hiệu thể tối cấp (kiến thức chung).','Nguyên nhân: virus, bệnh miễn dịch, thuốc (clozapin, amphetamin).'],
+x:[['Nhập viện theo dõi monitor, troponin, siêu âm tim; cộng hưởng từ tim khi ổn định.','KT'],['Block độ cao, nhanh thất hoặc sốc: chuyển nơi có hỗ trợ tuần hoàn cơ học.','KT']]},
+{ch:6,sau:'kh-viem-co-tim',id:'kh-takotsubo',t:'Takotsubo',e:'Takotsubo (stress) cardiomyopathy',u:'tako-tsubo-cardiomyopathy-ecg-library',s:'Rối loạn vận động mỏm tim thoáng qua sau stress nặng. Khoảng 90% là phụ nữ mãn kinh.',
+k:['ST chênh lên hoặc T âm mới, thường ở trước tim.','Troponin tăng vừa phải.','Rối loạn vận động vùng vượt quá vùng của một mạch vành.','Mạch vành không có chỗ hẹp trên 50% giải thích được.'],
+b:['Không có tiêu chuẩn ECG nào tách được an toàn với STEMI trước. Phải chụp mạch vành.','Loại trừ u tủy thượng thận và viêm cơ tim.','Không hẳn lành tính: có thể sốc tim, loạn nhịp, huyết khối mỏm.'],
+x:[['Còn nghi ngờ: kích hoạt quy trình STEMI.','L','Takotsubo Cardiomyopathy'],['Điều trị nâng đỡ; chức năng thất trái thường hồi phục trong khoảng 21 ngày.','L','Takotsubo Cardiomyopathy'],['Vùng giảm động rộng: chống đông để ngừa huyết khối.','L','Takotsubo Cardiomyopathy']]},
+{ch:6,sau:'kh-tran-dich',id:'kh-dien-the-thap',t:'Điện thế thấp',e:'Low QRS voltage',u:'low-qrs-voltage-ecg-library',s:'Mới xuất hiện thì phải loại trừ tràn dịch màng ngoài tim trước tiên.',
+k:['Mọi QRS ở chuyển đạo chi dưới 5 mm, hoặc','Mọi QRS ở trước tim dưới 10 mm.','Tam chứng cần siêu âm ngay: điện thế thấp, nhịp nhanh, QRS cao thấp luân phiên.'],
+tb:[['Nguyên nhân',[['Dịch','Tràn dịch màng ngoài tim, màng phổi'],['Khí','Khí phế thũng, tràn khí màng phổi'],['Mỡ','Béo phì'],['Thâm nhiễm','Amyloid, sarcoid, nhiễm sắt, phù niêm, xơ cứng bì'],['Mất cơ tim','Nhồi máu rộng cũ, bệnh cơ tim giãn giai đoạn cuối'],['Khác','Viêm màng ngoài tim co thắt']]]],
+b:['Thành tim dày trên siêu âm mà ECG điện thế thấp: nghĩ amyloid. Phì đại thật thì điện thế phải cao (kiến thức chung).','Kiểm tra test milivolt trước: máy để 5 mm/mV cũng làm mọi thứ thấp một nửa.'],
+x:[['Nhịp nhanh kèm điện thế thấp: siêu âm tìm chèn ép tim ngay.','L','Low QRS Voltage']]},
+{ch:6,sau:'kh-hcm',id:'kh-dcm',t:'Bệnh cơ tim giãn và hạn chế',e:'Dilated and restrictive cardiomyopathy',u:'dilated-cardiomyopathy-dcm-ecg-library',s:'Không có dấu ECG riêng, nhưng ECG hiếm khi bình thường.',
+k:['Giãn: lớn nhĩ trái hoặc hai nhĩ, phì đại thất trái hoặc hai thất.','Giãn: LBBB, trục trái, R tăng chậm.','Giãn: QS ở V1–V4 giả nhồi máu cũ; ngoại tâm thu thất dày, nhanh thất.','Hạn chế: điện thế thấp, Q giả nhồi máu, block nhánh, block nhĩ thất.'],
+tb:[['Gợi ý nguyên nhân',[['Sarcoid','Block nhĩ thất, có thể độ III ở người còn trẻ'],['Amyloid','Điện thế thấp, giả nhồi máu trước vách'],['Nhồi máu cũ','Q theo đúng vùng một mạch vành']]]],
+b:['Trước tim điện thế cao mà chuyển đạo chi lại thấp: gợi ý bệnh cơ tim giãn.','LBBB mà V6 vẫn có Q nhỏ: không phải LBBB thật, là chậm dẫn truyền trong thất.'],
+x:[['Siêu âm tim, tìm nguyên nhân; điều trị suy tim theo guideline.','KT']]},
+{ch:4,sau:'qr-tdp',id:'qr-vt-hai-chieu',t:'Nhanh thất hai chiều',e:'Bidirectional VT',u:'bidirectional-ventricular-tachycardia-bvt-ecg-library',s:'Hiếm, nhưng nhìn thấy là phải nghĩ ngay tới ngộ độc digoxin nặng.',
+k:['QRS rộng, trục đảo 180° sau mỗi nhịp.','Biến thể: xen kẽ dạng LBBB và RBBB.'],
+b:['Nguyên nhân: digoxin; nhanh thất đa hình do catecholamin (CPVT) ở người trẻ ngất khi gắng sức; ngộ độc củ ấu tàu (aconitin).','Ngoại tâm thu thất nhịp đôi cũng xen kẽ từng nhịp, nhưng có một nhịp là nhịp xoang.'],
+x:[['Digoxin, loạn nhịp đe dọa tính mạng: kháng thể kháng digoxin.','SP','mức 1'],['Hỏi thuốc nam, rượu ngâm củ ấu tàu.','KT'],['CPVT: chẹn beta, tránh gắng sức, chuyển nhịp học.','KT']]},
+{ch:7,sau:'dg-tca',id:'dg-chen-beta',t:'Ngộ độc chẹn beta và chẹn canxi',e:'Beta-blocker and calcium-channel blocker toxicity',u:'beta-blocker-and-calcium-channel-blocker-toxicity',s:'Nhịp chậm kèm tụt huyết áp. PR dài có thể là dấu sớm nhất, khi tần số tim còn chưa chậm.',
+k:['Chậm xoang, block nhĩ thất độ I đến độ III.','Nhịp thoát bộ nối hoặc thất rất chậm.'],
+tb:[['Thuốc có dấu riêng',[['Propranolol','QRS rộng, R′ cao ở aVR như ngộ độc thuốc ba vòng','dg-tca'],['Sotalol','QT dài, nguy cơ xoắn đỉnh','qr-tdp'],['Gợi ý lâm sàng (kiến thức chung)','Glucose cao: chẹn canxi. Glucose thấp: chẹn beta']]],
+['Thuốc giải và liều',[['Canxi, glucagon, insulin liều cao','Xem bảng liều trong bài xử trí nhịp chậm','nc-xu-tri']]]],
+b:['Nhịp chậm kèm T nhọn hoặc QRS rộng: làm kali trước khi đổ cho thuốc. Suy thận, tăng kali và thuốc chẹn nút hay đi cùng nhau, làm nặng lẫn nhau (kiến thức chung).','Viên phóng thích chậm: ECG đầu bình thường chưa loại trừ (kiến thức chung).'],
+x:[['Atropin thường không đủ. Chuẩn bị sớm canxi, vận mạch, insulin liều cao, tạo nhịp; liên hệ chống độc.','KT']]},
+{ch:7,sau:'dg-ha-than-nhiet',id:'dg-tuyen-giap',t:'Cường giáp và suy giáp',e:'Thyroid disease',u:'hypothyroidism-ecg-library',s:'Hai đầu đối lập: cường giáp làm nhĩ kích thích, suy giáp làm mọi thứ chậm và thấp.',
+k:['Cường giáp: nhịp nhanh xoang, rung nhĩ nhanh (tới 20% bệnh nhân), điện thế thất trái cao mà không có tăng gánh.','Suy giáp nặng: nhịp chậm, điện thế thấp, T âm lan tỏa.','Suy giáp còn có QT dài, block độ I, chậm dẫn truyền trong thất.'],
+b:['Nhịp nhanh xoang hoặc rung nhĩ không rõ nguyên nhân: làm TSH và T4.','Bão giáp có thể gây nhanh nhĩ trên 200/phút.','Suy giáp nặng hay kèm hạ thân nhiệt và tràn dịch màng ngoài tim: siêu âm khi điện thế thấp.'],
+x:[['Loạn nhịp nhĩ do cường giáp: chẹn beta tĩnh mạch (propranolol chia liều nhỏ hoặc esmolol truyền). Thận trọng khi suy tim.','L','Hyperthyroidism']]}
+];
+for(const n of MOI){const c=CHAPTERS[n.ch].l,i=c.findIndex(x=>x.id==n.sau);if(i<0)throw Error(n.id);c.splice(i+1,0,n)}
 {const L={};for(const c of CHAPTERS)for(const l of c.l)L[l.id]=l;
 for(const k in VD)L[k].vd=VD[k];
 const A=(id,o)=>{for(const f in o)L[id][f]=[...(L[id][f]||[]),...o[f]]},H=(id,f,i,t)=>{if(L[id][f]?.[i]===undefined)throw Error(id+f+i);L[id][f][i]=t};
@@ -1082,7 +1296,26 @@ A('dg-magie',{k:['Bình thường 0,8–1,0 mmol/L; hạ khi dưới 0,8.'],b:['
  x:[['Loạn nhịp do hạ magie: đưa magie trên 1,0 và kali trên 4,0 mmol/L.','L','Hypomagnesaemia'],['Xoắn đỉnh: magie 2 g tĩnh mạch.','L','Hypomagnesaemia']]});
 A('dg-ha-than-nhiet',{k:['Phân độ: nhẹ 32–35 °C, vừa 29–32 °C, nặng dưới 29 °C.']});
 A('dg-nao',{k:['ST chênh lên hoặc xuống, có khi giống hệt viêm màng ngoài tim hoặc nhồi máu.','T âm khổng lồ kèm QT dài gặp ở 72% xuất huyết dưới nhện và 57% xuất huyết trong nhu mô trong một loạt ca.'],b:['Có thể kèm rối loạn vận động vùng trên siêu âm tim (choáng cơ tim do thần kinh), nên siêu âm bất thường chưa chắc là bệnh vành.']});
-A('kh-arvc',{g:[['eps','Sóng epsilon ở V1: gợn nhỏ ngay sau QRS, trước T âm']]});
 A('nh-lgl-mahaim',{g:[['lgl','PR ngắn, QRS hẹp, đầu QRS dốc đứng nên không có delta']]});
 A('nh-af-dac-biet',{g:[['ash','Hiện tượng Ashman: RR dài, rồi RR ngắn, nhịp kết thúc RR ngắn dẫn lệch nên rộng']]});
+A('kh-arvc',{k:['Tần suất: T âm V1–V3 khoảng 85%, epsilon khoảng 50% (theo LITFL). Epsilon đặc hiệu nhất.','QRS rộng khu trú trên 110 ms ở V1–V3.'],
+ d:['Số ngoại tâm thu thất để nghĩ ARVC: tiêu chuẩn Task Force lấy trên 500/24 giờ, LITFL ghi trên 1000/24 giờ.'],
+ x:[['Nghi ngờ: ngừng thể thao gắng sức, Holter, siêu âm và cộng hưởng từ tim, chuyển nhịp học.','KT'],['Có yếu tố nguy cơ cao: cấy ICD.','L','ARVC']]});
+A('cb-giay-dien-cuc',{b:['Dấu V1–V2 đặt quá cao: P ở V1 âm hoàn toàn, hoặc P ở V2 hai pha hay âm. Có dấu này thì đặt lại liên sườn 4 rồi mới đọc rSr′, Q vách, T âm hay ST yên ngựa.']});
+A('bn-phai',{b:['RBBB không hoàn toàn kèm R có khấc ở cả DII, DIII, aVF (dấu Crochetage): nghĩ thông liên nhĩ, đặc hiệu 92–100%.']});
+A('nh-af-dac-biet',{k:['Vì sao có Ashman: RR dài làm thời kỳ trơ dài ra. Nhịp sau đến sớm gặp nhánh phải còn trơ nên có dạng RBBB.'],b:['Ashman hay bị đọc thành ngoại tâm thu thất. Ủng hộ Ashman: dạng RBBB, đầu QRS giống nhịp nền, không có nghỉ bù đủ. Tự nó không cần điều trị.']});
+A('qr-dinh-vi',{k:['Bó nhánh trái: QRS chỉ 100–140 ms, RS 60–80 ms. Nhánh sau (90–95%): RBBB kèm trục trái. Nhánh trước: RBBB kèm trục phải.','Buồng tống thất phải: dạng LBBB, trục hướng xuống khoảng +90°, chuyển tiếp thường từ V3 trở đi.'],
+ b:['Dạng LBBB mà trục hướng xuống: LBBB thật thường có trục trái, nên nghĩ nhanh thất buồng tống.','Nhanh thất buồng tống vô căn có thể hết với phế vị hoặc adenosin; do ARVC thì không. Hết với adenosin không chứng minh là trên thất.']});
+A('qr-rung-that',{k:['Cuồng thất: hình sin đơn dạng, lật ngược giấy vẫn thấy y hệt. Thường chuyển nhanh sang rung thất.']});
+A('tm-ben-cao',{b:['Soi gương thành dưới chỉ thấy khi DI, aVL chênh lên. Nếu thành dưới cũng nhồi máu thì soi gương bị triệt tiêu.']});
+A('tm-de-winter',{b:['Có thể chuyển qua lại với STEMI trước điển hình: đo lặp lại, nhưng không chờ ST chênh lên mới gọi can thiệp.']});
+A('tm-avr',{k:['aVR không chênh lên: gần như loại trừ hẹp nặng thân chung (giá trị tiên đoán âm 98% trong một nghiên cứu ở hội chứng vành cấp không ST chênh lên).'],b:['Chỉ khoảng 10% bệnh nhân có dạng này thật sự tắc cấp mạch vành (nghiên cứu 2019). Cuồng nhĩ, AVNRT nhanh cũng gây được: cắt cơn rồi đo lại.']});
+A('kh-lon-hai',{b:['Nguyên nhân dày hai thất: thông liên thất và tim bẩm sinh khác, bệnh cơ tim giãn.']});
+A('kh-qt-ngan',{k:['Viskin: QTc dưới 330 ms (nam), 340 ms (nữ) là đủ chẩn đoán. Dưới 360 ms (nam), 370 ms (nữ) thì cần thêm triệu chứng hoặc gia đình.'],
+ b:['QT không đổi theo tần số: tim nhanh thì QTc trông như bình thường. Đo lại khi tim 60–80/phút.'],x:[['Cấy ICD là điều trị chính; quinidin là thuốc được chọn. Sotalol không hiệu quả.','L','Short QT Syndrome']]});
+A('kh-khi-phe-thung',{k:['PR và ST võng xuống dưới đường TP: do sóng tái cực nhĩ lớn, đừng gọi là thiếu máu.','P dẹt hoặc âm ở DI, aVL.'],b:['Nhanh nhĩ đa ổ ở bệnh nhân COPD là dấu tiên lượng xấu.']});
+A('nh-lgl-mahaim',{d:['LITFL: sự tồn tại của hội chứng LGL còn tranh cãi; không dùng tên này khi không có cơn nhịp nhanh.']});
+A('dg-may-che-do',{tb:[['Nhịp nhanh do máy',[['Vòng vào lại qua máy (PMT)','Dẫn ngược qua nút, máy nhận P ngược rồi phát tiếp. Hết khi đặt nam châm hoặc làm chậm nút (adenosin)'],['Do cảm biến','Rung, sốt, cử động, dao điện làm máy tăng tần số tới giới hạn trên. Đặt nam châm'],['Máy phát loạn','Máy đời cũ hết pin; có thể gây rung thất. Nam châm tạm thời, thay máy khẩn']]],
+ ['Vấn đề khác',[['Dây di lệch','Ngoại tâm thu, nhanh thất xen kẽ mất dẫn. QRS đổi từ LBBB sang RBBB: nghĩ dây xuyên vách'],['Hội chứng máy tạo nhịp','Mất đồng bộ nhĩ thất: mệt, choáng; tâm thu giảm trên 20 mmHg khi máy phát'],['Hội chứng Twiddler','Bệnh nhân xoay máy dưới da làm rút dây; giật cơ hoành hoặc cánh tay']]]]});
+A('nc-xu-tri',{g:[['tcp','Tạo nhịp qua da. Nửa đầu: có gai mà không có QRS, chưa bắt được, phải tăng dòng. Nửa sau: mỗi gai có QRS rộng và T, đã bắt được']]});
 }

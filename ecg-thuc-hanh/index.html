@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main><div id="ts" role="status" hidden></div>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023) và Sổ tay ECG tập 1 (BS Đinh Tấn Quỳnh, 4/2026); phần Chuyên sâu tham khảo Baltazar, Basic and Bedside Electrocardiography (2009). Tất cả viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=8"></script><script src="minhhoa.js?v=1"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=8"></script><script src="minhhoa.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -77,7 +77,7 @@ const save=()=>{try{localStorage.setItem('ecg-th',JSON.stringify(st))}catch{}};
 const G=(c,a,w)=>t=>a*Math.exp(-((t-c)**2)/(2*w*w)),S=(p,q,a,e=9)=>t=>a/(1+Math.exp((p-t)/e))/(1+Math.exp((t-q)/e)),R=(p,q,a,b)=>t=>t<p||t>q?0:a+(b-a)*(t-p)/(q-p);
 const P=G(80,1.5,20),Q=[G(188,-.8,6),G(205,9,8),G(222,-2,7)],T=G(430,2.6,38),wide=[G(230,9,30)];
 const one=(rr,...f)=>({rr,f});
-const W={eps:one(850,P,G(200,3,8),G(218,-6,10),G(300,1.1,8),G(450,-2.6,42)),lgl:one(800,G(126,1.5,14),...Q,T),ash:{ps:Array.from({length:21},(_,i)=>[i*137+(i%3)*22,.5+(i%4)*.16,20]),q:[[200],[720],[1660],[2600]],v:[2060],end:2850},
+const W={tcp:{fn:t=>[180,780,1380,1980,2580,3180].reduce((s,c,i)=>s+G(c,11,3)(t)+(i>2?G(c+75,-9,30)(t)+G(c+290,4.5,60)(t):0),0),end:3700},lgl:one(800,G(126,1.5,14),...Q,T),ash:{ps:Array.from({length:21},(_,i)=>[i*137+(i%3)*22,.5+(i%4)*.16,20]),q:[[200],[720],[1660],[2600]],v:[2060],end:2850},
 normal:one(800,P,...Q,T),pmitrale:one(800,G(55,1.6,16),G(110,1.7,17),...Q,T),ppulm:one(800,G(80,3.6,17),...Q,T),
 ste:one(800,P,...Q.slice(0,2),S(215,400,4.2,14),G(370,2.5,45)),hyperT:one(800,P,G(188,-1,6),G(205,5,8),S(215,330,.7),G(400,7.5,62)),std:one(800,P,...Q.slice(0,2),S(222,380,-2),G(440,1.8,32)),
 longst:one(900,P,...Q,G(600,2.4,34)),shortst:one(800,P,...Q,G(300,2.6,34)),rbbb:one(800,P,G(196,2.5,8),G(216,-3,8),G(262,7,17),G(420,-2.2,42)),lbbb:one(850,P,G(192,1,7),G(240,-11,24),S(275,420,1.8,18),G(430,3.2,46)),
