@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main><div id="ts" role="status" hidden></div>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023) và Sổ tay ECG tập 1 (BS Đinh Tấn Quỳnh, 4/2026); phần Chuyên sâu tham khảo Baltazar, Basic and Bedside Electrocardiography (2009). Tất cả viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=8"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=8"></script><script src="minhhoa.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -77,7 +77,8 @@ const save=()=>{try{localStorage.setItem('ecg-th',JSON.stringify(st))}catch{}};
 const G=(c,a,w)=>t=>a*Math.exp(-((t-c)**2)/(2*w*w)),S=(p,q,a,e=9)=>t=>a/(1+Math.exp((p-t)/e))/(1+Math.exp((t-q)/e)),R=(p,q,a,b)=>t=>t<p||t>q?0:a+(b-a)*(t-p)/(q-p);
 const P=G(80,1.5,20),Q=[G(188,-.8,6),G(205,9,8),G(222,-2,7)],T=G(430,2.6,38),wide=[G(230,9,30)];
 const one=(rr,...f)=>({rr,f});
-const W={normal:one(800,P,...Q,T),pmitrale:one(800,G(55,1.6,16),G(110,1.7,17),...Q,T),ppulm:one(800,G(80,3.6,17),...Q,T),
+const W={eps:one(850,P,G(200,3,8),G(218,-6,10),G(300,1.1,8),G(450,-2.6,42)),lgl:one(800,G(126,1.5,14),...Q,T),ash:{ps:Array.from({length:21},(_,i)=>[i*137+(i%3)*22,.5+(i%4)*.16,20]),q:[[200],[720],[1660],[2600]],v:[2060],end:2850},
+normal:one(800,P,...Q,T),pmitrale:one(800,G(55,1.6,16),G(110,1.7,17),...Q,T),ppulm:one(800,G(80,3.6,17),...Q,T),
 ste:one(800,P,...Q.slice(0,2),S(215,400,4.2,14),G(370,2.5,45)),hyperT:one(800,P,G(188,-1,6),G(205,5,8),S(215,330,.7),G(400,7.5,62)),std:one(800,P,...Q.slice(0,2),S(222,380,-2),G(440,1.8,32)),
 longst:one(900,P,...Q,G(600,2.4,34)),shortst:one(800,P,...Q,G(300,2.6,34)),rbbb:one(800,P,G(196,2.5,8),G(216,-3,8),G(262,7,17),G(420,-2.2,42)),lbbb:one(850,P,G(192,1,7),G(240,-11,24),S(275,420,1.8,18),G(430,3.2,46)),
 svt:one(340,...Q.slice(0,2).map(f=>t=>f(t+120)),G(105,-1.8,8),G(235,1.8,30)),vt:one(380,G(110,9,38),G(245,-5,45)),
@@ -114,11 +115,13 @@ function list(){const n=all.filter(l=>st.read[l.id]).length;
 const K=t=>Array.isArray(t)?t[0]+(t[1]?`<span class="src">${cq(t[1])}</span>`:''):t,cq=c=>c.split(', ').reduce((a,x)=>{/^[QY]\d/.test(x)?a.push([x[0],x.slice(1)]):a[a.length-1][1]+=', '+x;return a},[]).map(([k,p])=>(k=='Q'?'BS Quỳnh, tr. ':'YDS, tr. ')+p).join(' · ');
 const rdb=(l,n)=>{const rb=()=>$('rd').textContent=st.read[l.id]?'Bỏ đánh dấu':'Đã đọc';rb();$('rd').onclick=()=>{if(st.read[l.id]){delete st.read[l.id];if(st.log[dk()])st.log[dk()]=tod().filter(x=>x!=l.id);save();tick()}else{st.read[l.id]=1;hit(l.id)}rb()};
  if(n)$('nx').onclick=()=>{if(!st.read[l.id]){st.read[l.id]=1;hit(l.id)}};};
-function lesson(l){const i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];open.add(l.ch);
+function lesson(l){const v=l.vd||[],top=l.i||l.g?0:1,i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];open.add(l.ch);
  m.innerHTML=`<a class="back" href="#ly-thuyet">‹ ${CHAPTERS[l.ch].t}</a><h2 class="t">${l.t}</h2><p class="en">${l.e}</p><p class="lead">${l.s}</p>
  ${l.o?`<section><ol class="st">${l.o.map(([t,d,L])=>`<li><b>${t}</b><p>${d}</p><p>${L.map(k=>`<a href="#${k}">${all.find(x=>x.id==k).t}</a>`).join('')}</p></li>`).join('')}</ol><p class="hint">Nội dung từ LITFL và Sổ tay điện tâm đồ; thứ tự do người học chọn, không phải trình tự chính thức của nguồn nào.</p></section>`:''}${l.h?`<section><h3>Đọc nhịp ngay tại P</h3><ol>${l.h.map(t=>`<li>${t}</li>`).join('')}</ol></section>${l.nl.map(([t,r])=>`<section><h3>${t}</h3><dl class="cn">${r.map(([a,b,k])=>`<div><dt>${a}</dt><dd><a href="#${k}">${b}</a></dd></div>`).join('')}</dl></section>`).join('')}<p class="src" style="margin-top:10px">Các bước đọc nhịp theo <a href="https://litfl.com/ecg-rhythm-evaluation/">LITFL, ECG Rhythm Evaluation</a>; bảng do Claude gộp từ các bài trong app.</p>`:''}
  ${l.i?`<section>${l.i.map(x=>pic(x[0],x[1]+'.',1)).join('')}</section>`:''}${l.g?`<section class="gs">${l.g.map(x=>fig(...x)).join('')}</section>`:''}
+ ${top&&v[0]?`<section>${pic(v[0][0],v[0][1]+'.',1)}</section>`:''}
  ${l.k.length?`<section><h3>${l.h?'Cần nắm về nhịp và hình dạng P':l.id.startsWith('cb-')?'Cần nắm':l.id.endsWith('-tiep-can')||l.id.endsWith('-xu-tri')||l.id=='nc-nhoi-mau'?'Các bước và điểm chính':'Nhận diện trên ECG'}</h3>${li(l.k.map(K))}</section>`:''}
+ ${v.length>top?`<section><h3>${/^nh|^nc|^qr|^bn|^tm|^kh|^dg/.test(l.id)?'Ví dụ ECG thật':'Hình minh họa'}</h3>${v.slice(top).map(x=>pic(x[0],x[1]+'.',1)).join('')}</section>`:''}
  ${l.tb?l.tb.map(([t,r])=>`<section><h3>${t}</h3><dl class="cn">${r.map(([a,b,k])=>`<div><dt>${a}</dt><dd>${k?`<a href="#${k}">${b}</a>`:b}</dd></div>`).join('')}</dl></section>`).join(''):''}
  ${l.y?`<section><h3>Bổ sung từ Sổ tay điện tâm đồ</h3>${li(l.y.map(([t,p])=>`${t}<span class="src">Tr. ${p}</span>`))}</section>`:''}
  ${l.calc?`<section class="trap"><h3>Tính QTc</h3><div class="calc"><label>QT (ms)<input id="qt" type="number" inputmode="numeric" value="400"></label><label>Tần số tim (/phút)<input id="hr" type="number" inputmode="numeric" value="75"></label><p id="qo" aria-live="polite"></p></div></section>`:''}
