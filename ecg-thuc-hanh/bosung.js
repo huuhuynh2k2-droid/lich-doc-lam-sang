@@ -119,3 +119,28 @@ const CN=[
 /* ---- ghép vào CHAPTERS ---- */
 for(const n of LM){const L=CHAPTERS[n.ch].l,i=n.sau?L.findIndex(x=>x.id==n.sau)+1:0;L.splice(i,0,{x:[],...n})}
 for(const c of CHAPTERS)for(const l of c.l)if(BS[l.id])Object.assign(l,BS[l.id]);
+/* ---- chương Cơ bản: thứ tự đọc test điện thế → điện cực → P và nhịp → từng khoảng, sóng ----
+   o: [bước, làm gì, [id bài]]; h: các bước đọc nhịp; nl: [thấy gì, là gì, id bài] */
+{const L=CHAPTERS[0].l,g=i=>L.find(l=>l.id==i);
+CHAPTERS[0].d='Đọc theo thứ tự: điện thế, điện cực, P và nhịp, rồi từng sóng';
+Object.assign(g('cb-quy-trinh'),{t:'Trình tự đọc ECG 7 bước',e:'Systematic ECG reading',u:'',g:undefined,k:[],s:'Mọi ECG đều đọc theo cùng thứ tự này. Hai bước đầu quyết định các số đo phía sau có tin được không.',
+o:[['Test điện thế và tốc độ giấy','Chuẩn là 10 mm/mV và 25 mm/s. Khác chuẩn thì quy đổi trước khi đo.',['cb-giay-dien-cuc']],
+['Điện cực có mắc sai không','DI có P, QRS, T đều âm, aVR lại dương: nghĩ mắc nhầm tay. Nhìn thêm R tăng dần từ V1 đến V6. Nghi sai thì đo lại, chưa đọc tiếp.',['cb-dien-cuc']],
+['Sóng P và nhịp','Tìm P ở DII và V1, rồi đọc nhịp luôn: có phải nhịp xoang không, P dẫn xuống QRS thế nào, tần số bao nhiêu. Xong bước này là phân loại được nhịp và rối loạn dẫn truyền nhĩ thất. Sau đó mới xem P cao hay rộng.',['cb-song-p','cb-xoang','cb-tan-so']],
+['Khoảng PR','Đo số: 120–200 ms là bình thường. Ngắn thì tìm sóng delta, dài thì block độ I.',['cb-pr']],
+['QRS','Trục, độ rộng, biên độ, sóng Q, R tăng dần. Rộng từ 120 ms thì xem dạng block nhánh.',['cb-truc','cb-qrs-q','cb-r-cat-cut']],
+['Đoạn ST và sóng T','ST lên hay xuống, khu trú hay lan tỏa, có soi gương không. Rồi hình dạng T.',['cb-st-t']],
+['Khoảng QT và sóng U','Tính QTc, tìm sóng U.',['cb-qt']]],
+b:['Kết luận sau cùng: gộp các bước lại, so với ECG cũ và bệnh cảnh.','Bệnh nhân không ổn định: xử trí theo lâm sàng trước, không chờ đọc đủ 7 bước.']});
+Object.assign(g('cb-giay-dien-cuc'),{t:'Test điện thế, giấy và vị trí điện cực'});
+Object.assign(g('cb-dien-cuc'),{t:'Điện cực mắc sai',s:'Kiểm tra ngay sau test điện thế. Nhầm hai tay là lỗi hay gặp nhất, có thể giả nhồi máu thành bên hoặc tim sang phải.'});
+Object.assign(g('cb-song-p'),{t:'Sóng P và đọc nhịp',e:'P Wave · Rhythm',s:'Đọc P và nhịp cùng một lúc: nhìn P là biết có phải nhịp xoang không và dẫn truyền nhĩ thất có rối loạn không. P là khử cực nhĩ, xem rõ nhất ở DII và V1.',
+h:['Có P không? Tìm ở DII và V1. Chưa thấy thì tìm P lẫn trong sóng T hoặc cuối QRS.','P có phải từ nút xoang không? P xoang dương ở DI, DII, âm ở aVR, các P giống nhau.','P và QRS liên hệ thế nào? Mỗi P có một QRS không, PR cố định, dài dần hay thay đổi lung tung.','Đều hay không, tần số bao nhiêu? P và QRS khác tần số thì tính riêng.','Không có P: nhìn QRS. Hẹp là từ trên thất. Rộng là từ thất, hoặc trên thất dẫn truyền lệch hướng.'],
+nl:[['P xoang, dẫn truyền bình thường',[['P xoang, 1:1, PR 120–200 ms, 60–100/phút','Nhịp xoang','cb-xoang'],['P xoang, 1:1, trên 100 hoặc dưới 60/phút','Nhanh xoang hoặc chậm xoang','cb-xoang'],['P giống nhau, PR không đổi, PP thay đổi theo nhịp thở','Loạn nhịp xoang','cb-xoang']]],
+['P xoang, rối loạn dẫn truyền',[['Mỗi P có một QRS, PR trên 200 ms','Block độ I','nc-do-1'],['PR dài dần rồi rớt một QRS','Mobitz I','nc-mobitz-1'],['PR cố định, rớt QRS đột ngột','Mobitz II','nc-mobitz-2'],['Hai P mới có một QRS','Block 2:1, chưa phân được Mobitz I hay II','nc-2-1'],['P đều, QRS đều, không liên hệ, P nhiều hơn QRS','Block nhĩ thất hoàn toàn','nc-do-3'],['Mất cả P và QRS, để lại khoảng ngừng','Ngưng xoang hoặc block xoang nhĩ','nc-xoang-nhi'],['PR dưới 120 ms, có sóng delta','Tiền kích thích (WPW)','nh-wpw']]],
+['P không phải từ nút xoang',[['P âm ở DII, DIII, aVF','Nhịp nhĩ thấp (PR từ 120 ms) hoặc bộ nối (PR dưới 120 ms)','nc-nhip-thoat'],['P đến sớm, khác hình','Ngoại tâm thu nhĩ','nh-ngoai-tam-thu'],['P khác hình, đều, trên 100/phút','Nhịp nhanh nhĩ đơn ổ','nh-don-o'],['Từ 3 dạng P, không đều, trên 100/phút','Nhịp nhanh nhĩ đa ổ','nh-mat']]],
+['Không thấy P',[['Nền gợn, QRS không đều hoàn toàn','Rung nhĩ','nh-rung-nhi'],['Sóng răng cưa khoảng 300/phút','Cuồng nhĩ','nh-cuong-nhi'],['QRS hẹp, đều, nhanh','AVNRT hoặc AVRT','nh-tiep-can'],['QRS hẹp, đều, 40–60/phút','Nhịp thoát bộ nối','nc-nhip-thoat'],['QRS rộng, đều, nhanh','Coi là nhịp nhanh thất cho đến khi chứng minh khác','qr-vt-svt']]]]});
+const P=g('cb-song-p');P.k=['Cơn nhanh khởi phát và hết đột ngột: vòng vào lại. Từ từ: tăng tự động tính.','Nghiệm pháp phế vị: AVNRT/AVRT cắt cơn hoặc không đổi; rung nhĩ, cuồng nhĩ chậm lại tạm thời; nhịp nhanh thất không đổi.',...P.k];
+P.b=['Không thấy P chưa chắc là không có P.','P bị chặn nằm trong T dễ làm block 2:1 bị đọc nhầm là chậm xoang.','Nhịp xoang vẫn có thể kèm block nhĩ thất: ghi cả hai, ví dụ "nhịp xoang, block độ I".',...P.b];
+P.g=[['normal','Nhịp xoang: mỗi P dẫn một QRS'],['mob1','PR dài dần rồi rớt nhịp'],['chb','P và QRS không liên hệ'],...P.g];
+CHAPTERS[0].l=['cb-quy-trinh','cb-giay-dien-cuc','cb-dien-cuc','cb-song-p','cb-xoang','cb-tan-so','cb-pr','cb-truc','cb-qrs-q','cb-r-cat-cut','cb-st-t','cb-qt'].map(g)}
