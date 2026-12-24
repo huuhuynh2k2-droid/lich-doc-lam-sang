@@ -25,7 +25,7 @@ main{padding-block:20px 64px;min-height:70vh}
 </style>
 <header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">81 bài lý thuyết và 174 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
-<nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a></div></nav>
+<nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#bai-tap" id="t2">Bài tập</a><a href="#muc-tieu" id="t3">Mục tiêu</a></div></nav>
 <style>
 #q{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
 details.ch{border-bottom:1px solid var(--line)}details.ch summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:15px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -49,10 +49,14 @@ figure{margin:0 0 14px}figcaption{font-size:14px;color:var(--mut);margin-top:6px
 .op{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.op:disabled{cursor:default;color:var(--ink)}.op.y{background:var(--oks);border-color:var(--ok)}.op.n{background:var(--soft);border-color:var(--red)}.op small{display:block;font-weight:600}
 .dg{background:var(--oks);border-radius:12px;padding:14px 16px;margin:10px 0 14px}.dg p{margin-top:10px}.dg ul{margin-top:2px}.dg li::marker{color:var(--ok)}.qt{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:14px;background:var(--soft)}
 .cnl{display:block;margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:var(--btn);color:#fff;text-decoration:none}.cnl b{display:block;font-size:18px}.cnl span{font-size:14px}.cn{margin:0}.cn div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cn dt{color:var(--mut)}.cn dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.cn dd.h{background:var(--soft);border-radius:8px;cursor:pointer}.cn dd.h span{visibility:hidden}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center;font-size:13px;color:var(--mut)}.wk b{display:block;margin-top:4px;padding:7px 0;border-radius:8px;border:1px solid var(--line);font-size:16px;font-variant-numeric:tabular-nums}.wk .y b{background:var(--oks);border-color:var(--ok);color:var(--ink)}.wk .td{color:var(--red);font-weight:600}
+.day h2{font-size:clamp(28px,7.5vw,38px);margin-bottom:4px}.day svg{display:block;width:100%;height:auto;margin-top:12px;background:var(--soft);border-radius:10px}.day path{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ms{padding:11px 0;border-top:1px solid var(--line)}.ms p{display:flex;justify-content:space-between;gap:12px;font-weight:600}.ms p span{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}.ms i{display:block;height:6px;margin-top:7px;border-radius:3px;background:var(--line);overflow:hidden}.ms i::before{content:"";display:block;height:100%;width:var(--p);background:var(--red)}.ms.y i::before{background:var(--ok)}.ms.y p span{color:var(--ok);font-weight:600}.ms small{color:var(--mut);font-size:13px}
+#ts{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:15;max-width:420px;margin:auto;padding:13px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;pointer-events:none}
 .hint{font-size:13px;color:var(--mut)}#vw{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}#vw div{flex:1;overflow:auto;touch-action:pan-x pan-y}#vw img{max-width:none}#vw p{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#1d1114}#vw button{flex:1;min-height:46px;border:0;border-radius:8px;background:#4a2f34;color:#fff;font-weight:600}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--mut)}
 </style>
-<main class="w" id="m"></main>
+<main class="w" id="m"></main><div id="ts" role="status" hidden></div>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023), viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
 <script src="lythuyet.js?v=3"></script><script src="bosung.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=7"></script>
@@ -109,8 +113,8 @@ function lesson(l){const i=all.findIndex(x=>x.id==l.id),p=all[i-1],n=all[i+1];op
  <section class="trap"><h3>Bẫy và lưu ý</h3>${li(l.b)}</section>${l.d?`<section><h3>Chỗ các nguồn khác nhau</h3>${li(l.d)}</section>`:''}${l.x.length?`<section><h3>Xử trí</h3>${act(l.x)}</section>`:''}
  <section>${l.u?`<a href="https://litfl.com/${l.u}/">Đọc bài gốc và xem thêm ECG trên LITFL</a>`:''}${l.pg||l.y?`<p class="src">${l.pg?`Nguồn: ${BOOK}, tr. ${l.pg}.`:`Phần bổ sung: ${BOOK}.`} Claude viết lại; dòng ghi "kiến thức chung" không lấy từ sách.</p>`:''}</section>
  <div class="pn">${p?`<a class="b" href="#${p.id}">Bài trước</a>`:''}<button class="b" id="rd"></button>${n?`<a class="b p" href="#${n.id}" id="nx">Bài sau</a>`:''}</div>`;
- const rb=()=>$('rd').textContent=st.read[l.id]?'Bỏ đánh dấu':'Đã đọc';rb();$('rd').onclick=()=>{st.read[l.id]?delete st.read[l.id]:st.read[l.id]=1;save();rb()};
- if(n)$('nx').onclick=()=>{st.read[l.id]=1;save()};
+ const rb=()=>$('rd').textContent=st.read[l.id]?'Bỏ đánh dấu':'Đã đọc';rb();$('rd').onclick=()=>{if(st.read[l.id]){delete st.read[l.id];if(st.log[dk()])st.log[dk()]=tod().filter(x=>x!=l.id);save();tick()}else{st.read[l.id]=1;hit(l.id)}rb()};
+ if(n)$('nx').onclick=()=>{if(!st.read[l.id]){st.read[l.id]=1;hit(l.id)}};
  if(l.calc){const f=()=>{const q=+$('qt').value,r=60/+$('hr').value;$('qo').textContent=q>0&&r>0&&isFinite(r)?`Bazett ${Math.round(q/Math.sqrt(r))} ms · Fridericia ${Math.round(q/Math.cbrt(r))} ms · Framingham ${Math.round(q+154*(1-r))} ms`:'Nhập QT và tần số tim lớn hơn 0.'};$('qt').oninput=$('hr').oninput=f;f()}}
 const ok=i=>st.ans[i]===0;
 function cases(){const done=Object.keys(st.ans).length,right=CASES.filter((_,i)=>ok(i)).length,fs={all:()=>1,new:i=>!(i in st.ans),bad:i=>i in st.ans&&!ok(i)};
@@ -136,8 +140,8 @@ function mo(i){const c=CASES[i],a=st.ans[i],N=c.p.length,r=a!==undefined?N:(mr[i
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${r?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
  const re=()=>{const y=scrollY;mo(i);scrollTo(0,y)};
  if($('mo'))$('mo').onclick=()=>{mr[i]=r+1;re()};
- m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=mp[i]=P.slice();x[r]=+b.dataset.o;mr[i]=r+1;if(r+1==N){st.ans[i]=x.every((y,k)=>y===c.p[k].r)?0:1;save()}re()});
- m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.g;save();re()});
+ m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=mp[i]=P.slice();x[r]=+b.dataset.o;mr[i]=r+1;if(r+1==N){st.ans[i]=x.every((y,k)=>y===c.p[k].r)?0:1;hit('c'+i)}re()});
+ m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.g;hit('c'+i);re()});
  if($('ag'))$('ag').onclick=()=>{delete st.ans[i];delete mp[i];mr[i]=0;save();mo(i);scrollTo(0,0)}}
 function kase(i){if(CASES[i].open)return mo(i);const c=CASES[i],a=st.ans[i],D=a!==undefined;
  m.innerHTML=`<a class="back" href="#bai-tap">‹ Danh sách ca</a><h2 class="t">CA ${i+1}</h2><p class="lead" style="margin:10px 0 16px">${c.v}</p>
@@ -149,20 +153,51 @@ function kase(i){if(CASES[i].open)return mo(i);const c=CASES[i],a=st.ans[i],D=a!
  ${c.m?`<section><h3>Câu hỏi tiếp theo của LITFL</h3><p class="hint">Tự trả lời rồi chạm vào câu hỏi để xem đáp án.</p>${c.m.map(t=>`<details class="mq"><summary>${t[0]}</summary><p><b>Đáp án: ${t[1]}</b></p><p>Các lựa chọn sai: ${t[2]}.</p><p>LITFL giải thích: ${t[3]}</p></details>`).join('')}</section>`:''}
  <section><a href="#${c.les}">Ôn lại: ${all.find(l=>l.id==c.les).t}</a>${c.real?'<p class="hint">Chi tiết lâm sàng của ca này lấy từ mô tả gốc của tác giả ECG.</p>':''}</section></div>`:''}
  <div class="pn">${i?`<a class="b" href="#ca-${i}">Ca trước</a>`:''}${D?'<button class="b" id="ag">Làm lại</button>':''}${i<CASES.length-1?`<a class="b ${D?'p':''}" href="#ca-${i+2}">Ca sau</a>`:'<a class="b p" href="#bai-tap">Xem kết quả</a>'}</div>`;
- m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;save();const y=scrollY;kase(i);scrollTo(0,y);$('kq').focus({preventScroll:true})});
+ m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;hit('c'+i);const y=scrollY;kase(i);scrollTo(0,y);$('kq').focus({preventScroll:true})});
  if($('ag'))$('ag').onclick=()=>{delete st.ans[i];save();kase(i);scrollTo(0,0)}}
 function nho(){let hid=0;m.innerHTML=`<a class="back" href="#ly-thuyet">‹ Lý thuyết</a><h2 class="t">Cần nhớ (20/80)</h2><p class="lead">Thuộc bảng này là đọc được phần lớn ECG thường gặp.</p><div class="f"><button id="hd" aria-pressed="false">Che đáp án để tự kiểm tra</button></div>${CN.map(([t,r])=>`<section><h3>${t}</h3><dl class="cn">${r.map(([a,b])=>`<div><dt>${a}</dt><dd tabindex="-1"><span>${b}</span></dd></div>`).join('')}</dl></section>`).join('')}<p class="src" style="margin-top:20px">Tổng hợp từ các bài trong app (LITFL, AHA 2025, ACC/AHA 2025, ERC 2025) và ${BOOK}, tr. 6–12, 17–20, 26, 164–165. Chọn mục nào là "20%" do Claude quyết định. Ngưỡng QTc và trục khác nhau giữa các nguồn: xem bài tương ứng.</p>`;
  const g=m.querySelectorAll('.cn dd');$('hd').onclick=()=>{hid=!hid;$('hd').setAttribute('aria-pressed',!!hid);$('hd').textContent=hid?'Hiện tất cả':'Che đáp án để tự kiểm tra';g.forEach(d=>{d.classList.toggle('h',!!hid);hid?(d.setAttribute('role','button'),d.tabIndex=0,d.setAttribute('aria-label','Chạm để xem')):(d.removeAttribute('role'),d.tabIndex=-1,d.removeAttribute('aria-label'))})};
  g.forEach(d=>{d.onclick=()=>{d.classList.remove('h');d.removeAttribute('aria-label')};d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();d.onclick()}}})}
+/* ---- mục tiêu: st.log = {ngày: ['c12' (ca), 'cb-p' (bài)]}, st.got = {mốc: ngày đạt} ---- */
+const GO=[3,5,10],dk=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dv=s=>new Date(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8),12),vn=s=>s.split('-').reverse().join('/');
+st.goal=GO.includes(st.goal)?st.goal:5;st.log=st.log||{};
+const tod=()=>st.log[dk()]||[];
+/* chuỗi: số ngày có học, cho phép nghỉ 1 ngày ở giữa */
+const run=()=>{const L=Object.keys(st.log).filter(k=>st.log[k].length).sort();let n=0,best=0,pr;for(const k of L){n=pr&&Math.round((dv(k)-dv(pr))/864e5)<=2?n+1:1;best=Math.max(best,n);pr=k}return{now:pr&&Math.round((dv(dk())-dv(pr))/864e5)<=2?n:0,best,last:pr}};
+const chs=CHAPTERS.map(c=>{const s=new Set(c.l.map(l=>l.id)),I=CASES.map((x,i)=>s.has(x.les)?i:-1).filter(i=>i>=0);return{t:c.t,l:c.l,I,need:Math.ceil(I.length*.8)}});
+const nR=()=>all.filter(l=>st.read[l.id]).length,nD=()=>Object.keys(st.ans).length,nO=()=>CASES.filter((_,i)=>ok(i)).length;
+const MS=[['ca',[10,25,50,100,CASES.length],n=>`Làm ${n} ca`,nD],['dung',[10,30,60,100,140],n=>`Đọc đúng ${n} ca`,nO],['bai',[10,25,50,all.length],n=>`Đọc ${n} bài lý thuyết`,nR],['chuoi',[3,7,14,30],n=>`Chuỗi ${n} ngày học`,()=>run().best]];
+const cv=c=>c.l.filter(l=>st.read[l.id]).length+Math.min(c.need,c.I.filter(ok).length),cn=c=>c.l.length+c.need;
+const mil=()=>[...MS.flatMap(([k,N,t,f])=>{const v=f();return N.map(n=>({id:k+n,k,t:t(n),v,n}))}),...chs.map((c,i)=>({id:'chuong'+i,k:'chuong',t:`Nắm chương ${c.t}`,v:cv(c),n:cn(c)}))];
+let tt;const toast=s=>{const e=$('ts');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4500)};
+const tick=()=>{$('t3').textContent=`Mục tiêu ${tod().length}/${st.goal}`};
+const chk=quiet=>{const a=mil().filter(x=>x.v>=x.n&&!st.got[x.id]);a.forEach(x=>st.got[x.id]=quiet?1:dk());if(a.length)save();tick();return a};
+st.got=st.got||{};chk(1);
+const hit=k=>{const L=st.log[dk()]=tod(),nw=!L.includes(k);if(nw)L.push(k);save();const a=chk(),g=nw&&L.length==st.goal?`Đủ mục tiêu hôm nay: ${L.length}/${st.goal}.`:'';if(g||a.length)toast([g,a.length?`Mốc mới: ${a.map(x=>x.t).join(', ')}.`:''].filter(Boolean).join(' '))};
+const beats=(d,g)=>{const n=Math.max(g,d),b=i=>{const x=i*60;return `M${x} 40h10q4 -7 8 0h6l3 4l5 -32l5 38l3 -10h5q7 -13 14 0h1`},f=i=>`M${i*60} 40h60`,p=(q,c,w)=>q?`<path d="${q}" stroke="var(--${c})"${w}/>`:'';
+ return `<svg viewBox="0 0 ${n*60} 60" role="img" aria-label="Đã xong ${d} trên ${g}">${p(Array.from({length:n-d},(_,i)=>f(d+i)).join(''),'mut',' stroke-dasharray="1 7"')}${p(Array.from({length:d},(_,i)=>b(i)).join(''),'red','')}</svg>`};
+const bar=(t,v,n,y,s='')=>`<div class="ms${y?' y':''}"><p>${t}<span>${y?'Đã đạt':s?Math.floor(v/n*100)+'%':`${v}/${n}`}</span></p><i style="--p:${Math.min(100,v/n*100)}%"></i>${s?`<small>${s}</small>`:''}</div>`;
+function goals(){const d=tod().length,g=st.goal,r=run(),bad=CASES.map((_,i)=>i).filter(i=>i in st.ans&&!ok(i)),nx=CASES.findIndex((_,i)=>!(i in st.ans)),left=CASES.length-nD()+all.length-nR(),e=new Date();e.setDate(e.getDate()+Math.max(0,Math.ceil((left-Math.max(0,g-d))/g)));
+ const M=mil(),nxt=MS.map(([k])=>M.find(x=>x.k==k&&!st.got[x.id])).filter(Boolean),got=M.filter(x=>st.got[x.id]);
+ const wk=Array.from({length:7},(_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const n=(st.log[dk(x)]||[]).length;return `<div class="${n?'y ':''}${i==6?'td':''}">${i==6?'Nay':['CN','T2','T3','T4','T5','T6','T7'][x.getDay()]}<b>${n}</b></div>`}).join('');
+ m.innerHTML=`<div class="day"><h2>${d>=g?`Xong mục tiêu hôm nay`:d?`Còn ${g-d} nữa là đủ`:`Hôm nay: ${g} ca hoặc bài`}</h2><p>${d}/${g} ca hoặc bài. ${r.now?`Chuỗi ${r.now} ngày${r.best>r.now?`, dài nhất ${r.best}`:''}.`:'Làm 1 ca để bắt đầu chuỗi ngày học.'}${r.now&&!d&&r.last!=dk()&&Math.round((dv(dk())-dv(r.last))/864e5)==2?' Hôm nay cần học ít nhất 1 để giữ chuỗi.':''}</p>${beats(d,g)}<div class="wk">${wk}</div></div>
+ <div class="pn" style="margin-top:18px">${nx>=0?`<a class="b p" href="#ca-${nx+1}">Làm CA ${nx+1}</a>`:''}${bad.length?`<a class="b" href="#bai-tap" id="ob">Ôn ${bad.length} ca sai</a>`:''}</div>
+ <section><h3>Mục tiêu mỗi ngày</h3><div class="f" style="margin:0 0 8px">${GO.map((n,i)=>`<button data-go="${n}" aria-pressed="${n==g}">${n} (${['nhẹ','vừa','nặng'][i]})</button>`).join('')}</div><p class="hint">${left?`Giữ nhịp này thì xong toàn bộ app vào khoảng ${vn(dk(e))}. `:'Bạn đã đi hết app. '}Ca làm sai vẫn được tính, làm lại ca cũ cũng được tính. Nghỉ 1 ngày (trực, bận) không mất chuỗi, nghỉ 2 ngày liền thì chuỗi về 0.</p></section>
+ ${nxt.length?`<section><h3>Mốc tiếp theo</h3>${nxt.map(x=>bar(x.t,x.k=='chuoi'?r.now:x.v,x.n)).join('')}</section>`:''}
+ <section><h3>Nắm từng chương</h3><p class="hint" style="margin-bottom:8px">Đạt khi đọc hết bài và làm đúng ít nhất 80% số ca của chương.</p>${chs.map((c,i)=>bar(`${i+1}. ${c.t}`,cv(c),cn(c),st.got['chuong'+i],`Đọc ${c.l.filter(l=>st.read[l.id]).length}/${c.l.length} bài, đúng ${c.I.filter(ok).length}/${c.I.length} ca`)).join('')}</section>
+ ${got.length?`<section><details class="mq"><summary>Đã đạt ${got.length}/${M.length} mốc</summary>${got.map(x=>`<p>${x.t}${st.got[x.id]===1?'':`, ${vn(st.got[x.id])}`}</p>`).join('')}</details></section>`:''}`;
+ m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{st.goal=+b.dataset.go;save();tick();const y=scrollY;goals();scrollTo(0,y);m.querySelector(`[data-go="${st.goal}"]`).focus({preventScroll:true})});
+ if($('ob'))$('ob').onclick=()=>{filt='bad'}}
 function srcs(){m.innerHTML=`<a class="back" href="#ly-thuyet">‹ Lý thuyết</a><h2 class="t">Nguồn ảnh ECG</h2><p class="en">Ảnh đã được cắt và cân sáng. Danh sách này không ghi chẩn đoán, nhưng trang gốc có thể tiết lộ đáp án.</p>${Object.entries(CREDITS).map(([k,c])=>`<p style="padding:8px 0;border-top:1px solid var(--line)">${k}: ${c[0]}. <a href="${c[2]}">${c[1]}</a></p>`).join('')}`}
 function go(){const h=location.hash.slice(1),l=all.find(x=>x.id==h),c=/^ca-(\d+)$/.exec(h),b=h=='bai-tap'||(c&&CASES[c[1]-1]);
- if(l)lesson(l);else if(c&&CASES[c[1]-1])kase(c[1]-1);else if(h=='bai-tap')cases();else if(h=='nguon-anh')srcs();else if(h=='can-nho')nho();else list();
- $('hero').hidden=!!(l||c||h=='nguon-anh'||h=='can-nho');$('t1').toggleAttribute('aria-current',!b);$('t2').toggleAttribute('aria-current',!!b);if(h)scrollTo(0,0)}
+ if(l)lesson(l);else if(c&&CASES[c[1]-1])kase(c[1]-1);else if(h=='bai-tap')cases();else if(h=='nguon-anh')srcs();else if(h=='can-nho')nho();else if(h=='muc-tieu')goals();else list();tick();
+ $('hero').hidden=!!(l||c||h=='nguon-anh'||h=='can-nho'||h=='muc-tieu');$('t1').toggleAttribute('aria-current',!b&&h!='muc-tieu');$('t3').toggleAttribute('aria-current',h=='muc-tieu');$('t2').toggleAttribute('aria-current',!!b);if(h)scrollTo(0,0)}
 addEventListener('hashchange',go);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(location.hash=='#muc-tieu')goals()}});
 /* ---- sao lưu ---- */
 $('sv').onclick=()=>{const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ecg-thuc-hanh',...st})],{type:'application/json'}));a.download=`ecg-sao-luu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('ld').onclick=()=>$('fl').click();
-$('fl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!='ecg-thuc-hanh')throw 0;const read={},ans={};for(const l of all)if(o.read?.[l.id])read[l.id]=1;CASES.forEach((_,i)=>{const a=o.ans?.[i];if([0,1,2,3].includes(a)&&(o.v||i<34||i>43)&&(o.v>2||i!=33))ans[i]=a});st={read,ans,v:3};save();go();$('bm').textContent='Đã khôi phục tiến độ.'}catch{$('bm').textContent='File này không phải file sao lưu của app ECG.'}};
+$('fl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!='ecg-thuc-hanh')throw 0;const read={},ans={};for(const l of all)if(o.read?.[l.id])read[l.id]=1;CASES.forEach((_,i)=>{const a=o.ans?.[i];if([0,1,2,3].includes(a)&&(o.v||i<34||i>43)&&(o.v>2||i!=33))ans[i]=a});const D=/^\d{4}-\d\d-\d\d$/,ks=new Set([...all.map(l=>l.id),...CASES.map((_,i)=>'c'+i)]),log={},got={};for(const k in o.log||{})if(D.test(k)&&Array.isArray(o.log[k]))log[k]=[...new Set(o.log[k])].filter(x=>ks.has(x));for(const x of mil()){const y=o.got?.[x.id];if(y===1||D.test(y))got[x.id]=y}st={read,ans,v:3,goal:GO.includes(o.goal)?o.goal:st.goal,log,got};chk(1);save();go();$('bm').textContent='Đã khôi phục tiến độ.'}catch{$('bm').textContent='File này không phải file sao lưu của app ECG.'}};
 /* ---- phóng to ---- */
 const v=$('vw'),vb=v.querySelector('div'),vi=v.querySelector('img');let z=1,from;
 const fit=(nz,mid=1)=>{const o=z,cx=(vb.scrollLeft+vb.clientWidth/2)/o,cy=(vb.scrollTop+vb.clientHeight/2)/o;z=Math.min(6,Math.max(1,nz));vi.style.width=vb.clientWidth*z+'px';if(mid){vb.scrollLeft=cx*z-vb.clientWidth/2;vb.scrollTop=cy*z-vb.clientHeight/2}};
