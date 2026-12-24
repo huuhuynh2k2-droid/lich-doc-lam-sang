@@ -531,5 +531,7 @@ const CREDITS = {
  "t138": ["LITFL, ECG Case 138", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-138/"],
  "t138b": ["LITFL, ECG Case 138", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-138/"],
  "t139": ["LITFL, ECG Case 139", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-139/"],
- "t139b": ["LITFL, ECG Case 139", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-139/"]
+ "t139b": ["LITFL, ECG Case 139", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-139/"],
+tpac1:["LITFL, Premature Atrial Complex (Ed Burns, Robert Buttner)","CC BY-NC-SA 4.0","https://litfl.com/premature-atrial-complex-pac/"],
+tpac2:["LITFL, Premature Atrial Complex (Ed Burns, Robert Buttner)","CC BY-NC-SA 4.0","https://litfl.com/premature-atrial-complex-pac/"]
 };

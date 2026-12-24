@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main><div id="ts" role="status" hidden></div>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023) và Sổ tay ECG tập 1 (BS Đinh Tấn Quỳnh, 4/2026); phần Chuyên sâu tham khảo Baltazar, Basic and Bedside Electrocardiography (2009). Tất cả viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=1"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=7"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=1"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=8"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -90,6 +90,7 @@ flutter:{fn:t=>{const x=(t%200)/200,f=x<.7?-1.9*x/.7:-1.9+1.9*(x-.7)/.3;return f
 mob1:{p:[80,880,1680,2480],q:[[285],[1145],[2000]],end:3150,ex:[]},mob2:{p:[80,780,1480,2180],q:[[280],[980],[2380]],end:2900},chb:{p:[60,660,1260,1860,2460],q:[[430],[1580],[2730]],end:3150,w:1},
 mat:{ps:[[80,1.5,18],[640,-1.4,18],[1010,3,14],[1700,1.6,30],[2110,-1.5,16]],q:[[250],[770],[1185],[1840],[2240]],end:2650},
 pvc:{p:[80,880,2480],q:[[230],[1030],[2630]],v:[1620],end:3100},altern:{p:[60,520,980,1440,1900],q:[[190,5],[650,2.2],[1110,5],[1570,2.2],[2030,5]],end:2350,sm:1},
+pacl:{ps:[[80,1.6,20],[880,1.6,20],[1262,2.6,15],[2240,1.6,20]],q:[[230],[1030],[2390]],v:[1455],end:2850},
 afwpw:{v2:[[120,9,30],[370,8,44],[590,9,26],[880,7,40],[1110,9,34],[1340,8.5,24],[1690,8,42],[1930,9,30]],end:2150}};
 const fig=(n,cap)=>{const w=W[n],end=w.end||2400;let f;
  if(w.fn)f=w.fn;else if(w.rr)f=t=>{const x=t%w.rr;return w.f.reduce((s,g)=>s+g(x),0)};
