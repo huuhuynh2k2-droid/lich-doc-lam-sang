@@ -792,6 +792,14 @@ const VD={
   [
    "tl-vax",
    "Khí phế thũng: trục thẳng đứng +90° (DI gần như phẳng), P cao nhọn ở DII, DIII, aVF"
+  ],
+  [
+   "t021",
+   "Bệnh nhân 75 tuổi, COPD. V1–V3 không có R (dạng QS), chuyển tiếp ở V5. Đi kèm P cao nhọn ở DII, P âm ở aVL, điện thế thấp ở DI, aVL, V5–V6"
+  ],
+  [
+   "copd2",
+   "Bệnh nhân COPD khác. R ở V1–V3 gần như mất, S còn sâu tới V5. Đi kèm DI gần như phẳng, P nhọn ở DII, DIII, aVF"
   ]
  ],
  "dg-tang-kali": [

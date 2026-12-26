@@ -1,5 +1,6 @@
 // Nguồn từng ảnh: [tác giả, giấy phép, trang gốc]
 const CREDITS = {
+ "copd2": ["Gupta P và cs. World J Cardiol 2021;13:533, Hình 6 (phỏng theo Burns, LITFL)", "CC BY-NC 4.0", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8554360/"],
  "c46": ["LITFL, ECG Case 140 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-140/"],
  "c46b": ["LITFL, ECG Case 140 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-140/"],
  "c45": ["LITFL, ECG Case 141 (David Yu), ECG tạo bằng Squiggler", "CC BY-NC-SA 4.0", "https://litfl.com/ecg-case-141/"],
