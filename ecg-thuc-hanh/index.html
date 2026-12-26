@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>ECG thực hành</title>
-<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 87 bài theo 8 chương, bảng con số cần nhớ và 174 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
+<meta name="claude:search" content="Ứng dụng học điện tâm đồ bằng tiếng Việt gồm hai phần: lý thuyết 103 bài theo 9 chương, bảng con số cần nhớ và 174 ca lâm sàng có ECG kèm đáp án. Người học chọn đáp án, xem cách đọc ECG, phóng to ảnh, tính QTc và theo dõi tiến độ. ECG learning app, EKG quiz, atlas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4162f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="ECG">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
 main{padding-block:20px 64px;min-height:70vh}
 </style>
-<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">87 bài lý thuyết, 39 bài chuyên sâu và 174 ca lâm sàng có ECG kèm đáp án.</p></div>
+<header id="hero"><div class="w"><h1>ECG thực hành</h1><p id="sum">103 bài lý thuyết, 39 bài chuyên sâu và 174 ca lâm sàng có ECG kèm đáp án.</p></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="hp"/></svg></header>
 <nav><div class="w"><a href="#ly-thuyet" id="t1">Lý thuyết</a><a href="#chuyen-sau" id="t4">Chuyên sâu</a><a href="#bai-tap" id="t2">Bài tập</a><a href="#muc-tieu" id="t3">Mục tiêu</a></div></nav>
 <style>
@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color
 <main class="w" id="m"></main><div id="ts" role="status" hidden></div>
 <footer><div class="w"><p style="margin-bottom:12px">Tiến độ lưu trong trình duyệt của máy này.</p><div class="f"><button id="sv">Tải file sao lưu</button><button id="ld">Khôi phục từ file</button><input id="fl" type="file" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden></div><p id="bm" role="status"></p><p>Lý thuyết biên soạn lại từ <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a> (CC BY-NC-SA 4.0), bổ sung theo Sổ tay điện tâm đồ (Bộ môn Nội Tổng quát, ĐH Y Dược TP.HCM, 2023) và Sổ tay ECG tập 1 (BS Đinh Tấn Quỳnh, 4/2026); phần Chuyên sâu tham khảo Baltazar, Basic and Bedside Electrocardiography (2009). Tất cả viết lại, không dùng hình của sách; ứng dụng dùng cùng giấy phép, không thương mại. Ảnh ECG giữ giấy phép riêng: <a href="#nguon-anh">nguồn ảnh</a>. Tài liệu học tập, không thay thế phác đồ và quyết định lâm sàng.</p></div></footer>
 <div id="vw" role="dialog" aria-label="Phóng to ECG" hidden><div><img alt="ECG phóng to"></div><p><button id="zo">Nhỏ</button><button id="zi">To</button><button id="zx">Đóng</button></p></div>
-<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=2"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=9"></script><script src="minhhoa.js?v=3"></script>
+<script src="lythuyet.js?v=3"></script><script src="bosung.js?v=2"></script><script src="loannhip.js?v=2"></script><script src="chuyensau.js?v=2"></script><script src="litfl100.js?v=2"></script><script src="litfl021.js?v=1"></script><script src="baitap.js?v=8"></script><script src="nguonanh.js?v=9"></script><script src="minhhoa.js?v=3"></script><script src="copd.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),all=CHAPTERS.flatMap((c,n)=>c.l.map(l=>({...l,ch:n})));
@@ -123,11 +123,12 @@ function lesson(l){const v=l.vd||[],top=l.i||l.g?0:1,i=all.findIndex(x=>x.id==l.
  ${l.k.length?`<section><h3>${l.h?'Cần nắm về nhịp và hình dạng P':l.id.startsWith('cb-')?'Cần nắm':l.id.endsWith('-tiep-can')||l.id.endsWith('-xu-tri')||l.id=='nc-nhoi-mau'?'Các bước và điểm chính':'Nhận diện trên ECG'}</h3>${li(l.k.map(K))}</section>`:''}
  ${v.length>top?`<section><h3>${/^nh|^nc|^qr|^bn|^tm|^kh|^dg/.test(l.id)?'Ví dụ ECG thật':'Hình minh họa'}</h3>${v.slice(top).map(x=>pic(x[0],x[1]+'.',1)).join('')}</section>`:''}
  ${l.tb?l.tb.map(([t,r])=>`<section><h3>${t}</h3><dl class="cn">${r.map(([a,b,k])=>`<div><dt>${a}</dt><dd>${k?`<a href="#${k}">${b}</a>`:b}</dd></div>`).join('')}</dl></section>`).join(''):''}
+ ${l.lk?`<section><h3>${l.lk[0]}</h3><ul>${l.lk[1].map(([u,t,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a>: ${d}</li>`).join('')}</ul></section>`:''}
  ${l.y?`<section><h3>Bổ sung từ Sổ tay điện tâm đồ</h3>${li(l.y.map(([t,p])=>`${t}<span class="src">Tr. ${p}</span>`))}</section>`:''}
  ${l.calc?`<section class="trap"><h3>Tính QTc</h3><div class="calc"><label>QT (ms)<input id="qt" type="number" inputmode="numeric" value="400"></label><label>Tần số tim (/phút)<input id="hr" type="number" inputmode="numeric" value="75"></label><p id="qo" aria-live="polite"></p></div></section>`:''}
  <section class="trap"><h3>${l.r?'Phân biệt và bẫy':'Bẫy và lưu ý'}</h3>${li(l.b.map(K))}</section>${l.d?`<section><h3>Chỗ các nguồn khác nhau</h3>${li(l.d.map(K))}</section>`:''}${l.x.length?`<section><h3>Xử trí</h3>${act(l.x)}</section>`:''}
  ${(z=>z.length?`<section><h3>Hiểu sâu cơ chế</h3>${z.map(row).join('')}</section>`:'')(sa.filter(x=>x.n.includes(l.id)))}
- <section>${l.u?`<a href="https://litfl.com/${l.u}/">Đọc bài gốc và xem thêm ECG trên LITFL</a>`:''}${l.pg||l.y?`<p class="src">${l.pg?`Nguồn: ${BOOK}, tr. ${l.pg}.`:`Phần bổ sung: ${BOOK}.`} Claude viết lại; dòng ghi "kiến thức chung" không lấy từ sách.</p>`:''}${l.r?`<p class="src">${l.pq?`Bài này dựa chủ yếu vào BS Đinh Tấn Quỳnh, Sổ tay ECG tập 1 (4/2026), tr. ${l.pq}. `:''}YDS: Sổ tay điện tâm đồ, ĐH Y Dược TP.HCM, 2023. BS Quỳnh: Sổ tay ECG tập 1, 4/2026 (số trang theo file PDF). Ý không ghi nguồn: LITFL hoặc kiến thức chung. Claude viết lại, không trích nguyên văn.</p>`:''}</section>
+ ${l.ng?`<p class="src" style="margin-top:20px">Nguồn: ${l.ng.map(([u,t])=>`<a href="${u}">${t}</a>`).join('; ')}. Claude viết lại; ý ghi "kiến thức chung" chưa đối chiếu nguồn.</p>`:''}<section>${l.u?`<a href="https://litfl.com/${l.u}/">Đọc bài gốc và xem thêm ECG trên LITFL</a>`:''}${l.pg||l.y?`<p class="src">${l.pg?`Nguồn: ${BOOK}, tr. ${l.pg}.`:`Phần bổ sung: ${BOOK}.`} Claude viết lại; dòng ghi "kiến thức chung" không lấy từ sách.</p>`:''}${l.r?`<p class="src">${l.pq?`Bài này dựa chủ yếu vào BS Đinh Tấn Quỳnh, Sổ tay ECG tập 1 (4/2026), tr. ${l.pq}. `:''}YDS: Sổ tay điện tâm đồ, ĐH Y Dược TP.HCM, 2023. BS Quỳnh: Sổ tay ECG tập 1, 4/2026 (số trang theo file PDF). Ý không ghi nguồn: LITFL hoặc kiến thức chung. Claude viết lại, không trích nguyên văn.</p>`:''}</section>
  <div class="pn">${p?`<a class="b" href="#${p.id}">Bài trước</a>`:''}<button class="b" id="rd"></button>${n?`<a class="b p" href="#${n.id}" id="nx">Bài sau</a>`:''}</div>`;
  rdb(l,n);
  if(l.calc){const f=()=>{const q=+$('qt').value,r=60/+$('hr').value;$('qo').textContent=q>0&&r>0&&isFinite(r)?`Bazett ${Math.round(q/Math.sqrt(r))} ms · Fridericia ${Math.round(q/Math.cbrt(r))} ms · Framingham ${Math.round(q+154*(1-r))} ms`:'Nhập QT và tần số tim lớn hơn 0.'};$('qt').oninput=$('hr').oninput=f;f()}}
