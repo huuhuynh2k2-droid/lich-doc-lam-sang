@@ -53,3 +53,11 @@ App học ECG: 103 bài lý thuyết (9 chương; LITFL, Sổ tay điện tâm �
 - `ecg-thuc-hanh/img/` và `nguonanh.js`: ảnh ECG, tác giả, giấy phép từng ảnh.
 - Tiến độ lưu ở localStorage của từng máy, có nút sao lưu và khôi phục ở cuối trang.
 - Giấy phép: lý thuyết biên soạn từ LITFL ECG Library, CC BY-NC-SA 4.0, không thương mại. Ảnh giữ giấy phép riêng (CC BY-SA, CC BY-NC-SA hoặc phạm vi công cộng).
+
+## ICU căn bản (thư mục `icu/`)
+
+App tự học ICU, viết lại bằng lời từ Marino's The ICU Book, bản 5 (2025). Không đăng hình, bảng hay nguyên văn của sách. Mở tại `/lich-doc-lam-sang/icu/`.
+
+- `icu/muc-luc.js`: mục lục 30 bài. Bài nào có dữ liệu trong `BAI[id]` thì tự mở, chưa có thì hiện "Chưa soạn".
+- `icu/soc.js`, `may-tho.js`, `khi-mau.js`: mỗi file một bài, 8 mục cố định. `[[số]]` là trang PDF, `[[KT]]` là ý ngoài sách, các mã khác là nguồn trong `SR` ở `index.html`.
+- `icu/hinh.js`: hình tự vẽ. `icu/khimau-tinh.js`: phân tích khí máu.
