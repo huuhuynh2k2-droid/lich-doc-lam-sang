@@ -59,5 +59,5 @@ App học ECG: 103 bài lý thuyết (9 chương; LITFL, Sổ tay điện tâm �
 App tự học ICU, viết lại bằng lời từ Marino's The ICU Book, bản 5 (2025). Không đăng hình, bảng hay nguyên văn của sách. Mở tại `/lich-doc-lam-sang/icu/`.
 
 - `icu/muc-luc.js`: mục lục 30 bài. Bài nào có dữ liệu trong `BAI[id]` thì tự mở, chưa có thì hiện "Chưa soạn".
-- `icu/soc.js`, `may-tho.js`, `khi-mau.js`: mỗi file một bài, 8 mục cố định. `[[số]]` là trang PDF, `[[KT]]` là ý ngoài sách, các mã khác là nguồn trong `SR` ở `index.html`.
+- `icu/<mã bài>.js`: mỗi file một bài, 8 mục cố định. `[[số]]` là trang PDF, `[[KT]]` là ý ngoài sách, các mã khác là nguồn trong `SR` ở `index.html`. Khối `lc` cuối bài ghi phần đã lược và số trang.
 - `icu/hinh.js`: hình tự vẽ. `icu/khimau-tinh.js`: phân tích khí máu.
