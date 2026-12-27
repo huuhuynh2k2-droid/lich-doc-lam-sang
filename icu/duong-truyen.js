@@ -1,0 +1,66 @@
+BAI['duong-truyen']={tr:'14–66',s:'Muốn truyền nhanh thì cần ống ngắn và to, không cần tĩnh mạch to. Đường trung tâm là để dùng thuốc và theo dõi; mỗi ngày phải hỏi lại còn cần không.',
+p:[
+['Khi nào nghĩ tới, và 10 phút đầu',[
+{h:['Tình huống','Đường cần'],t:[['Sốc, chảy máu','**Hai kim ngoại vi 16–18G, ngắn**'],['Ngừng tim, không lấy được ven','**Trong xương** ngay'],['Vận mạch khẩn','Ngoại vi trên khuỷu trước, trung tâm sau'],['Sốc kéo dài, nhiều thuốc, lọc máu, tạo nhịp','Trung tâm'],['Cần đường truyền trên vài ngày, ổn định','Midline (15–20 cm)'],['Vài tuần tới vài tháng','PICC']]},
+'**Trước khi chọc đường trung tâm** [[36]]',
+{o:['Có thật cần không? Nhiều chỉ định cũ nay thay được bằng midline hoặc PICC.','Máy siêu âm, monitor, người phụ.','Rửa tay, mũ, khẩu trang, áo, găng, **khăn phủ kín từ đầu tới chân**.','Sát khuẩn chlorhexidin 2% trong cồn 70%, chà 30 giây, **để khô hẳn** (da ẩm tới 2 phút).']}]],
+['Bản chất',[
+{s:'Vì sao ngắn và to [[15]]'},{g:'Lưu lượng ∝ r⁴ ÷ chiều dài'},{f:'cath'},
+'Bán kính tăng gấp đôi thì lưu lượng tăng **16 lần**. Kim 16G nhanh hơn gấp đôi 18G và gần bốn lần 20G, dù đường kính chênh chưa tới 1 mm. Ống dài thì chậm. Vì vậy catheter trung tâm 3 nòng **không phải** đường hồi sức chảy máu; nếu phải dùng thì cắm vào **nòng xa (16G)**.',
+'Muốn nhanh thêm thì tăng áp lực (bóp túi áp lực), hoặc giảm độ nhớt (pha hồng cầu với NaCl 0,9%).',
+{s:'Trong xương vì sao dùng được khi sốc [[28]]'},
+'Khoang tủy xương cứng, không xẹp khi tụt huyết áp, và thông với tuần hoàn. Nhưng tủy đặc, áp lực cao (khoảng 30 mmHg), nên chỉ chảy bằng 25% ven ngoại vi: phải ép áp lực, và **rất đau** ở người tỉnh.',
+{s:'Siêu âm: tĩnh mạch xẹp, động mạch không [[28]]'},
+'Ấn đầu dò: tĩnh mạch xẹp hẳn, động mạch tròn và đập. Tĩnh mạch ấn không xẹp là có huyết khối. Màu đỏ, xanh trên Doppler chỉ nói **hướng dòng máu** so với đầu dò, không phải động mạch hay tĩnh mạch.',
+{h:['Mặt cắt','Được','Mất'],t:[['Ngắn (ngang)','Thấy cả động mạch bên cạnh; dễ tìm','Chỉ thấy đầu kim là một chấm; **thủng thành sau 40%**'],['Dài (dọc)','Thấy cả thân kim, dây dẫn','Không thấy động mạch; thủng thành sau 18%']]},
+'Cách tốt: tìm và chọc bằng mặt cắt ngắn, rồi **xoay sang mặt cắt dài để chắc dây dẫn nằm trong tĩnh mạch trước khi nong**.',
+{s:'Vì sao khí tự vào tĩnh mạch [[45]]'},
+'Hít vào làm áp lực trong ngực âm. Kim 14G hở, chênh 5 mmHg là hút tới **100 mL khí mỗi giây**. Khoảng 200–300 mL vào nhanh là chết, vì khí khóa đường ra thất phải. Nằm đầu thấp 15° làm tĩnh mạch căng lên, áp lực dương.',
+{s:'Màng sinh học: vì sao kháng sinh không rửa sạch được ống [[59]]'},
+'Vi khuẩn bám nhựa và tiết lớp nhầy bao quanh. Trong đó, kháng sinh phải đậm gấp **100–1.000 lần** mới diệt được. Màng này có thể hình thành ngay sau một ngày. Hệ quả: ống nhiễm thì **rút**, không cố chữa quanh nó.',
+'Tác giả còn đặt giả thuyết: nhiều nhiễm khuẩn catheter đến từ **ruột** chứ không phải da, vì một nửa vi khuẩn là loài ở ruột [[66]] Đây là ý kiến riêng, không phải lý do để bớt vô khuẩn.',
+{bk:['Hình 1.5 (tr. 24): từng bước kỹ thuật dây dẫn Seldinger','Hình 1.6–1.9 (tr. 26–27): siêu âm mặt cắt ngắn và dài','Hình 1.10 (tr. 31): chọc trong xương','Hình 2.1–2.4 (tr. 39–44): giải phẫu ba vị trí','Hình 2.6 (tr. 48): vị trí đầu catheter đúng','Hình 3.1 (tr. 58): đầu catheter tì vào thành và đã thủng']}]],
+['Xử trí theo thứ tự',[
+{s:'A. Chọn vị trí [[37]]'},
+{h:['Vị trí','Ưu','Nhược'],t:[
+['**Cảnh trong phải**','Đường thẳng, siêu âm rõ, ít tràn khí','Chọc động mạch cảnh (1,8% có siêu âm; 9,2% không)'],
+['**Dưới đòn**','Ít nhiễm khuẩn nhất, dễ chịu','Tràn khí màng phổi 1–4%, **không ép được**, hẹp mạch 15–50%: tránh ở người sẽ lọc máu'],
+['**Đùi**','Không tràn khí, ép được, làm khi đang ép tim','Huyết khối nhiều hơn']]},
+{s:'B. Cảnh trong dưới siêu âm [[38]]'},
+{o:['Đầu thấp 15° (bỏ nếu suy tim nặng hoặc tăng áp lực nội sọ). Đầu xoay nhẹ, **không quá 40°**, vì xoay nhiều thì tĩnh mạch nằm đè lên động mạch.','Đầu dò ở đỉnh tam giác hai bó cơ ức đòn chũm. Ấn thử cho xẹp.','Chọc, thấy máu, luồn dây dẫn. **Không bao giờ buông dây dẫn.**','Xác nhận dây trong tĩnh mạch bằng mặt cắt dài, rồi mới nong.','Luồn catheter, hút máu mọi nòng, tráng, khâu, băng trong.']},
+{s:'Không có siêu âm [[39]]'},
+{l:['**Cảnh trong, lối trước:** sờ động mạch, đẩy nhẹ vào trong, chọc ở đỉnh tam giác, 45°, hướng núm vú cùng bên, sâu tối đa 5 cm.','**Dưới đòn:** kim sát mặt dưới xương đòn, hướng hõm ức.','**Đùi:** 1–2 cm **phía trong** động mạch, dưới nếp bẹn, sâu 2–4 cm; chân dạng, đầu cao 15°.']},
+{w:['**Chọc nhầm động mạch cảnh:** nếu mới là kim nhỏ thì rút, ép ít nhất 5 phút. **Nếu đã nong hoặc đã đặt catheter: ĐỂ YÊN, gọi phẫu thuật mạch máu.** Rút ra có thể chết [[40]]']},
+{s:'C. Kiểm tra sau đặt [[46]]'},
+{l:['**Tràn khí:** X-quang nằm bỏ sót tới 50%. Siêu âm thấy màng phổi trượt là tốt hơn.','**Đầu catheter** ngang hoặc ngay trên chỗ chia khí quản (carina).','Đầu ống từ bên trái tì vuông góc vào thành tĩnh mạch chủ trên: **chỉnh lại**, nguy cơ thủng.','Đầu ống vào nhĩ phải: sách cho rằng hiếm khi gây hại, không bắt buộc kéo ra.']},
+{s:'D. Thuyên tắc khí [[46]]'},
+{o:['Khó thở, ho, tụt áp đột ngột khi thao tác catheter. Bịt ngay chỗ hở.','**Nghiêng trái, đầu thấp**, oxy 100%.','Hút khí qua catheter. Ngừng tim thì ép tim, ECMO nếu có.']},
+{s:'E. Trong xương [[29]]'},
+{o:['Xương chày gần: 3 cm dưới bờ dưới xương bánh chè, rồi 2 cm **vào trong**. Hoặc đầu trên xương cánh tay (chảy nhanh hơn).','Kim vuông góc, khoan tới khi hẫng tay. Hút tủy (có thể không ra), bơm 5–10 mL NaCl 0,9%.','Người tỉnh: lidocain 2% **không chất bảo quản** 40 mg trong 2 phút, chờ 1 phút, tráng 10 mL.','Truyền bằng túi áp lực. Rút trong 24 giờ.','Không dùng xương gãy, đã chọc trước, hoặc da nhiễm khuẩn, bỏng.']},
+{s:'F. Chăm sóc [[52]]'},
+{l:['Băng trong: thay mỗi 7 ngày hoặc khi ẩm, bong. Gạc: mỗi 48 giờ.','**Không thay catheter theo lịch.**','Tráng bằng NaCl 0,9%, không cần heparin.','Tắc do máu đông: alteplase 2 mg trong nòng, chờ 30 phút, chưa thông thì chờ thêm 90 phút, lặp một lần. Thông 80–90%. Không thông dây dẫn.','Tay sưng cùng bên PICC: siêu âm. Có huyết khối thì chống đông; **không bắt buộc rút** nếu còn cần và hoạt động tốt.']},
+{s:'G. Nghi nhiễm khuẩn huyết từ catheter [[61]]'},
+{o:['Sốt trên 48 giờ sau đặt, không ổ khác. Đỏ da quanh chân **không** chứng minh nhiễm.','Cấy từ catheter (nên cấy từng nòng) và từ ngoại vi cùng lúc. Catheter mọc sớm hơn **từ 2 giờ** là dương.','Kháng sinh ngay sau cấy nếu nặng: **vancomycin**, thêm thuốc phủ Gram âm khi bệnh nặng hoặc giảm bạch cầu hạt; echinocandin khi nuôi tĩnh mạch, dùng kháng sinh kéo dài, ung thư máu.','**Rút ngay khi:** sốc, mủ chân ống [[KT]], viêm nội tâm mạc, viêm tĩnh mạch mủ, S. aureus, Candida, Pseudomonas, đa kháng, hoặc cấy còn dương sau 96 giờ. Ổn định thì đợi cấy được: chỉ 11% catheter bị rút vì nghi ngờ là nhiễm thật.','Đặt lại ở chỗ mới, không thay qua dây dẫn.','Thời gian: tụ cầu coagulase âm 7 ngày; Gram âm, enterococcus 7–14; **S. aureus ít nhất 14 ngày và phải siêu âm tim**; viêm nội tâm mạc hoặc viêm tĩnh mạch mủ 4–6 tuần.','Còn sốt sau 72 giờ: tìm huyết khối nhiễm khuẩn và viêm nội tâm mạc.']}]],
+['Con số cần thuộc',[{n:1,t:[['Kim hồi sức','16–18G, ngắn, hai đường'],['Đầu thấp','15°'],['Xoay đầu','≤ 40°'],['Đầu catheter','Ngang carina'],['Tràn khí bị phim nằm bỏ sót','Tới 50%'],['Khí gây chết','200–300 mL vào nhanh'],['Trong xương','Tối đa 24 giờ'],['Băng trong','7 ngày; gạc 48 giờ'],['Cấy chênh giờ','≥ 2 giờ'],['Alteplase thông ống','2 mg, chờ 30 rồi 120 phút']]}]],
+['Bẫy hay gặp',[
+{l:['**Đặt catheter 3 nòng để bù máu.**','**Nong khi chưa chắc dây ở tĩnh mạch.** Máu đỏ sậm không loại trừ động mạch khi thiếu oxy, tụt áp.','**Buông tay khỏi dây dẫn.**','**Phim nằm bình thường nên loại tràn khí.**','**Đặt dưới đòn cho người suy thận mạn.**','**Khó thở khi rút catheter cảnh:** khí vào. Rút lúc nằm, thở ra hoặc nín thở, bịt kín [[KT]]','**Coi tụ cầu vàng trong máu là ngoại nhiễm.**','**Để catheter vì tiện.**']}]],
+['Marino so với guideline mới',[
+{w:['**Bốn chỗ sai trong sách:**','**Trong xương "proximal femur"** (chú thích hình 1.10, tr. 31 và tr. 33): sai. Phần chính và hình đều là **xương chày gần** (proximal tibia).','**Bảng 2.2 (tr. 40) đảo hai cột.** Phần chữ cùng trang nói dưới đòn ít nhiễm hơn (0,5% so với 1,4%), khớp với nghiên cứu gốc; bảng lại ghi 0,5% cho cảnh trong. Đọc đúng: **dưới đòn 0,5%, cảnh trong 1,4%, đùi 1,2%** [[KT]]','**"Nhiễm khuẩn ở đùi thấp hơn cảnh trong" (tr. 45)** đúng với số trên, nhưng chênh rất nhỏ; đừng hiểu là đùi tốt hơn.','**MIC vancomycin "2 mg/mL" (bảng 3.6, tr. 63)** phải là 2 **µg**/mL.']},
+{h:['Vấn đề','Sách','Mới hơn'],t:[
+['Đường truyền trong ngừng tim','Trong xương thường được ưa','AHA 2025: thử **tĩnh mạch trước**, trong xương khi không được [[ALS]]'],
+['Tiểu cầu trước khi đặt','Không cần sửa','Truyền khi dưới 10.000, chỗ ép được [[PLT]]'],
+['Đầu ống trong nhĩ phải','Để được','Nhiều nơi vẫn chỉnh, theo quy định khoa [[KT]]']]}]],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 14','Bạn vừa nong và luồn catheter 3 nòng vào cảnh trong phải bệnh nhân sốc nhiễm khuẩn, không có siêu âm. Máu phụt theo nhịp, sẫm màu vì SpO₂ 82%. Nối đo áp lực: 70/40, có sóng động mạch.',[
+['Chuyện gì xảy ra?','**Phân loại: catheter trong động mạch cảnh.** Màu máu không đáng tin khi thiếu oxy và tụt áp.'],
+['Việc không được làm?','Rút catheter và ép. Lỗ đã nong, rút ra có thể tụ máu chèn đường thở, đột quỵ, tử vong.'],
+['Làm gì?','Để yên, không truyền gì qua đó. Gọi phẫu thuật mạch máu hoặc can thiệp. Theo dõi cổ, đường thở, thần kinh. Noradrenalin qua ngoại vi trong lúc chờ.'],
+['Phòng thế nào?','Siêu âm, xác nhận dây dẫn trong tĩnh mạch trước khi nong; nghi ngờ thì đo áp lực qua kim.']]]},
+{q:[
+['Xuất huyết tiêu hóa ồ ạt. Đường truyền nào nhanh nhất?',['Kim ngoại vi 16G dài 3 cm','Nòng 18G của catheter trung tâm 20 cm','PICC hai nòng','Midline'],'Ngắn và to. PICC chảy rất chậm.'],
+['Đang rút catheter cảnh lúc ngồi, bệnh nhân đột ngột khó thở, tụt áp. Làm gì?',['Bịt lỗ, nằm nghiêng trái đầu thấp, oxy 100%','Ngồi thẳng dậy','Truyền heparin','Lợi tiểu'],'Thuyên tắc khí.'],
+['Người chờ tạo cầu nối động tĩnh mạch tay trái, cần đường trung tâm. Tránh?',['Dưới đòn trái','Cảnh trong phải','Đùi phải','Cảnh trong trái'],'Hẹp dưới đòn làm hỏng đường lọc máu cùng bên.'],
+['Cấy catheter ra Candida, bệnh nhân ổn định. Xử trí ống?',['Rút','Giữ và khóa kháng sinh','Thay qua dây dẫn','Theo dõi'],'Candida nằm trong nhóm phải rút.'],
+['Tĩnh mạch cảnh ấn đầu dò không xẹp. Nghĩ gì?',['Có huyết khối, chọn chỗ khác','Tĩnh mạch căng tốt, chọc ngay','Đó là bình thường','Máy hỏng'],'Tĩnh mạch lành luôn xẹp khi ấn.']]}]],
+['Tập ở khoa',[{l:['Siêu âm cảnh trong hai bên trên đồng nghiệp: tìm, ấn xẹp, cắt ngắn rồi xoay dài.','Quan sát 3 ca đặt trước khi tự làm có giám sát.','Đọc mọi phim sau đặt: đầu ống ở đâu so với carina.','Đi buồng: đếm số catheter có thể rút hôm nay.']},
+{lc:[144,['Quy đổi cỡ Gauge và French, vật liệu ống (tr. 15–16)','Nguyên lý vật lý siêu âm, loại bơm truyền (tr. 17, 25)','Lối sau vào tĩnh mạch cảnh, lối trên đòn (tr. 40–41): lối ít dùng','Thông ống tắc do thuốc kết tủa, lipid (bảng 3.3, tr. 55)','Cấy định lượng so sánh khuẩn lạc (tr. 62): nhiều phòng xét nghiệm không làm','Khóa kháng sinh trong nòng (tr. 64): chỉ khi buộc phải giữ ống','Kiểm tra vị trí ống bằng siêu âm bơm bọt khí (tr. 49)']]}]]]};
