@@ -1,0 +1,61 @@
+BAI['tro-tim']={tr:'287–292',s:'Thuốc co mạch cứu áp lực, thuốc trợ tim cứu dòng chảy. Trợ tim chỉ mua thời gian, không chữa được tim.',
+toc:['Khi nào cần','Dobutamin','Milrinon','Levosimendan','So sánh, chọn','Bẫy','Con số','Ca, câu hỏi'],
+p:[
+['Khi nào cần trợ tim',[
+{o:['Huyết áp đã tạm đạt nhờ noradrenalin, **mà mô vẫn thiếu máu**: da lạnh, tiểu ít, lactat không giảm, ScvO₂ thấp, PCO₂ gap trên 6.','Siêu âm thấy **tim bóp yếu**, thể tích nhát bóp thấp.','**Đã đủ đầy** tim, truyền thêm dịch không còn đáp ứng.']},
+'Thiếu một trong ba điều này thì trợ tim dễ hại hơn lợi.',
+{w:['**Loại trừ trước: tắc đường ra thất trái** (cơ tim phì đại, Takotsubo). Trợ tim là chống chỉ định, vì bóp mạnh làm chỗ tắc hẹp thêm [[291]]']},
+{s:'Cái giá chung [[292]]'},
+'Bóp mạnh hơn, nhanh hơn thì cơ tim tốn thêm oxy. Ở người nhồi máu, đó là vay nợ. Vì vậy dùng liều thấp nhất đủ tưới máu, thời gian ngắn nhất, và gọi hỗ trợ cơ học sớm nếu không khá nhanh.',
+{xt:['tim',['C. Sốc tim','E. Hỗ trợ cơ học'],'Các bước đầy đủ của sốc tim'],d:1}]],
+['Dobutamin',[
+'**Một câu:** β₁ là chính, giãn mạch nhẹ, tắt nhanh. Dùng nhiều nhất trong sốc tim [[291]]',
+{s:'Dược lực'},
+{l:['**β₁:** tăng nhát bóp và nhịp tim.','**β₂:** giãn mạch nhẹ. Thường không tụt huyết áp, vì cung lượng tăng bù lại [[291]]','Mạch đang giãn sẵn (nhiễm khuẩn) thì phần bù này không đủ, huyết áp có thể tụt. Khi đó phải có noradrenalin chạy cùng [[VAZO]]','Ở liều khoảng 5 µg/kg/phút thường tăng máu tới tạng, nhưng mỗi người một khác [[VAZO]]']},
+{s:'Dược động [[DBLB]]'},
+{t:[['Bắt đầu','1–2 phút'],['Đỉnh','Có thể tới 10 phút'],['Bán thải','2 phút'],['Thải','COMT và liên hợp ở gan, thành chất mất hoạt tính, ra nước tiểu'],['Suy thận','Không cần chỉnh liều [[KT]]']]},
+{s:'Liều [[291]]'},
+'Bắt đầu 3–5 µg/kg/phút, tăng từng nấc 3–5. Thường dùng 3–20. Đợi khoảng 10 phút mới đánh giá một nấc.',
+{s:'Hại, và vì sao'},
+{l:['**Nhịp tăng** 5–15 lần/phút, có khi trên 30. Rung nhĩ có thể nhanh thêm vì dẫn truyền qua nút nhĩ thất tăng [[291]] [[KT]]','**Tăng tiêu thụ oxy cơ tim**, xấu khi đang nhồi máu.','**Lờn thuốc** sau 2–3 ngày, vì thụ thể β giảm số lượng [[KT]]','**Chẹn beta** làm thuốc yếu đi [[KT]]']}]],
+['Milrinon',[
+'**Một câu:** vừa trợ tim vừa giãn mạch, không qua thụ thể β, nhưng kéo dài và tích lũy khi suy thận [[292]]',
+{s:'Dược lực'},
+{l:['**Chặn phosphodiesterase 3:** cAMP không bị phá, canxi vào cơ tim nhiều hơn, bóp mạnh.','**Giãn động mạch, tĩnh mạch và mạch phổi:** giảm tải cho cả hai thất. Hợp với suy thất phải do áp phổi cao, miễn là huyết áp chịu được [[VAZO]] [[KT]]','Sức bóp ngang dobutamin, **ít nhanh nhịp hơn**, **tụt huyết áp nhiều hơn**.']},
+{s:'Dược động'},
+{t:[['Bắt đầu','5–15 phút sau liều nạp [[MILB]]'],['Bán thải','2,3–2,5 giờ khi thận tốt [[MILB]] [[292]]'],['Ổn định','6–12 giờ nếu không có liều nạp [[MICA]]'],['Gắn protein','Khoảng 70%'],['Thải','Thận, 83% còn nguyên. Suy thận thì tích lũy [[MICA]]']]},
+{s:'Liều [[291]]'},
+{l:['Nạp 50 µg/kg trong 10 phút, rồi 0,375–0,75 µg/kg/phút. Tổng ngày không quá 1,13 mg/kg.','Nhiều nơi **bỏ liều nạp** ở người huyết áp thấp, chấp nhận tác dụng tới chậm [[KT]]']},
+{h:['Độ thanh thải creatinin','Tốc độ tối đa'],t:[['50 mL/phút','0,43 µg/kg/phút'],['40','0,38'],['30','0,33'],['20','0,28']]},
+{w:['**Tụt huyết áp do milrinon không hết khi tắt bơm.** Sau 2,3 giờ mới giảm được một nửa, suy thận còn lâu hơn. Phải có noradrenalin sẵn.']}]],
+['Levosimendan',[
+'**Một câu:** làm sợi cơ nhạy với canxi, không đòi thêm oxy, truyền 1 ngày mà tác dụng nhiều ngày [[292]]',
+{s:'Dược lực'},
+{l:['Gắn vào troponin C, giữ cầu actin và myosin lâu hơn lúc tâm thu [[KT]] Tâm trương canxi hạ thì thuốc nhả, nên tim vẫn giãn tốt [[VAZO]]','Mở kênh kali ở mạch: giãn mạch vành, mạch ngoại vi.','Không cần thụ thể β, nên hợp với người đang dùng chẹn beta [[KT]]']},
+{s:'Dược động'},
+{t:[['Bán thải thuốc gốc','Khoảng 1 giờ [[VAZO]]'],['Chất chuyển hóa OR-1896','Khoảng 80 giờ. Con số 80 giờ trong sách là của chất này, không phải của thuốc gốc'],['Kéo dài','Truyền 24 giờ, tác dụng khoảng 1 tuần [[VAZO]]']]},
+{s:'Liều [[292]]'},
+'Nạp 12 µg/kg trong 10 phút, rồi 0,1 µg/kg/phút; sau 1 giờ có thể lên 0,2. Truyền tối đa 24 giờ. Huyết áp thấp thì thường bỏ liều nạp [[KT]]',
+{s:'Hại'},
+'Tụt huyết áp, và vì thuốc kéo dài nên không gỡ nhanh được. Còn gây nhịp nhanh, hạ kali [[KT]] Hoa Kỳ chưa duyệt; khoảng 60 nước khác đã dùng [[292]]',
+'**SSC 2021 gợi ý không dùng levosimendan trong sốc nhiễm khuẩn** [[KT]]']],
+['So sánh và cách chọn',[
+{h:['','Dobutamin','Milrinon','Levosimendan'],t:[['Cơ chế','β₁','Chặn PDE3','Nhạy canxi'],['Nhịp tim','Tăng rõ','Tăng ít','Tăng ít'],['Huyết áp','Ít đổi','Hay tụt','Hay tụt'],['Oxy cơ tim','Tăng','Tăng ít','Không tăng'],['Tắt sau','Vài phút','Nhiều giờ','Nhiều ngày'],['Suy thận','Không đổi','Giảm liều','Thận trọng']]},
+{o:['**Mới vào, chưa rõ, huyết áp thấp:** dobutamin, vì sai thì tắt được.','**Huyết áp ổn, đang dùng chẹn beta hoặc áp phổi cao:** nghĩ tới milrinon, sau khi xem creatinin.','**Sốc nhiễm khuẩn có tim yếu:** noradrenalin thêm dobutamin, hoặc adrenalin một mình. SSC 2026 gợi ý, bằng chứng rất thấp [[SSCU]]','**Không khá sau vài giờ:** gọi hỗ trợ cơ học, đừng chồng thêm thuốc.']},
+'Milrinon so với dobutamin: các nghiên cứu so sánh cho kết cục tương tự nhau [[VAZO]]']],
+['Bẫy hay gặp',[
+{l:['**Trợ tim khi tim đang rỗng:** nhịp nhanh vọt, huyết áp tụt. Cho đầy trước.','**Đuổi theo ScvO₂ trong nhiễm khuẩn** bằng dobutamin dù tim bóp tốt.','**Quên thận khi dùng milrinon.** Creatinin tăng dần thì thuốc dồn dần.','**Tăng liều sau 2 phút** vì chưa thấy tác dụng.','**Rung nhĩ nhanh bỗng nhanh thêm** sau khi mở dobutamin.','**Lactat tăng khi dùng thuốc cường β** chưa chắc là xấu đi.']}]],
+['Con số cần thuộc',[{n:1,t:[['Dobutamin','3–20 µg/kg/phút; bán thải 2 phút'],['Milrinon','0,375–0,75 µg/kg/phút; bán thải 2,3 giờ'],['Milrinon, thanh thải 30','Tối đa 0,33 µg/kg/phút'],['Levosimendan','0,1–0,2 µg/kg/phút, tối đa 24 giờ'],['Chất chuyển hóa levosimendan','Bán thải 80 giờ'],['Đích','Chỉ số tim ≥ 2,5; PCO₂ gap < 6; lactat < 2']]}]],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 26','Nam 66 tuổi, 55 kg, nhồi máu trước rộng đã đặt stent 6 giờ trước. Noradrenalin 0,15 µg/kg/phút, MAP 67. Da lạnh, tiểu 15 mL/giờ, lactat 4,8, ScvO₂ 46%. Mạch 96 xoang. Siêu âm: EF 22%, không tràn dịch màng tim, không tắc đường ra, tĩnh mạch chủ dưới giãn. Creatinin 2,4 mg/dL.',[
+['Phân loại?','**Phân loại: sốc tim, đã đạt huyết áp nhưng còn thiếu dòng chảy.** Áp lực được noradrenalin giữ, còn tim không đẩy đủ máu.'],
+['Truyền thêm 500 mL không?','Không. Tĩnh mạch chủ giãn, EF 22%: tim đã đầy, thêm dịch dễ phù phổi.'],
+['Chọn thuốc nào, vì sao không phải milrinon?','Dobutamin 3 µg/kg/phút, đánh giá sau khoảng 10 phút. Milrinon tích lũy vì creatinin 2,4, dễ tụt huyết áp và không tắt nhanh được.'],
+['30 phút sau: mạch 134, đau ngực lại, MAP 60. Làm gì?','Giảm hoặc ngừng dobutamin, tác dụng mất trong vài phút. Ghi ECG, nghĩ tới tắc stent. Hội chẩn tim mạch can thiệp và hỗ trợ cơ học ngay.'],
+['Theo dõi gì để biết đỡ?','ScvO₂ lên trên 50%, PCO₂ gap dưới 6, tiểu trên 0,5 mL/kg/giờ, lactat giảm dần. Không chỉ nhìn MAP.']]]},
+{q:[
+['Vì sao dobutamin giãn mạch mà huyết áp thường không tụt?',['Cung lượng tăng bù cho sức cản giảm','Thuốc co mạch qua V₁','Thuốc giữ nước','Bán thải quá ngắn'],'MAP bằng CO nhân SVR. Tim không tăng được CO hoặc mạch đang giãn sẵn thì huyết áp sẽ tụt.'],
+['Milrinon ở người thanh thải creatinin 20 mL/phút. Tốc độ theo bảng của sách?',['Không quá 0,28 µg/kg/phút','0,75 µg/kg/phút','0,5 µg/kg/phút','Không cần chỉnh'],'83% thuốc ra nước tiểu còn nguyên. Suy thận thì bán thải kéo dài.'],
+['Ngừng levosimendan 2 ngày rồi mà huyết áp vẫn thấp. Có thể do thuốc không?',['Có, chất chuyển hóa còn nhiều ngày','Không, thuốc hết sau 1 giờ','Không, thuốc hết sau 10 phút','Chỉ khi suy gan'],'Chất OR-1896 bán thải khoảng 80 giờ. Vẫn phải tìm nguyên nhân khác.'],
+['Sốc, siêu âm thấy vách liên thất dày, van hai lá chạm vách, tim bóp rất mạnh. Tránh thuốc nào?',['Dobutamin','Phenylephrin','Dịch truyền','Chẹn beta'],'Đây là tắc đường ra thất trái. Bóp mạnh hơn làm tắc thêm.'],
+['Dấu nào ủng hộ thêm trợ tim nhất khi MAP đã 68?',['ScvO₂ 45%, siêu âm EF 20%','ScvO₂ 82%, EF 60%','CVP 2, thất trái rỗng','Lactat 1,2, tiểu tốt'],'Giao oxy không đủ vì bơm yếu. Ba trường hợp kia lần lượt gợi ý mô không lấy được oxy, thiếu dịch, và đã ổn.']]}]]]};

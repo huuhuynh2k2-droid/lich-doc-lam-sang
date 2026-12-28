@@ -2,7 +2,7 @@ BAI['loet-ruot']={tr:'70–85',s:'Ruột là kho vi khuẩn nằm sau một lớ
 p:[
 ['Khi nào nghĩ tới, và 10 phút đầu',[
 {s:'Mỗi bệnh nhân mới vào: có cần dự phòng loét stress không? [[80]]'},
-{h:['Nguy cơ','Gồm','Dự phòng'],t:[['Rất cao (8–10%)','Thở máy trên 24 giờ mà **không được nuôi ruột**; xơ gan có tăng áp cửa','Có'],['Cao (4–8%)','Rối loạn đông máu: tiểu cầu dưới 50 G/L hoặc INR trên 1,5; hoặc **hai yếu tố** ở hàng dưới','Có'],['Vừa (2–4%)','Thở máy đang nuôi ruột; suy thận cấp; nhiễm khuẩn huyết; sốc','Một yếu tố: không'],['Thấp (1–2%)','Suy gan cấp, chống đông, corticoid, ức chế miễn dịch, ung thư','Không']]},
+{h:['Nguy cơ','Gồm','Dự phòng'],t:[['Rất cao (8–10%)','Thở máy trên 24 giờ mà **không được nuôi ruột**; xơ gan có tăng áp cửa','Có'],['Cao (4–8%)','Rối loạn đông máu: tiểu cầu dưới 50 G/L hoặc INR trên 1,5; hoặc **hai yếu tố** ở hàng dưới','Có'],['Vừa (2–4%)','Thở máy đang nuôi ruột; suy thận cấp; nhiễm khuẩn huyết; sốc','Một yếu tố: không'],['Thấp (1–2%)','Suy gan cấp, chống đông, corticoid, ức chế miễn dịch, ung thư','Không']]},{xt:['bung-cap',['C. Chảy máu tiêu hóa'],'Chảy máu tiêu hóa trên: các bước'],d:1},
 {s:'Đang có máu ở sonde dạ dày hoặc phân đen'},
 'Hỏi ngay: có phải chảy máu **có ý nghĩa** không? Có khi kèm một trong bốn điều: huyết áp tụt từ 20 mmHg, phải bắt đầu hoặc tăng vận mạch 20%, Hb giảm từ 2 g/dL, hoặc phải truyền từ 2 đơn vị hồng cầu [[79]] Khi đó xem bài **Bụng cấp ở ICU**, phần chảy máu.']],
 ['Bản chất',[

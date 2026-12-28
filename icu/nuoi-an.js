@@ -2,7 +2,7 @@ BAI['nuoi-an']={tr:'783–814',s:'Cho ăn đường ruột trong 48 giờ đầu
 p:[
 ['Khi nào nghĩ tới, và 10 phút đầu',[
 'Mọi bệnh nhân dự kiến không ăn đủ bằng miệng: trả lời bốn câu trong ngày đầu.',
-{o:['**Ruột dùng được không?** Xem bảng chống chỉ định. Không cần đợi có nhu động ruột [[800]]','**Huyết động đã yên chưa?** Vận mạch ổn định hoặc đang giảm thì cho ăn được.','**Có nguy cơ nuôi ăn lại không?** Nhịn từ 5 ngày, gầy, nghiện rượu: thiamin trước, đi chậm (bài Nuôi ăn tĩnh mạch).','**Sonde nằm đúng chỗ chưa?** Phải thấy trên X-quang trước khi bơm giọt đầu tiên.']},
+{o:['**Ruột dùng được không?** Xem bảng chống chỉ định. Không cần đợi có nhu động ruột [[800]]','**Huyết động đã yên chưa?** Vận mạch ổn định hoặc đang giảm thì cho ăn được.','**Có nguy cơ nuôi ăn lại không?** Nhịn từ 5 ngày, gầy, nghiện rượu: thiamin trước, đi chậm (bài Nuôi ăn tĩnh mạch).','**Sonde nằm đúng chỗ chưa?** Phải thấy trên X-quang trước khi bơm giọt đầu tiên.']},{xt:['tpn',['Sàng lọc nguy cơ','A. Người có nguy cơ'],'Nuôi ăn lại: ai có nguy cơ, bắt đầu thế nào?'],d:1},
 {h:['Chưa cho ăn đường ruột khi [[800]]','Vì sao'],t:[['Sốc chưa kiểm soát, vận mạch đang tăng','Ruột thiếu máu, thêm việc là hoại tử'],['Nghi thiếu máu ruột','Như trên'],['Giảm oxy hoặc toan hô hấp nguy kịch','Ưu tiên cứu mạng'],['Đang chảy máu tiêu hóa trên','Chờ nội soi, cầm máu'],['Tắc ruột, rò ruột cung lượng cao','Thức ăn không đi được hoặc chảy ra'],['Hội chứng khoang bụng','Làm bụng căng thêm'],['Dịch tồn dư dạ dày trên 500 mL/6 giờ','Nguy cơ trào ngược']]}]],
 ['Bản chất',[
 {s:'Cho ăn là để giữ hàng rào, không chỉ để nạp năng lượng [[799]]'},
@@ -45,7 +45,7 @@ p:[
 ['Đạm khi suy thận cấp','Không tách riêng','Suy thận cấp chưa lọc máu, SOFA từ 9: **tránh trên 1,2 g/kg** [[NUT23]]'],
 ['Glutamin','Thêm cho chấn thương, bỏng','Không dùng khi suy đa tạng hoặc suy thận: thử nghiệm REDOXS thấy tử vong tăng [[KT]]'],
 ['Vitamin C, E, selen','Nghiêng về bổ sung','Không dùng liều cao thường quy [[KT]]']]},
-{w:['**Carnitin (tr. 804):** ngưỡng thiếu in là 20 **mmol**/L; đúng phải là **µmol**/L.','**MRI Wernicke (tr. 791):** chú thích ghi "hyperdense", là từ của CT. Trên MRI gọi là **tăng tín hiệu**.']}]],
+{w:['**Carnitin (tr. 804):** ngưỡng thiếu in là 20 **mmol**/L; đúng phải là **µmol**/L.','**MRI Wernicke (tr. 791):** chú thích ghi "hyperdense", là từ của CT. Trên MRI gọi là **tăng tín hiệu**.']},{xt:['bung-cap',['D. Nghi thiếu máu ruột'],'Nghi thiếu máu ruột: các bước'],d:1}]],
 ['Ca lâm sàng và tự kiểm tra',[
 {ca:['CA 21','Nữ 58 tuổi, 50 kg, sốc nhiễm khuẩn, thở máy giờ thứ 30. Noradrenalin 0,12 µg/kg/phút, đang giảm. Lactat từ 5 về 2,1. Bụng mềm, không nghe nhu động. Propofol 10 mL/giờ. Creatinin tăng gấp 2,5, chưa lọc máu.',[
 ['Cho ăn được chưa?','Được. Vận mạch đang giảm, lactat xuống. Không cần có nhu động ruột.'],

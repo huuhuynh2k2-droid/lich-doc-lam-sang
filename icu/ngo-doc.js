@@ -2,7 +2,7 @@ BAI['ngo-doc']={tr:'841–868',s:'Đa số ngộ độc sống nhờ hồi sức
 p:[
 ['Khi nào nghĩ tới, và 10 phút đầu',[
 'Nghĩ tới ngộ độc khi: rối loạn ý thức không rõ nguyên nhân; **toan chuyển hóa khoảng trống anion cao không giải thích được**; nhiều người cùng bị; cháy trong phòng kín; suy gan cấp ở người trẻ.',
-{o:['Đường thở, thở, tuần hoàn. Đường máu mao mạch.','Thở chậm, đồng tử co: **naloxon**.','ECG: QRS rộng, QT dài, nhịp chậm.','Khí máu, lactat, khoảng trống anion, khoảng trống áp lực thẩm thấu (xem bài Khí máu).','**Nồng độ paracetamol cho mọi ca uống thuốc tự tử**, vì giai đoạn đầu không triệu chứng [[KT]]','Hỏi: chất gì, bao nhiêu, **lúc mấy giờ**. Gọi trung tâm chống độc sớm.']}]],
+{o:['Đường thở, thở, tuần hoàn. Đường máu mao mạch.','Thở chậm, đồng tử co: **naloxon**.','ECG: QRS rộng, QT dài, nhịp chậm.','Khí máu, lactat, khoảng trống anion, khoảng trống áp lực thẩm thấu (xem bài Khí máu).','**Nồng độ paracetamol cho mọi ca uống thuốc tự tử**, vì giai đoạn đầu không triệu chứng [[KT]]','Hỏi: chất gì, bao nhiêu, **lúc mấy giờ**. Gọi trung tâm chống độc sớm.']},{xt:['khi-mau',['Giai đoạn 3','Khoảng trống thẩm thấu'],'Cách tính khoảng trống anion và thẩm thấu'],d:1}]],
 ['Bản chất',[
 {s:'Paracetamol: hết glutathion thì chết gan [[843]]'},
 {f:'para'},

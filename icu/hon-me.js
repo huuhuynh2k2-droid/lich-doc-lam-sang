@@ -2,7 +2,7 @@ BAI['hon-me']={tr:'732–779',s:'Hôn mê là hỏng cả hai bán cầu hoặc 
 p:[
 ['Khi nào nghĩ tới, và 10 phút đầu',[
 {s:'Người không tỉnh'},
-{o:['Đường thở, oxy, huyết áp trước.','**Đường máu mao mạch ngay.** Thấp thì glucose; nghiện rượu, suy dinh dưỡng thì cho thiamin kèm theo [[KT]]','Đồng tử nhỏ như đầu kim, thở chậm: thử naloxon (xem bài Ngộ độc).','Khám 2 phút: Glasgow, đồng tử, mắt, vận động hai bên.','**Khởi phát đột ngột, hoặc có dấu khu trú: chụp CT sọ ngay.**','Glasgow từ 8 trở xuống: phản xạ bảo vệ đường thở thường đã hỏng, chuẩn bị đặt nội khí quản [[744]]']},
+{o:['Đường thở, oxy, huyết áp trước.','**Đường máu mao mạch ngay.** Thấp thì glucose; nghiện rượu, suy dinh dưỡng thì cho thiamin kèm theo [[KT]]','Đồng tử nhỏ như đầu kim, thở chậm: thử naloxon (xem bài Ngộ độc).','Khám 2 phút: Glasgow, đồng tử, mắt, vận động hai bên.','**Khởi phát đột ngột, hoặc có dấu khu trú: chụp CT sọ ngay.**','Glasgow từ 8 trở xuống: phản xạ bảo vệ đường thở thường đã hỏng, chuẩn bị đặt nội khí quản [[744]]']},{xt:['ngo-doc',['B. Opioid'],'Naloxon: liều và cách theo dõi'],d:1},
 {s:'Người đang co giật [[751]]'},
 {o:['**Quá 5 phút là trạng thái động kinh**, cũng vậy nếu hai cơn liền nhau mà chưa tỉnh lại. Không chờ thêm.','Benzodiazepin ngay (liều ở mục 3).','Song song: đường máu, natri, calci, magie [[KT]]']},
 {s:'Nghi đột quỵ'},

@@ -13,7 +13,7 @@ p:[
 {g:'Hậu tải thất trái = áp lực trong thất − áp lực màng phổi'},
 'Gắng sức hít vào làm áp lực màng phổi rất âm, như kéo giữ thành tim lại. Áp lực dương xóa lực kéo đó, **giảm hậu tải**. Đồng thời máu về tim giảm, bớt ứ phổi.',
 {s:'Cùng áp lực đó, tim khỏe tụt, tim yếu lên [[478]]'},
-{h:['','Tim khỏe hoặc thiếu dịch','Thất trái suy, ứ máu'],t:[['Phụ thuộc chính vào','Máu về tim (tiền tải)','Hậu tải'],['Áp lực dương làm','Cung lượng **giảm**','Cung lượng **tăng**'],['Cần nhớ','Bù đủ dịch trước','Là một phần điều trị']]},
+{h:['','Tim khỏe hoặc thiếu dịch','Thất trái suy, ứ máu'],t:[['Phụ thuộc chính vào','Máu về tim (tiền tải)','Hậu tải'],['Áp lực dương làm','Cung lượng **giảm**','Cung lượng **tăng**'],['Cần nhớ','Bù đủ dịch trước','Là một phần điều trị']]},{xt:['ards',['Bệnh nhân cũng tự'],'P-SILI là gì?'],d:1},
 'Thất phải suy là trường hợp xấu nhất: áp lực dương vừa giảm máu về vừa tăng sức cản mạch phổi.',
 {s:'Vì sao suy hô hấp giảm oxy hay thất bại [[472]]'},
 'Phổi viêm không hồi phục trong vài giờ như phù phổi. Bệnh nhân lại thở mạnh, mỗi nhịp kéo thể tích lớn vào phổi đang tổn thương, tự làm phổi hỏng thêm (**P-SILI**, xem bài ARDS). Tỉ lệ thất bại thấp nhất ở phù phổi do tim, cao nhất ở viêm phổi cộng đồng và ARDS nặng. Nhóm này **HFNO tương đương hoặc hơn NIV**, dễ chịu hơn nhiều.',
