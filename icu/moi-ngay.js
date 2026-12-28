@@ -1,0 +1,81 @@
+BAI['moi-ngay']={tr:'88–119',s:'Mỗi sáng, cùng một danh sách: đau, an thần, sảng, dự phòng huyết khối, ống và catheter nào rút được.',
+toc:['Việc mỗi sáng','Bản chất','Xử trí theo thứ tự','Con số','Bẫy','So guideline','Ca, câu hỏi','Tập ở khoa'],
+p:[
+['Việc rà mỗi sáng',[
+{o:['**Đau:** chấm điểm. Người tỉnh dùng thang số 0–10, trên 3 là chưa đạt. Người an thần sâu dùng thang hành vi, từ 6 điểm trở lên là đau nhiều.','**An thần:** chấm RASS, nhắm **−1 đến −2**. Sâu hơn thì giảm thuốc hoặc ngừng thử.','**Sảng:** chấm hằng ngày; tìm nguyên nhân chứ không chỉ cho thuốc.','**Dự phòng huyết khối:** có chưa, đúng liều chưa, có chống chỉ định không?','**Ống và dây:** nội khí quản, sonde tiểu, catheter trung tâm, dẫn lưu, cái nào rút được hôm nay?','**Thuốc:** cái nào bỏ được, cái nào cần chỉnh theo thận?','**Dinh dưỡng, ruột, loét tì đè, đầu giường 30°, vận động sớm.**']},
+{w:['**Không dùng mạch và huyết áp để đo đau.** Tương quan giữa dấu hiệu sinh tồn và mức đau người bệnh tự báo là kém [[105]]']}]],
+['Bản chất',[
+{s:'Người bệnh nặng đau hơn ta tưởng [[104]]'},
+{l:['Cảm giác đau được **khuếch đại** ở người bệnh nặng, nên một việc nhỏ cũng thành đau.','**Trở mình là nguồn đau thường gặp**, và khoảng **50% đau cả khi nằm yên**, hay ở lưng dưới và chân.','Nguyên nhân là viêm toàn thân (qua prostanoid) và nằm lâu bất động.']},
+{s:'Vì sao chọn fentanyl hơn morphin [[106]]'},
+{h:['','Morphin','Hydromorphon','Fentanyl'],t:[
+['Bắt đầu','5–10 phút','5–15 phút','**1–2 phút**'],
+['Tiêm ngắt quãng','2–4 mg mỗi 1–2 giờ','0,2–0,6 mg mỗi 1–2 giờ','0,35–0,5 µg/kg mỗi 30–60 phút'],
+['Truyền','2–30 mg/giờ','0,5–3 mg/giờ','0,7–10 µg/kg/giờ'],
+['Tan trong mỡ','1','0,2','**600 lần morphin**'],
+['Chất chuyển hóa còn hoạt tính','Có','Có','Không'],
+['Giải phóng histamin','Có','Không','Không'],
+['Suy thận','Giảm 50%','Không cần','Thuốc mẹ có thể tích lũy']]},
+{l:['**Morphin:** chất chuyển hóa morphin-3-glucuronid tích lũy ở suy thận gây kích thích, giật cơ, co giật; morphin-6-glucuronid lại mạnh hơn thuốc mẹ. Histamin gây giãn mạch, tụt huyết áp, nhất là ở người đang co mạch bù.','**Fentanyl** không giải phóng histamin nên huyết động ổn hơn. Nhược điểm: tan mỡ cao nên **tích lũy ở não khi dùng kéo dài**.','**Remifentanil** bị men esterase trong huyết tương cắt, nên không phụ thuộc gan thận: tác dụng sau 1 phút, hết trong 10 phút sau khi ngừng. Hợp với chấn thương sọ cần đánh giá thần kinh liên tục. Ngừng đột ngột gây hội chứng cai.','**Meperidin (pethidin) không còn được ưa dùng:** chất chuyển hóa normeperidin thải chậm qua thận (bán thải 15–40 giờ), gây kích thích, giật cơ, sảng, co giật [[107]]']},
+{s:'Thuốc giảm đau không opioid [[109]]'},
+{h:['Thuốc','Liều','Nhớ'],t:[
+['Paracetamol','1 g tĩnh mạch mỗi 6 giờ, tối đa 4 g/ngày','Không có tác dụng kháng viêm; độc gan khi quá liều'],
+['Ketorolac','30 mg tĩnh mạch mỗi 6 giờ','Giảm được 25–50% liều opioid. Giảm nửa liều nếu suy thận, từ 65 tuổi, dưới 50 kg. Tiêm bắp gây tụ máu'],
+['Ketamin','60–120 µg/kg/giờ kèm opioid','Liều này ít gây ảo giác. Tăng huyết áp và nhịp, giãn phế quản. Tránh khi thiếu máu cơ tim']]},
+{s:'Benzodiazepin: vì sao lùi hạng [[112]]'},
+{l:['**Midazolam** tan mỡ cao, tích lũy trong não: nghiên cứu cho thấy thời gian tỉnh lại **30 giờ** so với 4–5 giờ của lorazepam. Nên giới hạn truyền **dưới 48 giờ**.','**Lorazepam** ít tích lũy hơn nhưng chứa nhiều **propylen glycol** nhất trong các thuốc tiêm: truyền trên 0,1 mg/kg/giờ hoặc trên 10 mg/giờ quá 48 giờ thì theo dõi **khoảng trống thẩm thấu** (trên 10 là báo động). Lactat không dự đoán được.','**Diazepam** bị tránh vì bán thải 90 giờ và có chất chuyển hóa còn hoạt tính.','Benzodiazepin **làm tăng sảng**, có lẽ qua thụ thể GABA.','Ưu điểm còn lại: tác dụng nhanh khi kích thích cấp, gây **quên thuận chiều** (tới 40% người rời ICU không nhớ gì), và là thuốc chọn đầu cho **cai rượu và cai opioid**.']},
+{xt:['lactat',['Nguồn lactat ở ICU'],'Ngộ độc propylen glycol'],d:1},
+{s:'Propofol và dexmedetomidin [[115]]'},
+{h:['','Propofol','Dexmedetomidin'],t:[
+['Liều nạp','5 µg/kg/phút trong 5 phút','1 µg/kg trong 10 phút'],
+['Bắt đầu','1–2 phút','5–10 phút'],
+['Duy trì','5–50 µg/kg/phút','0,2–1,5 µg/kg/giờ'],
+['Thời gian tỉnh','10–15 phút','6–10 phút'],
+['Ức chế hô hấp','**Có**','Không'],
+['Tác dụng phụ','Tụt huyết áp, tăng mỡ máu, hội chứng truyền propofol','Chậm nhịp, tụt huyết áp']]},
+{l:['**Propofol** pha trong nhũ dịch lipid 10%, **1 kcal/mL**: phải tính vào năng lượng hằng ngày. Liều theo cân nặng lý tưởng; không chỉnh theo gan thận. Vì ức chế hô hấp nên chỉ dùng cho người đang thở máy.','**Độ sâu an thần quan trọng hơn thời gian truyền:** truyền 7 ngày mà an thần nhẹ thì tỉnh sau 3,3 giờ; an thần sâu thì **71 giờ** [[116]]','**Hội chứng truyền propofol:** suy tim tâm thu đột ngột, toan lactic dai dẳng, tiêu cơ vân, suy thận. Thường ở liều trên 80 µg/kg/phút quá 48 giờ, nhưng đã gặp ở 36 µg/kg/phút. Tử vong 30–35%.','**Dexmedetomidin** cho kiểu an thần **hợp tác**: đánh thức được mà không cần giảm liều, rồi tự ngủ lại; điện não giống giấc ngủ tự nhiên. Không ức chế hô hấp nên dùng được cả khi chưa đặt ống. Ít sảng hơn benzodiazepin và propofol, và là thuốc chọn đầu để **điều trị sảng ở ICU**.','Nhược của dexmedetomidin: **chậm nhịp và tụt huyết áp**, rõ nhất ở người đang phải dựa vào giao cảm, như suy tim EF giảm. Hội chứng cai gặp ở 30%, không liên quan liều hay thời gian.']},
+{s:'Haloperidol [[118]]'},
+'5 mg tĩnh mạch, chờ 15–20 phút, chưa đạt thì **gấp đôi**; lần hai không hiệu quả thì đổi thuốc. Hiệu quả rồi thì duy trì **25% liều có tác dụng mỗi 4–6 giờ**. **Chống chỉ định khi QTc trên 500 ms**: xoắn đỉnh gặp ở 3–4% người dùng đường tĩnh mạch. Nhớ cả hội chứng an thần kinh ác tính.',
+{s:'Dự phòng huyết khối: vì sao heparin trọng lượng thấp hơn hẳn [[93]]'},
+{l:['Heparin thường là hỗn hợp phân tử 3.000–30.000 Dalton, gắn lung tung vào protein huyết tương, nội mô, đại thực bào: sinh khả dụng chỉ **15–30%**, tác dụng khó đoán.','Heparin trọng lượng phân tử thấp đồng đều khoảng 4.500 Dalton: sinh khả dụng **90%**, tiêm ít lần hơn, và **nguy cơ giảm tiểu cầu do heparin 0,2% so với 2,6%**, gấp mười lần.','Heparin chống đông bằng hai đường: hoạt hóa antithrombin để ức chế yếu tố Xa, và gắn trực tiếp thrombin. Tác dụng chặn thrombin phụ thuộc **độ dài chuỗi**, nên loại trọng lượng thấp mất phần này.']},
+{xt:['mat-mau',['D. Nghi HIT'],'Giảm tiểu cầu do heparin: nhận ra và xử trí'],d:1}]],
+['Xử trí theo thứ tự',[
+{s:'A. Dự phòng huyết khối: chọn thuốc [[91]]'},
+{h:['Thuốc','Liều chuẩn','Béo phì (BMI ≥ 40)','Thận'],t:[
+['Heparin thường','5.000 đơn vị dưới da mỗi 8–12 giờ','7.500 đơn vị mỗi 8 giờ','Không chỉnh'],
+['Enoxaparin','40 mg/ngày, hoặc 30 mg mỗi 12 giờ','40 mg mỗi 12 giờ','Thanh thải < 30: 30 mg/ngày, hoặc đổi heparin thường'],
+['Dalteparin','2.500–5.000 đơn vị/ngày','Chưa đủ nghiên cứu','Không chỉnh'],
+['Fondaparinux','2,5 mg/ngày','Chưa có khuyến cáo','35–50: 1,5 mg/ngày; < 30: không dùng']]},
+{l:['**Chống chỉ định tuyệt đối:** xuất huyết nội sọ, chảy máu có ý nghĩa lâm sàng (tụt huyết áp tâm thu ≥ 20 mmHg, Hb giảm ≥ 2 g/dL, hoặc phải truyền từ 2 đơn vị hồng cầu).','**Chống chỉ định tương đối:** chấn thương sọ và tủy, tiền sử chảy máu tiêu hóa tái phát, tiểu cầu dưới 50.000.','**Kinh nguyệt không phải chống chỉ định.**','**Thanh thải creatinin dưới 15:** chỉ còn heparin thường và warfarin.','**Nghi hoặc từng bị giảm tiểu cầu do heparin:** fondaparinux.','**Ép hơi ngắt quãng** khi đang chảy máu hoặc nguy cơ chảy máu cao; cũng cộng thêm hiệu quả cho thuốc ở người nguy cơ cao. Vớ áp lực là cách yếu nhất, không bao giờ dùng một mình.']},
+{s:'B. Thủ thuật cột sống và ngoài màng cứng [[97]]'},
+'Chờ **ít nhất 12 giờ** sau liều heparin thường dưới da, **ít nhất 24 giờ** sau enoxaparin ngày một lần. Thuốc chống đông uống trực tiếp: ít nhất 48 giờ với dabigatran, rivaroxaban; 24 giờ với apixaban, lâu hơn nếu suy thận.',
+{s:'C. Giảm đau rồi mới an thần [[111]]'},
+{o:['Chữa đau trước: nhiều cơn kích thích thực ra là đau.','Thêm paracetamol hoặc ketorolac để giảm liều opioid.','Cần an thần thì chọn propofol hoặc dexmedetomidin, **tránh benzodiazepin kéo dài** nếu được.','Nhắm an thần nhẹ, RASS −1 đến −2. Nếu dùng propofol hoặc benzodiazepin thì **ngừng thuốc mỗi ngày một lần** để đánh giá; dexmedetomidin thì không cần.','Dành benzodiazepin cho cai rượu, cai opioid, và cho cơn kích thích cấp.']},
+{s:'D. Sảng'},
+{l:['Tìm nguyên nhân: đau, thiếu oxy, nhiễm khuẩn, thuốc (benzodiazepin, kháng cholinergic), bí tiểu, táo bón, cai rượu, rối loạn điện giải, thiếu ngủ [[KT]]','Biện pháp không thuốc trước: ánh sáng ngày đêm, kính và máy trợ thính, người nhà, vận động sớm.','Dexmedetomidin là thuốc chọn đầu khi cần. Haloperidol dành cho người không chịu được dexmedetomidin vì chậm nhịp hoặc tụt huyết áp.']}]],
+['Con số cần thuộc',[{n:1,t:[['Đích an thần','RASS −1 đến −2'],['Đau chưa đạt','Thang số > 3; thang hành vi ≥ 6'],['Midazolam truyền','Giới hạn < 48 giờ'],['Lorazepam: ngưỡng theo dõi','> 0,1 mg/kg/giờ hoặc > 10 mg/giờ quá 48 giờ'],['Khoảng trống thẩm thấu báo động','> 10 mosm/kg'],['Propofol','5–50 µg/kg/phút; 1 kcal/mL'],['Hội chứng truyền propofol','Thường > 80 µg/kg/phút quá 48 giờ'],['Dexmedetomidin','0,2–1,5 µg/kg/giờ'],['Haloperidol','5 mg, gấp đôi sau 15–20 phút; cấm khi QTc > 500 ms'],['Heparin dự phòng','5.000 đơn vị mỗi 8–12 giờ'],['Enoxaparin','40 mg/ngày; thanh thải < 30 thì 30 mg/ngày'],['Chờ trước chọc tủy sống','12 giờ (heparin), 24 giờ (enoxaparin)']]}]],
+['Bẫy hay gặp',[
+{l:['**An thần sâu cho yên chuyện:** kéo dài thở máy, tăng sảng, tỉnh chậm hàng ngày.','**Tăng an thần khi bệnh nhân kích thích** mà chưa hỏi có đau không, có bí tiểu không, có thiếu oxy không.','**Truyền midazolam nhiều ngày** rồi ngạc nhiên vì bệnh nhân không tỉnh.','**Quên tính calo của propofol** ở người đang nuôi dưỡng.','**Morphin cho người suy thận** không giảm liều.','**Quên dự phòng huyết khối** ở người vừa hết chảy máu.','**Enoxaparin liều chuẩn cho người thanh thải dưới 30.**','**Haloperidol khi QTc đã dài.**','**Coi dấu hiệu sinh tồn là thước đo đau.**','**Dùng vớ áp lực đơn thuần** để dự phòng huyết khối.']}]],
+['Marino so với guideline mới',[
+{h:['Vấn đề','Sách','PADIS 2025'],t:[
+['Chọn thuốc an thần','Propofol hoặc dexmedetomidin, hơn benzodiazepin','Gợi ý **dexmedetomidin hơn propofol** ở người thở máy (khuyến cáo có điều kiện) [[PADIS]]'],
+['Thuốc chống loạn thần cho sảng','Dexmedetomidin là lựa chọn đầu; haloperidol khi không hợp','Không đưa ra được khuyến cáo ủng hộ hay phản đối thuốc chống loạn thần để **điều trị** sảng [[PADIS]]'],
+['Lo âu','Không có mục riêng','Chủ đề mới; chưa đủ bằng chứng để khuyến cáo benzodiazepin cho lo âu [[PADIS]]'],
+['Giấc ngủ','Chủ yếu biện pháp môi trường','Gợi ý dùng **melatonin** [[PADIS]]'],
+['Vận động','Khuyến khích chung','Gợi ý **vận động và phục hồi chức năng tăng cường** hơn mức thường quy [[PADIS]]']]},
+'**Phần cuối chương 6 của sách** kể lại vòng xoay từ "sợ opioid" sang "nghiện kê opioid" rồi quay lại: đáng đọc để giữ thăng bằng, đừng để nỗi sợ nghiện làm người bệnh nằm đau [[119]]']],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 36','Nam 58 tuổi, viêm phổi, thở máy ngày thứ 5. Đang truyền midazolam 8 mg/giờ và fentanyl. Sáng nay RASS −4, không mở mắt khi gọi. Creatinin 2,4 mg/dL. Điều dưỡng báo đêm qua phải tăng midazolam vì bệnh nhân "kích thích".',[
+['Vấn đề là gì?','An thần quá sâu, midazolam đã truyền 5 ngày ở người suy thận: cả thuốc mẹ lẫn chất chuyển hóa đều tích lũy. Sách giới hạn midazolam dưới 48 giờ.'],
+['Kích thích đêm qua: hỏi gì trước khi tăng liều?','Đau, bí tiểu, thiếu oxy, chống máy do cài đặt, cai rượu, sảng, hạ đường máu. Đánh giá đau bằng thang hành vi.'],
+['Đổi thuốc thế nào?','Ngừng midazolam, chuyển sang propofol hoặc dexmedetomidin, nhắm RASS −1 đến −2. Giữ fentanyl cho đau nhưng xem lại liều.'],
+['Nếu chọn propofol thì theo dõi gì?','Huyết áp, triglycerid, lactat, CK; tính 1 kcal/mL vào năng lượng. Cảnh giác hội chứng truyền propofol nếu phải dùng liều cao kéo dài.'],
+['Bệnh nhân vẫn không tỉnh sau 12 giờ ngừng midazolam?','Bình thường ở người tích lũy thuốc; nhưng vẫn phải loại trừ nguyên nhân khác: hạ đường máu, natri, CO₂ cao, đột quỵ, co giật không co giật.']]]},
+{q:[
+['Truyền lorazepam 12 mg/giờ ngày thứ 3, lơ mơ, khoảng trống thẩm thấu 24, toan lactic. Nghĩ gì?',['Ngộ độc propylen glycol','Hội chứng truyền propofol','Nhiễm khuẩn huyết','Hạ natri'],'Lorazepam tiêm chứa nhiều propylen glycol nhất. Đổi sang thuốc khác, không chọn diazepam.'],
+['Người suy thận nặng cần giảm đau opioid truyền. Chọn nào?',['Fentanyl hoặc hydromorphon','Morphin liều chuẩn','Meperidin','Codein'],'Morphin có chất chuyển hóa tích lũy; meperidin tạo normeperidin gây co giật.'],
+['Bệnh nhân suy tim EF 25%, mạch 52, cần an thần. Thuốc nào dễ gây vấn đề nhất?',['Dexmedetomidin','Propofol liều thấp','Fentanyl','Paracetamol'],'Dexmedetomidin làm chậm nhịp và giảm giao cảm, rõ nhất ở người đang dựa vào giao cảm.'],
+['BMI 44, cần dự phòng huyết khối, chức năng thận bình thường. Liều enoxaparin?',['40 mg mỗi 12 giờ','40 mg mỗi 24 giờ','30 mg mỗi 24 giờ','Không cần chỉnh'],'Thể tích phân bố tăng ở người béo phì nặng.'],
+['Bệnh nhân sảng kích thích, QTc 530 ms. Chọn gì?',['Dexmedetomidin','Haloperidol 5 mg tĩnh mạch','Haloperidol 10 mg','Midazolam truyền liên tục'],'QTc trên 500 ms là chống chỉ định của haloperidol tĩnh mạch.']]}]],
+['Tập ở khoa',[{l:['Chấm RASS cho tất cả bệnh nhân thở máy trong một buổi sáng, so với mục tiêu ghi trong y lệnh.','Chấm thang đau hành vi cho một bệnh nhân trước và sau khi trở mình.','Rà y lệnh dự phòng huyết khối của cả phòng: ai thiếu, ai sai liều theo thận hoặc cân nặng.','Với một bệnh nhân, liệt kê mọi ống đang có và hỏi: cái nào rút được hôm nay?']},
+{lc:[107,['Chi tiết dự phòng theo từng loại phẫu thuật: chỉnh hình, béo phì, thần kinh, tim (tr. 98–100)','Thuốc chống đông uống trực tiếp dùng dự phòng sau thay khớp (tr. 96)','Giảm đau do bệnh nhân tự kiểm soát (PCA) (tr. 108)','Đau thần kinh: gabapentin, carbamazepin (tr. 110)','Methylnaltrexon cho táo bón do opioid (tr. 109): kết quả chưa thuyết phục','Màng lọc và lưới lọc tĩnh mạch chủ (tr. 98): nằm ở bài Vành cấp và thuyên tắc phổi']]}]]]};
