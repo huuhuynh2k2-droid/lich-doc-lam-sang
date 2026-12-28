@@ -1,0 +1,62 @@
+BAI['nuoi-an']={tr:'783–814',s:'Cho ăn đường ruột trong 48 giờ đầu, nhưng ít thôi. Tuần đầu, ăn thiếu có kiểm soát an toàn hơn ăn đủ.',
+p:[
+['Khi nào nghĩ tới, và 10 phút đầu',[
+'Mọi bệnh nhân dự kiến không ăn đủ bằng miệng: trả lời bốn câu trong ngày đầu.',
+{o:['**Ruột dùng được không?** Xem bảng chống chỉ định. Không cần đợi có nhu động ruột [[800]]','**Huyết động đã yên chưa?** Vận mạch ổn định hoặc đang giảm thì cho ăn được.','**Có nguy cơ nuôi ăn lại không?** Nhịn từ 5 ngày, gầy, nghiện rượu: thiamin trước, đi chậm (bài Nuôi ăn tĩnh mạch).','**Sonde nằm đúng chỗ chưa?** Phải thấy trên X-quang trước khi bơm giọt đầu tiên.']},
+{h:['Chưa cho ăn đường ruột khi [[800]]','Vì sao'],t:[['Sốc chưa kiểm soát, vận mạch đang tăng','Ruột thiếu máu, thêm việc là hoại tử'],['Nghi thiếu máu ruột','Như trên'],['Giảm oxy hoặc toan hô hấp nguy kịch','Ưu tiên cứu mạng'],['Đang chảy máu tiêu hóa trên','Chờ nội soi, cầm máu'],['Tắc ruột, rò ruột cung lượng cao','Thức ăn không đi được hoặc chảy ra'],['Hội chứng khoang bụng','Làm bụng căng thêm'],['Dịch tồn dư dạ dày trên 500 mL/6 giờ','Nguy cơ trào ngược']]}]],
+['Bản chất',[
+{s:'Cho ăn là để giữ hàng rào, không chỉ để nạp năng lượng [[799]]'},
+'Niêm mạc ruột cần **khối thức ăn đi qua** để sống. Nhịn thì nhung mao teo, giảm IgA, vi khuẩn lọt ra. Nuôi tĩnh mạch đủ calo cũng không ngăn được, vì ruột vẫn trống. Vì thế nuôi ruột được xem như một biện pháp chống nhiễm khuẩn.',
+{s:'Vì sao tuần đầu không cho đủ [[785]]'},{f:'nuoi-nac'},
+{l:['Người bệnh nặng tự tạo glucose từ cơ và gan, và **không tắt được** việc này khi bạn cho ăn.','Phần tự tạo cộng phần cho vào thành **thừa**: tăng đường, tăng CO₂, gan nhiễm mỡ.','Suy dinh dưỡng do bệnh nặng là do cơ thể **xử lý sai** chất dinh dưỡng, không phải do thiếu ăn. Cho thêm không sửa được khi bệnh gốc còn [[795]]','Ví dụ của sách: người khỏe chỉ biến dưới 5% glucose thành lactat, người bệnh cấp có thể tới 85%.']},
+{s:'Vì sao phải có đủ calo thì đạm mới có ích [[787]]'},
+'Thiếu calo, cơ thể đốt đạm lấy năng lượng. Tăng đạm mà calo quá thấp thì cân bằng nitơ vẫn âm. Đạm chỉ giữ được cơ khi có calo đi cùng, và khi người bệnh được vận động [[KT]]',
+{s:'Mỗi loại nhiên liệu cho gì [[783]]'},
+{h:['Loại','kcal/g','CO₂ sinh ra'],t:[['Lipid','9,1','Ít nhất'],['Đạm','4 [[KT]]','Vừa'],['Carbohydrat','3,7','Nhiều nhất']]},
+'Người khó cai máy vì CO₂: vấn đề là **cho ăn quá mức**, chứ không riêng gì đường [[823]]',
+{s:'Thiamin: thiếu là tế bào không đốt được đường [[789]]'},
+'Thiamin mở cửa cho pyruvat vào ty thể. Thiếu thì pyruvat thành **lactat**, và cơ quan ngốn đường nhất hỏng trước: não, tim, thần kinh. Kho dự trữ chỉ đủ 2–3 tuần. Hay thiếu khi nghiện rượu, sốc nhiễm khuẩn, furosemid kéo dài, thiếu magie.',
+{l:['**Tim:** suy tim cung lượng cao.','**Não (Wernicke):** lú lẫn, liệt vận nhãn, thất điều. Đủ cả ba chỉ 20%.','**Lactat cao không giải thích được:** cho thử thiamin.']},
+{bk:['Hình 48.1 (tr. 788): cân bằng nitơ theo lượng calo','Hình 48.2 (tr. 791): MRI bệnh não Wernicke','Hình 48.3 (tr. 795): truyền đường làm tăng lactat','Hình 49.2, 49.3 (tr. 809–810): sonde đúng chỗ và sonde vào phổi phải']}]],
+['Xử trí theo thứ tự',[
+{s:'A. Đặt sonde và xác nhận [[807]]'},
+{o:['Đo từ mũi tới dái tai rồi tới mũi ức: khoảng 50–60 cm.','**X-quang trước khi bơm.** Sonde phải đi thẳng xuống giữa trung thất, chia đôi góc chạc ba khí quản, qua cơ hoành trái, đầu nằm khoảng 10 cm dưới vòm hoành.','**Bỏ cách bơm hơi nghe bụng:** hơi bơm vào phổi cũng nghe được ở thượng vị.','Người an thần sâu không ho khi sonde vào khí quản. Khoảng 1% sonde vào phổi, có thể thủng gây tràn khí.','Có đầu đo CO₂: thấy sóng CO₂ là đang ở đường thở.','Dạ dày là đủ. Xuống tá tràng khi trào ngược nhiều.']},
+{s:'B. Kê khẩu phần: bốn bước [[805]]'},
+{g:'Năng lượng (kcal/ngày) = 25 × cân nặng'},
+{l:['Cân nặng trên 125% lý tưởng: dùng cân hiệu chỉnh = lý tưởng + 0,25 × (thật − lý tưởng) [[785]]','**Đạm** 1,2–2 g/kg/ngày. Tuần đầu đi từ thấp lên (mục 6).','Trừ calo của **propofol**: mỗi mL cho khoảng 1,1 kcal. Truyền 20 mL/giờ là hơn 500 kcal/ngày toàn chất béo.','Tối đa carbohydrat 5 mg/kg/phút, lipid 1,5 g/kg/ngày [[786]]']},
+{h:['Ví dụ: 60 kg, sữa 1 kcal/mL, 40 g đạm/L','Kết quả'],t:[['1. Đích','1.500 kcal, đạm 78 g (1,3 g/kg)'],['2. Thể tích đủ','1.500 mL/ngày = 62 mL/giờ'],['3. Tuần đầu tối đa 70%','1.050 mL/ngày = **44 mL/giờ**'],['4. Đạm khi đủ sữa','60 g, thiếu 18 g: thêm bột đạm']]},
+{s:'C. Tăng dần'},
+{o:['Bắt đầu 10–20 mL/giờ, truyền liên tục [[KT]]','Dung nạp thì tăng 10–20 mL/giờ mỗi 8–12 giờ, tới **không quá 70%** nhu cầu ước tính trong 7 ngày đầu [[806]]','Noradrenalin **trên 0,2 µg/kg/phút** mà ổn định: chỉ 10–15 kcal/kg/ngày [[800]] Tài liệu mới còn đi thấp hơn (mục 6).','Vận mạch tăng lên, bụng chướng, lactat tăng: **ngừng ăn** và tìm thiếu máu ruột.']},
+{s:'D. Không dung nạp [[812]]'},
+{o:['**Không cần đo dịch tồn dư thường quy.** Đo khi nghi trào ngược.','Trên 500 mL trong 6 giờ mới tạm ngừng.','Đầu cao từ 30°, giảm opioid, sửa kali và magie.','Erythromycin 100–200 mg tĩnh mạch mỗi 8 giờ, tối đa 3 ngày. Metoclopramid 10 mg mỗi 8 giờ yếu hơn. **Cả hai kéo dài QT.**','Vẫn không được: đưa sonde xuống tá tràng hoặc hỗng tràng.']},
+{s:'E. Tiêu chảy khi nuôi sonde [[813]]'},
+{o:['Loại **C. difficile** trước.','Xem lại thuốc nước qua sonde: nhiều loại chứa **sorbitol** hoặc rất ưu trương (kali clorid, paracetamol siro, metoclopramid).','Kháng sinh, thuốc nhuận tràng, magie uống.','Đổi sữa áp lực thẩm thấu thấp hoặc đạm thủy phân. **Đừng ngừng nuôi ngay.**']},
+{s:'F. Tắc sonde [[811]]'},
+'Tráng 30 mL nước mỗi 4 giờ, 10 mL sau mỗi thuốc. Chảy chậm: nước ấm. Tắc hẳn: thay sonde.',
+{s:'G. Nghi thiếu thiamin [[790]]'},
+{w:['**500 mg tĩnh mạch mỗi 8 giờ trong 2–3 ngày**, rồi 250 mg/ngày 3–5 ngày, rồi uống. Liều 100 mg/ngày không đủ để chữa. Cho **trước hoặc cùng lúc với glucose**, đừng để hạ đường máu phải chờ thiamin [[KT]] Bù magie thì thiamin mới có tác dụng.']}]],
+['Con số cần thuộc',[{n:1,t:[['Bắt đầu nuôi ruột','≤ 48 giờ'],['Năng lượng','25 kcal/kg/ngày'],['Tuần đầu','≤ 70% ước tính'],['Đạm (sách)','1,2–2 g/kg/ngày'],['Noradrenalin > 0,2 µg/kg/phút','10–15 kcal/kg/ngày'],['Propofol','1,1 kcal/mL'],['Dịch tồn dư phải ngừng','> 500 mL/6 giờ'],['Erythromycin','100–200 mg mỗi 8 giờ, ≤ 3 ngày'],['Thiamin khi nghi thiếu','500 mg mỗi 8 giờ']]}]],
+['Bẫy hay gặp',[
+{l:['**Đợi nghe nhu động ruột** rồi mới cho ăn.','**Nghe "ục" ở bụng là cho ăn.** Sonde đang ở phổi.','**Ngày 2 đã chạy đủ 25 kcal/kg** ở người đang sốc.','**Quên calo của propofol và glucose 5%.**','**Ngừng ăn vì tồn dư 200 mL.** Đây là lý do thiếu dinh dưỡng thường gặp.','**Ngừng ăn từ nửa đêm** cho một thủ thuật nhỏ ở người đã đặt ống, rồi không ai mở lại.','**Bụng căng dần, lactat tăng ở người đang vận mạch** mà vẫn tăng tốc độ sữa.','**Truyền glucose cho người nghiện rượu mà quên thiamin.**']}]],
+['Marino so với guideline mới',[
+{h:['Vấn đề','Sách','Mới hơn'],t:[
+['Liều calo khi thở máy và có sốc','10–15 kcal/kg','NUTRIREA-3, 3.044 người: 25 kcal/kg ngay từ đầu làm **nằm ICU lâu hơn và nhiều biến chứng hơn** so với 6 kcal/kg [[NUT24]] Vận mạch liều cao: cân nhắc 5–10 kcal/kg [[NUT23]]'],
+['Đạm ngày đầu','1,2–2 g/kg cho mọi người','Bắt đầu **dưới 0,8 g/kg** 1–3 ngày đầu, ổn rồi mới lên từ 1,2 [[NUT23]]'],
+['Đạm khi suy thận cấp','Không tách riêng','Suy thận cấp chưa lọc máu, SOFA từ 9: **tránh trên 1,2 g/kg** [[NUT23]]'],
+['Glutamin','Thêm cho chấn thương, bỏng','Không dùng khi suy đa tạng hoặc suy thận: thử nghiệm REDOXS thấy tử vong tăng [[KT]]'],
+['Vitamin C, E, selen','Nghiêng về bổ sung','Không dùng liều cao thường quy [[KT]]']]},
+{w:['**Carnitin (tr. 804):** ngưỡng thiếu in là 20 **mmol**/L; đúng phải là **µmol**/L.','**MRI Wernicke (tr. 791):** chú thích ghi "hyperdense", là từ của CT. Trên MRI gọi là **tăng tín hiệu**.']}]],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 21','Nữ 58 tuổi, 50 kg, sốc nhiễm khuẩn, thở máy giờ thứ 30. Noradrenalin 0,12 µg/kg/phút, đang giảm. Lactat từ 5 về 2,1. Bụng mềm, không nghe nhu động. Propofol 10 mL/giờ. Creatinin tăng gấp 2,5, chưa lọc máu.',[
+['Cho ăn được chưa?','Được. Vận mạch đang giảm, lactat xuống. Không cần có nhu động ruột.'],
+['Đích tuần đầu?','25 × 50 = 1.250 kcal; 70% là 875 kcal. Propofol cho khoảng 260 kcal/ngày, nên sữa tối đa khoảng 600 mL/ngày.'],
+['Đạm?','Bắt đầu dưới 0,8 g/kg. Suy thận cấp chưa lọc máu: chưa vội lên trên 1,2.'],
+['Ngày 3: noradrenalin lên 0,35, bụng căng, lactat 4,8, sữa trào ngược. Phân loại nguy cơ chính và làm gì?','**Nghi thiếu máu ruột không do tắc mạch.** Ngừng ăn, hút dạ dày, hồi sức, CT mạch máu bụng, gọi ngoại khoa. Xem bài Bụng cấp ở ICU.']]]},
+{q:[
+['Cách xác nhận sonde nuôi ăn trước khi bơm lần đầu?',['X-quang','Bơm hơi nghe thượng vị','Bệnh nhân không ho','Hút ra dịch bất kỳ'],'Hơi trong phổi cũng nghe được ở thượng vị; người an thần không ho.'],
+['Dịch tồn dư 280 mL, bụng mềm, không nôn. Làm gì?',['Tiếp tục nuôi','Ngừng 24 giờ','Chuyển nuôi tĩnh mạch','Rút sonde'],'Ngưỡng tạm ngừng là trên 500 mL trong 6 giờ.'],
+['Vì sao tuần đầu không cho đủ calo?',['Cơ thể vẫn tự tạo glucose, cộng vào thành thừa','Ruột không hấp thu gì','Để giảm cân','Vì sữa đắt'],'Nuôi quá mức gây tăng đường, tăng CO₂, kéo dài nằm ICU.'],
+['Nghiện rượu, lactat 6 dai dẳng, huyết áp tốt, da ấm, không tìm ra nguyên nhân. Thêm gì?',['Thiamin 500 mg tĩnh mạch','Bicarbonat','Dịch 3 lít','Tăng noradrenalin'],'Thiếu thiamin chặn pyruvat vào ty thể.'],
+['Tiêu chảy khi nuôi sonde, C. difficile âm. Bước hợp lý nhất?',['Rà thuốc nước chứa sorbitol, đổi loại sữa','Nhịn ăn 3 ngày','Bắt đầu nuôi tĩnh mạch','Loperamid rồi thôi'],'Thuốc nước là thủ phạm hay bị bỏ qua.']]}]],
+['Tập ở khoa',[{l:['Tính khẩu phần cho một bệnh nhân, so với y lệnh đang chạy. Nhớ trừ propofol.','Đọc năm phim có sonde: chỉ ra chỗ sonde chia đôi góc chạc ba.','Hỏi khoa dinh dưỡng: loại sữa đang có, kcal/mL và gam đạm/L.','Mỗi sáng ghi: hôm qua thực nhận bao nhiêu phần trăm đích, vì sao thiếu.']},
+{lc:[90,['Công thức đo năng lượng gián tiếp và cân bằng nitơ (tr. 784, 787): cần máy và nước tiểu 24 giờ','Bảng sữa của Mỹ (tr. 801–803): khác sữa ở Việt Nam','Nhu cầu từng vitamin và vi chất (tr. 788, 794)','Vitamin D liều cao (tr. 792–793), sắt và gốc oxy hóa (tr. 793–794)','Arginin, omega-3 (tr. 802–803): không dùng thường quy, tránh arginin khi nhiễm khuẩn nặng','Công thức men tụy thông sonde (tr. 811)','Naloxon qua sonde (tr. 812): ít kinh nghiệm']]}]]]};

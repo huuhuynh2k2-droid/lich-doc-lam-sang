@@ -1,0 +1,61 @@
+BAI['loet-ruot']={tr:'70–85',s:'Ruột là kho vi khuẩn nằm sau một lớp tế bào mỏng. Bảo vệ ruột ở ICU là tưới máu đủ, cho ăn sớm, và chỉ dùng thuốc giảm tiết acid khi thật sự có nguy cơ chảy máu.',
+p:[
+['Khi nào nghĩ tới, và 10 phút đầu',[
+{s:'Mỗi bệnh nhân mới vào: có cần dự phòng loét stress không? [[80]]'},
+{h:['Nguy cơ','Gồm','Dự phòng'],t:[['Rất cao (8–10%)','Thở máy trên 24 giờ mà **không được nuôi ruột**; xơ gan có tăng áp cửa','Có'],['Cao (4–8%)','Rối loạn đông máu: tiểu cầu dưới 50 G/L hoặc INR trên 1,5; hoặc **hai yếu tố** ở hàng dưới','Có'],['Vừa (2–4%)','Thở máy đang nuôi ruột; suy thận cấp; nhiễm khuẩn huyết; sốc','Một yếu tố: không'],['Thấp (1–2%)','Suy gan cấp, chống đông, corticoid, ức chế miễn dịch, ung thư','Không']]},
+{s:'Đang có máu ở sonde dạ dày hoặc phân đen'},
+'Hỏi ngay: có phải chảy máu **có ý nghĩa** không? Có khi kèm một trong bốn điều: huyết áp tụt từ 20 mmHg, phải bắt đầu hoặc tăng vận mạch 20%, Hb giảm từ 2 g/dL, hoặc phải truyền từ 2 đơn vị hồng cầu [[79]] Khi đó xem bài **Bụng cấp ở ICU**, phần chảy máu.']],
+['Bản chất',[
+{s:'Da trong của cơ thể [[70]]'},
+'Lòng ruột thật ra nằm **ngoài** cơ thể, giống cái lỗ của bánh vòng. Da có nhiều lớp và sừng; niêm mạc ruột chỉ một lớp tế bào dày 0,1 mm, mà phải ngăn hàng trăm nghìn tỉ vi khuẩn. Khoảng 99% số đó ở đại tràng.',
+{s:'Vi khuẩn thường trú bảo vệ ta bằng ba cách [[71]]'},
+{l:['Chiếm hết chỗ bám, vi khuẩn gây bệnh không có chỗ.','Lên men chất xơ thành acid béo chuỗi ngắn, là thức ăn của tế bào niêm mạc.','Giữ cho mô bạch huyết ở ruột hoạt động, bắt những con lọt qua.']},
+'Kháng sinh, nhịn ăn và thiếu máu ruột phá cả ba. Vi khuẩn và độc tố lọt qua thành ruột vào máu.',
+{s:'Ruột là động cơ của suy đa tạng [[72]]'},{f:'ruot-vong'},
+'Vòng này tự nuôi mình. Muốn cắt thì phải cắt sớm: hồi sức đủ, cho ăn đường ruột, giữ hệ vi khuẩn, hạn chế thuốc giảm acid.',
+{s:'Acid dạ dày để làm gì [[73]]'},
+'Tiêu hóa vẫn ổn khi thiếu acid. Việc chính của acid là **khử trùng** thứ nuốt vào. Trong thí nghiệm, Salmonella sống tốt ở pH 4, và chết sạch sau một giờ ở pH 2. Giảm acid thì tăng nhiễm khuẩn ruột và C. difficile.',
+{s:'Loét stress là do thiếu máu, không phải thừa acid [[79]]'},
+{o:['Niêm mạc dạ dày được phủ lớp nhầy giàu bicarbonat, pH 7. Lớp này cần máu nuôi liên tục.','Sốc hoặc thở máy làm máu tới niêm mạc giảm, có khi huyết áp vẫn bình thường.','Lớp nhầy hỏng, acid và pepsin mới chạm được vào tế bào và làm nặng thêm.']},
+'75–100% bệnh nhân có vết trợt trong 24 giờ đầu, nhưng ít ca chảy máu có ý nghĩa. Vì vậy câu hỏi không phải "có loét không" mà là "có dễ chảy không".',
+{s:'Vì sao nuôi ruột chống được loét [[84]]'},
+'Thức ăn nuôi niêm mạc và đệm bớt acid. Gộp ba nghiên cứu: khi đã nuôi ruột đủ, thuốc giảm acid gần như không thêm lợi ích.',
+{s:'Miệng người bệnh nặng đổi chủ [[75]]'},
+'Bệnh nặng làm bề mặt tế bào họng thay đổi, bám được trực khuẩn gram âm như Pseudomonas. Mỗi mL nước bọt có khoảng một triệu vi khuẩn, nên hít sặc một lượng rất nhỏ cũng đủ gây viêm phổi. Yếu tố quyết định là **độ nặng của bệnh**, không phải môi trường.',
+{bk:['Hình 4.1 (tr. 71): mật độ vi khuẩn theo đoạn ống tiêu hóa','Hình 4.2 (tr. 73): hậu quả của loạn khuẩn','Hình 4.3 (tr. 74): pH dạ dày và Salmonella','Hình 4.6 (tr. 82): lợi và hại của pantoprazol']}]],
+['Xử trí theo thứ tự',[
+{s:'A. Dự phòng loét stress'},
+{o:['Xếp nguy cơ theo bảng ở mục 1.','**Nuôi ruột sớm** cho mọi người không chống chỉ định. Đây là biện pháp nền.','Nguy cơ cao: chọn **một** thuốc ở bảng dưới, liều thấp.','**Ghi ngày dừng.** Hết yếu tố nguy cơ, hoặc trước khi chuyển khỏi ICU, thì ngừng thuốc [[SUP]]']},
+{h:['Thuốc [[81]]','Liều','Nhớ'],t:[['Pantoprazol','40 mg/ngày, tĩnh mạch hoặc uống','Không chỉnh theo thận'],['Omeprazol','40 mg/ngày, uống hoặc sonde','Tương tác clopidogrel [[KT]]'],['Famotidin','20 mg mỗi 12 giờ','Giảm nửa liều khi độ thanh thải creatinin dưới 50; tích lũy gây lú lẫn'],['Sucralfat','1 g mỗi 6 giờ','Phải lúc dạ dày rỗng, nên **không đi cùng nuôi sonde**; giữ lại nhiều thuốc khác']]},
+{s:'B. Khi nào phải dùng thuốc giảm acid vì lý do khác'},
+'Dự phòng khác với **điều trị**. Người đang chảy máu loét, viêm thực quản, hoặc dùng hai thuốc kháng tiểu cầu có chỉ định riêng: đừng ngừng nhầm [[KT]]',
+{s:'C. Chăm sóc miệng khi thở máy'},
+{o:['Chải răng, làm ẩm, hút dịch trên bóng chèn, đầu cao 30–45°.','**Không dùng chlorhexidin thường quy:** giảm viêm phổi không chắc, gộp 11 thử nghiệm thấy tử vong tăng [[76]]','Chlorhexidin diệt gram dương tốt, mà ở họng người bệnh nặng lại chủ yếu là gram âm.']},
+{s:'D. Khử khuẩn chọn lọc (SOD ở miệng, SDD cả ống tiêu hóa) [[77]]'},
+'Kháng sinh không hấp thu bôi miệng và bơm sonde mỗi 6 giờ (polymyxin, tobramycin, amphotericin), kèm cephalosporin tĩnh mạch 4 ngày đầu. Mục tiêu là diệt gram âm, tụ cầu và nấm, chừa vi khuẩn kỵ khí. Làm giảm nhiễm khuẩn huyết. **Không hợp với nơi nhiều vi khuẩn đa kháng**, nên phần lớn ICU ở Việt Nam chưa áp dụng [[KT]]',
+{s:'E. Men vi sinh [[78]]'},
+'Gộp 19 nghiên cứu: giảm C. difficile chỉ khi bắt đầu trong **2 ngày đầu** dùng kháng sinh. Chính sách ở chương 41 (tr. 687) lại không khuyên dùng cho người đã bị C. difficile. Tránh ở người suy giảm miễn dịch hoặc có catheter trung tâm vì có thể gây nhiễm khuẩn huyết [[KT]]']],
+['Con số cần thuộc',[{n:1,t:[['Tiểu cầu là yếu tố nguy cơ','< 50 G/L'],['INR là yếu tố nguy cơ','> 1,5'],['Thở máy là yếu tố nguy cơ','> 24 giờ, không nuôi ruột'],['Pantoprazol dự phòng','40 mg × 1/ngày'],['Famotidin','20 mg mỗi 12 giờ'],['Chảy máu có ý nghĩa','Hb giảm ≥ 2 g/dL hoặc HA tụt ≥ 20 mmHg'],['Chảy máu khi thở máy','1,0% có PPI; 3,5% giả dược']]}]],
+['Bẫy hay gặp',[
+{l:['**Vào ICU là có pantoprazol.** Khoảng 70% người đang dùng không cần [[80]]','**Quên ngừng.** Bệnh nhân ra viện, uống PPI nhiều năm vì một lần nằm ICU.','**Cho PPI chỉ vì đang dùng corticoid.** Gộp 25 nghiên cứu không thấy corticoid đơn độc làm tăng chảy máu [[80]] Corticoid **cộng** NSAID thì khác [[KT]]','**Sucralfat bơm chung sữa:** vón cục, tắc sonde.','**Dịch sonde nâu đen là loét stress.** Có thể do chấn thương sonde, máu mũi họng nuốt xuống.','**Tiêu chảy mới ở người dùng PPI và kháng sinh** mà không nghĩ C. difficile.']}]],
+['Marino so với guideline mới',[
+{w:['**Đây là chỗ sách lệch với bằng chứng nhiều nhất trong bài.** Tr. 83–84 kết luận dự phòng loét "không có lợi ích ròng", và nói sáu thử nghiệm cho thấy bỏ pantoprazol không làm tăng chảy máu. Thử nghiệm REVISE (2024, 4.821 người thở máy) cho kết quả ngược lại: chảy máu có ý nghĩa **1,0% khi dùng pantoprazol, 3,5% khi dùng giả dược**. Viêm phổi, C. difficile và tử vong tương đương [[REVISE]]','Cách dùng hợp lý: không dùng cho mọi người, nhưng **người thở máy nguy cơ cao thì dùng**, và dừng đúng lúc.']},
+{h:['Vấn đề','Sách','Mới hơn'],t:[
+['Ai có nguy cơ','Bảng bốn mức','SCCM/ASHP 2024: rối loạn đông máu, **sốc**, bệnh gan mạn. Thở máy đơn độc chưa đủ bằng chứng là yếu tố nguy cơ [[SUP]]'],
+['Sốc đơn độc','Nguy cơ vừa, không dự phòng','Được xem là **có** nguy cơ [[SUP]]'],
+['Thuốc nào','PPI mạnh nhất','PPI hoặc kháng H2, **liều thấp**, đều được [[SUP]]'],
+['Khử khuẩn chọn lọc (SDD)','Giảm tử vong rõ rệt','SuDDICU 2025, 9.289 người: tử vong 27,9% so với 29,5%, **không khác biệt**; nhiễm khuẩn huyết ít hơn [[SDD]]']]}]],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 20','Nam 66 tuổi, viêm phổi, thở máy ngày 3, noradrenalin 0,15 µg/kg/phút, tiểu cầu 42 G/L, INR 1,7. Đang nuôi sonde 20 mL/giờ. Không có thuốc dạ dày.',[
+['Có cần dự phòng loét stress không?','Có. Rối loạn đông máu là đủ, thêm sốc. Nuôi ruột mới ở mức nhỏ giọt.'],
+['Chọn gì?','Pantoprazol 40 mg tĩnh mạch mỗi ngày. Không dùng sucralfat vì đang nuôi sonde.'],
+['Ngày 8: rút ống, hết vận mạch, tiểu cầu 160, ăn đường ruột đủ. Làm gì?','Ngừng pantoprazol trước khi chuyển khoa.'],
+['Ngày 10 tiêu chảy 6 lần/ngày, bạch cầu 19. Phân loại nguyên nhân cần loại trước tiên?','**Nhiễm C. difficile** (kháng sinh cộng thuốc giảm acid). Xét nghiệm phân, cách ly, rửa tay bằng xà phòng.']]]},
+{q:[
+['Nguyên nhân khởi đầu của loét stress là gì?',['Thiếu máu niêm mạc dạ dày','Tăng tiết acid','Vi khuẩn H. pylori','Sonde dạ dày'],'Acid chỉ làm nặng thêm khi lớp nhầy đã hỏng.'],
+['Người bệnh thở oxy mũi, ăn được, dùng prednisolon 40 mg. Dự phòng loét stress?',['Không','PPI tĩnh mạch','Sucralfat','Famotidin và PPI'],'Không có yếu tố nguy cơ. Corticoid đơn độc không tính.'],
+['Vì sao không cho sucralfat khi nuôi sonde liên tục?',['Cần dạ dày rỗng để bám, trộn với sữa dễ vón cục','Làm hạ kali','Gây chảy máu','Làm tăng pH quá mức'],'Sucralfat không đổi pH; vấn đề là chỗ bám và vón cục.'],
+['Biện pháp nền chống loét stress cho gần như mọi bệnh nhân?',['Nuôi đường ruột sớm','PPI liều cao','Nhịn ăn','Antacid mỗi giờ'],'Nuôi niêm mạc và đệm acid.'],
+['Famotidin 20 mg mỗi 12 giờ, creatinin tăng gấp ba, bệnh nhân lú lẫn. Nghĩ gì trong thuốc?',['Famotidin tích lũy','Famotidin mất tác dụng','Dị ứng','Hạ natri do famotidin'],'Thải qua thận. Giảm nửa liều hoặc đổi sang pantoprazol.']]}]],
+['Tập ở khoa',[{l:['Đếm trong phòng: bao nhiêu người đang có PPI, bao nhiêu người đúng chỉ định.','Mỗi sáng thêm câu hỏi: "Hôm nay ngừng được thuốc dạ dày chưa?"','Xem điều dưỡng chăm sóc miệng một ca thở máy.']},
+{lc:[43,['Lịch sử Joseph Lister (tr. 73)','Nồng độ từng thuốc trong gel SOD, SDD (tr. 75–77): khoa dược pha','Danh sách thuốc bị sucralfat giữ lại (tr. 83): xem trang tra cứu thuốc','Tương tác PPI và clopidogrel, phần tranh luận (tr. 82)','So sánh pH dạ dày với nước ngọt (tr. 84)']]}]]]};
