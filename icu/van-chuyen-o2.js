@@ -1,0 +1,62 @@
+BAI['van-chuyen-o2']={tr:'154–173',s:'SpO₂ đẹp không có nghĩa là mô đủ oxy. Phải nhân với Hb và cung lượng mới ra lượng oxy tới nơi.',
+toc:['Vì sao phải tính','Máu chở oxy','Giao và dùng','Lấy oxy','Lactat','Dùng ở giường','Con số','Ca, câu hỏi'],
+p:[
+['Vì sao phải tính',[
+'Không đo được oxy trong tế bào ở giường bệnh. Ta chỉ đoán qua ba thứ: **giao bao nhiêu, dùng bao nhiêu, và lactat**. Hiểu ba thứ này thì biết nên truyền máu, trợ tim, tăng oxy, hay không làm gì cả [[154]]',
+{calc:'o2'}]],
+['Máu chở oxy thế nào',[
+{g:'CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂'},
+'1 g Hb no thì chở 1,34 mL oxy. Phần hòa tan trong huyết tương quá nhỏ: 0,27 trên tổng 20 mL/dL, khoảng 1,5%, nên thường bỏ qua [[157]]',
+{s:'Thiếu máu hại hơn thiếu oxy máu [[157]]'},
+{h:['Giảm một nửa','CaO₂ còn','Mất'],t:[['Bình thường (Hb 15, PaO₂ 90)','20 mL/dL','–'],['Hb 15 xuống 7,5','10','**50%**'],['PaO₂ 90 xuống 45','16','20%']]},
+'**Vì sao?** Hb giảm bao nhiêu, oxy mất bấy nhiêu. PaO₂ giảm thì nhờ đoạn phẳng của đường cong, SaO₂ chỉ từ 98 xuống 78%.',
+{s:'Hình chữ S của đường cong có hai cái lợi [[155]]'},{f:'odc'},
+{l:['**Đoạn phẳng** (động mạch): PaO₂ rơi tới 60 mà SaO₂ vẫn khoảng 90%.','**Đoạn dốc** (tĩnh mạch, PO₂ khoảng 40): chỉ cần PO₂ mô giảm chút là nhả nhiều oxy.','**Lệch phải** (nóng, toan, CO₂ cao, 2,3-DPG tăng): dễ nhả cho mô. **Lệch trái** (lạnh, kiềm, máu trữ lâu, CO): giữ chặt. Lệch cũng ảnh hưởng ngược ở phổi, nên lợi hại chung chưa rõ.']},
+'**Dự trữ oxy trong máu rất ít:** khoảng 800 mL, và 70% nằm bên tĩnh mạch. Ngừng tim thì hết trong vài phút.']],
+['Giao và dùng: DO₂ và VO₂',[
+{g:'DO₂ = CO × 1,34 × Hb × SaO₂ × 10'},{g:'VO₂ = CO × 1,34 × Hb × (SaO₂ − SvO₂) × 10'},
+{h:['','Người lớn','Theo m²'],t:[['Giao (DO₂)','900–1.100 mL/phút','520–600'],['Dùng (VO₂)','200–270 mL/phút','110–160'],['Tỉ lệ lấy','20–30%','20–30%']]},
+'**Mô không dự trữ oxy**, nên lượng lấy vào bằng lượng dùng. Có đủ ba số Hb, SaO₂, CO là tính được giao; thêm SvO₂ thì ra dùng.',
+{l:['VO₂ **tính** sai số tới ±18%, vì cộng sai số của bốn phép đo. Đổi dưới 18% chưa chắc là thật [[160]]','VO₂ tính không gồm phần phổi tự dùng: bình thường dưới 5%, phổi viêm nặng có thể tới 20%.','VO₂ **đo** bằng máy phân tích khí thở chỉ sai ±5%, nhưng cần thiết bị.']}]],
+['Lấy oxy: đường bù trước khi hết',[
+{f:'layoxy'},
+'Giao giảm thì mô **lấy phần nhiều hơn**, từ 25% lên 50%, để giữ mức dùng không đổi. Hết đường bù, mức dùng bắt đầu tụt theo mức giao. Điểm gãy đó là lúc chuyển hóa thiếu oxy bắt đầu [[162]]',
+{h:['Chỉ số','Bình thường','Giao thiếu','Mô không lấy được'],t:[['SaO₂ − SvO₂','20–30%','≥ 50%','< 20%'],['SvO₂','65–75%','≤ 50%','> 80%']]},
+'Chỉ đúng khi SaO₂ trên 90% và chuyển hóa không quá lệch.',
+{s:'ScvO₂ thay SvO₂ được không [[164]]'},
+{l:['Lấy ở tĩnh mạch chủ trên, dễ hơn. Ở người bệnh nặng, cao hơn SvO₂ trung bình 7%, trong sốc có thể tới 18%.','**Vì sao cao hơn?** Mạch ngoại vi co, còn não vẫn được tưới, nên máu từ đầu về nhiều.','Hai số lên xuống cùng chiều. Nhìn **xu hướng**, đổi trên 5% mới tính.','Đầu ống phải ở tĩnh mạch chủ trên. Lấy từ catheter đùi thì không dùng ngưỡng này được [[KT]]']},
+{s:'ScvO₂ thấp: bốn nguyên nhân [[KT]]'},
+{o:['SaO₂ thấp: sửa hô hấp.','Hb thấp: cân nhắc truyền máu.','Cung lượng thấp: dịch, trợ tim, giải tắc.','Dùng nhiều: sốt, rét run, vật vã, co giật. Hạ sốt, an thần, thở máy.']}]],
+['Lactat: đừng đọc là "thiếu oxy"',[
+{f:'duong-phan'},
+'Lactat đầu càng cao, về bình thường càng chậm thì tử vong càng cao. Nhưng tương quan này **không chứng minh** tế bào thiếu oxy [[166]]',
+{s:'Bằng chứng ngược lại [[166]]'},
+{l:['Ở động vật sốc nhiễm khuẩn, chất đánh dấu thiếu oxy không bắt ở tạng nào.','Ở người sốc nhiễm khuẩn, PO₂ cơ lại **cao hơn** người khỏe.','Tế bào vốn sống ở PO₂ rất thấp, có khi dưới 1 mmHg, và vẫn tạo ATP được.']},
+{s:'Lactat sinh ra khi oxy vẫn đủ [[167]]'},
+{l:['Người khỏe vẫn tạo khoảng 20 mmol/kg lactat mỗi ngày.','**Nhiễm khuẩn:** độc tố và cytokin khóa enzym PDH, pyruvat không vào ty thể; catecholamin lại thúc đường phân.','**Stress:** đường phân tăng 40–50%.','**Thiếu thiamin:** PDH mất chất đồng vận.','**Thuốc:** adrenalin, salbutamol, metformin, propofol, cyanua, salicylat.','**Gan suy:** dọn không kịp.']},
+'**Lactat còn là nhiên liệu.** Khi stress, nó nuôi tới 60% nhu cầu của tim và 25–30% của não. Vì vậy hạ lactat không phải mục tiêu; tìm lý do nó tăng mới là mục tiêu [[170]]',
+{xt:['soc','PCO₂ gap','PCO₂ gap: phân biệt thiếu dòng chảy hay không'],d:1}]],
+['Dùng ở giường bệnh',[
+{h:['ScvO₂','PCO₂ gap','Nghĩ tới'],t:[['Thấp','> 6','Cung lượng thấp: dịch, trợ tim, giải tắc'],['Thấp','≤ 6','Thiếu máu, giảm oxy máu, dùng nhiều'],['Cao','> 6','Nhiễm khuẩn, vẫn thiếu dòng chảy'],['Cao','≤ 6','Mô không dùng được oxy: chữa nguyên nhân, bớt đuổi dịch']]},
+'Bảng này ghép hai chỉ số của sách thành bốn ô để dễ dùng [[KT]]',
+{s:'Tăng cái gì có lợi nhất? Tính thử'},
+'Người 60 kg: CO 3,5, Hb 7, SaO₂ 0,92. DO₂ ≈ 302 mL/phút, chỉ bằng một phần ba bình thường.',
+{h:['Can thiệp','DO₂ mới','Tăng'],t:[['SaO₂ 92 lên 100%','328','9%'],['Truyền 1 đơn vị, Hb 7 lên 8','345','14%'],['CO 3,5 lên 5','431','43%']]},
+'Nâng cung lượng hiệu quả nhất. Đẩy SpO₂ từ 92 lên 100 gần như không đáng.',
+{w:['**Truyền máu làm DO₂ đẹp chưa chắc làm mô dùng nhiều hơn.** Khi mô chưa chạm trần lấy oxy, nó chỉ bớt phải lấy. Vì vậy ngưỡng truyền vẫn là 7 g/dL ở người ổn định.']},
+{xt:['mat-mau',['Truyền hồng cầu làm Hb đẹp','B. Khi nào truyền'],'Khi nào truyền hồng cầu?'],d:1},
+{xt:['oxy','Oxy dư hại','Vì sao oxy dư lại hại?'],d:1}]],
+['Con số cần thuộc',[{n:1,t:[['CaO₂','20 mL/dL (200 mL/L)'],['1 g Hb no','1,34 mL oxy'],['DO₂','900–1.100 mL/phút'],['VO₂','200–270 mL/phút'],['Tỉ lệ lấy oxy','25%; trần khoảng 50%'],['SvO₂','65–75%; ≤ 50% nguy; > 80% không lấy được'],['ScvO₂ so với SvO₂','Cao hơn khoảng 7% khi bệnh nặng']]}]],
+['Ca lâm sàng và tự kiểm tra',[
+{ca:['CA 29','Nữ 58 tuổi, 50 kg, xuất huyết tiêu hóa đã cầm. Huyết áp 108/62, mạch 112, sốt 39,4 °C, đang rét run. SpO₂ 98%, Hb 6,4, CO siêu âm 5,8 L/phút, ScvO₂ 52%, PCO₂ gap 4, lactat 2,6.',[
+['Tính DO₂ và tỉ lệ lấy oxy?','DO₂ = 5,8 × 1,34 × 6,4 × 0,98 × 10 ≈ 487 mL/phút, còn khoảng một nửa bình thường. Tỉ lệ lấy ≈ 98 − 52 = 46%, sát trần.'],
+['Phân loại nguyên nhân ScvO₂ thấp?','**Phân loại: thiếu Hb cộng với tăng nhu cầu do sốt, rét run.** Cung lượng không thấp, gap 4 xác nhận dòng chảy đủ.'],
+['Làm gì?','Truyền 1 đơn vị hồng cầu rồi đo lại, hạ sốt, cắt rét run, tìm nhiễm khuẩn. Không cần trợ tim hay thêm nhiều dịch.'],
+['Có nên cho oxy 15 L/phút không?','Không giúp nhiều: SaO₂ đã 98%. Phần hòa tan thêm rất nhỏ.']]]},
+{q:[
+['Yếu tố nào làm CaO₂ giảm nhiều nhất?',['Hb từ 14 xuống 7','PaO₂ từ 90 xuống 60','FiO₂ từ 0,4 xuống 0,21 ở người phổi lành','Sốt 39 °C'],'CaO₂ tỉ lệ thẳng với Hb. PaO₂ 60 vẫn giữ SaO₂ khoảng 90%.'],
+['ScvO₂ 84%, lactat 5, gap 9 ở sốc nhiễm khuẩn. Hiểu thế nào?',['Dòng chảy vẫn chưa đủ dù ScvO₂ cao','Đã hồi sức đủ','Thiếu máu','Suy hô hấp'],'ScvO₂ cao do mô không lấy được oxy. Gap không phụ thuộc việc lấy oxy nên lộ ra dòng chảy kém.'],
+['Vì sao SaO₂ 98% mà mô vẫn có thể thiếu oxy?',['SaO₂ không nói gì về Hb và cung lượng','Máy SpO₂ luôn sai','Oxy hòa tan thấp','Hb quá no'],'Phải nhân cả ba mới ra lượng giao.'],
+['VO₂ tính ra từ 210 xuống 190 mL/phút sau một can thiệp. Kết luận?',['Chưa có ý nghĩa, dưới sai số 18%','Can thiệp gây hại','Mô chết dần','Phải tăng oxy'],'Giảm khoảng 10%, nằm trong sai số của phép tính.'],
+['Người nghiện rượu, suy dinh dưỡng, lactat 9, huyết áp và ScvO₂ bình thường. Thử gì sớm?',['Thiamin tĩnh mạch','Truyền 3 lít dịch','Dobutamin','Bicarbonat liều cao'],'Thiếu thiamin khóa PDH. Thiamin rẻ, an toàn, đáp ứng nhanh.']]},
+{lc:[52,['Đo VO₂ bằng máy và công thức (tr. 160–161): chỉ giữ ý chính','StO₂ qua da bằng tia hồng ngoại gần (tr. 165): chưa có ngưỡng rõ','Bảng năng lượng glucose và lactat (tr. 170): giữ kết luận']]}]]]};
