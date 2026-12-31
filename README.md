@@ -42,6 +42,8 @@ App thẻ ghi nhớ ôn thi cuối kì Nha cộng đồng (244 thẻ, 5 bài; B�
 - `on-thi-nha-cong-dong/cards.js`: nội dung thẻ Claude soạn. Không đổi mã thẻ đã có vì tiến độ lưu theo mã.
 - Tiến độ lưu ở localStorage của từng máy.
 
+Hai bộ thẻ học thuộc từng slide, tiến độ lưu riêng trên từng máy (thẻ lưu theo số thứ tự: chỉ thêm thẻ mới ở cuối): `flashcard-dieu-tra-skrm/` (242 thẻ) và `flashcard-bai-4-sau-rang/` (140 thẻ).
+
 ## ECG thực hành (thư mục `ecg-thuc-hanh/`)
 
 App học ECG: 103 bài lý thuyết (9 chương; LITFL, Sổ tay điện tâm đồ ĐHYD TP.HCM và Sổ tay ECG tập 1 của BS Đinh Tấn Quỳnh; 4 chương loạn nhịp nằm trong loannhip.js), mục Chuyên sâu 40 bài cơ chế (chuyensau.js, tham khảo Baltazar 2009), trang Cần nhớ 20/80, trang Mục tiêu (mục tiêu ngày, chuỗi ngày, mốc, tiến độ từng chương) và 174 ca lâm sàng kèm đáp án (139 ca giữ nguyên câu hỏi gốc của LITFL, Case 001–139). Mở tại `/lich-doc-lam-sang/ecg-thuc-hanh/`.
